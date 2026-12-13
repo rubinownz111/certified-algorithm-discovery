@@ -1,8 +1,8 @@
 # Certified Algorithm Discovery Under Finite Resource Bounds
 
-**Research preprint · Version 14 · 14 December 2026**
+**Research preprint · Version 15 · 14 December 2026**
 
-[Read the paper (PDF)](certified_algorithm_discovery_v14.pdf) · [Typst source](certified_algorithm_discovery_v14.typ) · [Threshold checks](checks/verify_proof_reuse.py) · [Test results](verification.txt)
+[Read the paper (PDF)](certified_algorithm_discovery_v15.pdf) · [Typst source](certified_algorithm_discovery_v15.typ) · [Threshold checks](checks/verify_proof_reuse.py) · [Test results](verification.txt)
 
 ## How many proofs teach you to find the next one?
 
@@ -37,16 +37,31 @@ For $L=n$ the last construction attains the optimal leading term. The exact addi
 | 37–44 | Certified programs, inverse parity and the canonical pair of Resolution |
 | 45–53 | An unconditional separation between circuit encodings of the identity |
 | 54–63 | Permutation tests, representations of the permanent and elimination width |
-| 64–70 | Diagonal restrictions and simultaneous numerical and modular errors |
-| 71–78 | Algebraic queries, IPS certificates and limits of the implications |
-| 82–86 | What the finite tests cover |
+| 64–67 | Diagonal restrictions and errors in two groups |
+| 68–77 | Slice rank under simultaneous real and modular errors, including the multi-prime comparison |
+| 78–85 | Algebraic queries, IPS certificates and limits of the implications |
+| 89–94 | What the finite tests cover |
+| 95–96 | Separate conditional estimate using planar tensor geometry |
 
-## Two mathematical ingredients
+## Mathematical ingredients
 
 **Graph restrictions.** A proof opens evaluations along a graph. A polynomial vanishing on every observed graph can still change the hidden message. One more graph forces an identity. Theorem 3.9 proves an exact bound within a one-symbol-per-row model. For growing $q$ with no row disclosure, Theorem 3.15 uses at most $O(\min(q^3n/\log(q+1), q^2n^2/\log^2 n))$ cells. The [graph and multiplicity discussion in OpenAI’s Dedekind zeta manuscript](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L143-L208) motivated this approach. No result on zeta zeros is used.
 
-**Tensor bounds.** Lemma 9.4a uses sampling and progression-free sets to extract larger diagonals as the approximation improves. Theorem 9.6 combines an optimized planar contraction with [Arithmetic tensor geometry, Theorem 1.1](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L234-L275). Under its vanishing-error assumptions, the resulting lower bound on the base-two logarithm of slice rank is $(0.372972\ldots-o(1))m$. Corollary 9.6a gives a separate unconditional argument for any integer base at high accuracy. At zero numerical error its exponent is the binary entropy $h(1/3)=0.918295\ldots$.
+**Tensor bounds.** Theorem 9.6 treats a balanced partition of the cells of an $m\times m$ Boolean matrix into three groups. A slice separates one group from the other two. Each term can choose its own separated group within that partition.
 
+Suppose the permutation table is $T=Z+G+E$. Entries of $Z$ are multiples of $D^{-b}$, entries of $G$ are multiples of $D^q$, and the real error has Frobenius norm at most $c\sqrt{m!}$ for any fixed $0\le c<1$. For every integer base $D\ge2$ the paper gives the following lower bounds on $\log_2 \mathrm{srank}(Z)$.
+
+| Conditions | Lower bound |
+| --- | --- |
+| $b/q=o(1)$ | $(\log_2(3/2)-o(1))m$ |
+| $b/q\le 1/256$ | $(0.580427\ldots-o(1))m$ |
+| Bounded $b/q$ and $q\log_2 D\ge 5m$ | $(h(1/3)-o(1))m$ |
+
+Here $h(1/3)=0.918295\ldots$ is binary entropy. Dividing whole rows among the three groups shows the last exponent is sharp in the worst case. The full theorem also quantifies the improvement when the error shrinks exponentially.
+
+**Why one test can compare multiple primes.** Lemma 9.6a selects a nonzero rational coordinate of an alternating sum on tensor powers. The same coordinate must obey a real size bound and every local divisibility condition. Even the approximating tensors can be different at the different primes. Appendix D.5 gives a four-copy example and an [executable check](checks/verify_valuation.py).
+
+The motivation comes from [Alpöge’s discussion of iteration](https://alpo.ge/remark.pdf), [Rubinstein’s outline of the shortened proof](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf) and the [adelic comparison in OpenAI’s math repository](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L386-L422). The proof of Theorem 9.6 uses [spectrum estimation](https://arxiv.org/abs/quant-ph/0102027), Young symmetrizers and rational arithmetic. It is independent of any claim about RH and of OpenAI’s comparison theorems. Appendix E separately develops a conditional planar calculation using [Arithmetic tensor geometry](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L234-L275).
 
 The cryptographic results build on [the proof analysis problem](https://arxiv.org/abs/2506.16956v2), [pseudorandom generation from one-way functions](https://doi.org/10.1137/S0097539793244708), and [secret sharing](https://doi.org/10.1145/359168.359176). Section 3.9 places the construction alongside [few-time verifiable random functions](https://eprint.iacr.org/2020/1222) and [signatures that reveal information on specified sets of messages](https://crypto.stanford.edu/~skim13/papers/daps.pdf).
 
@@ -60,14 +75,14 @@ Use Python 3.10 or newer with assertions enabled. The checks use only the standa
 python3 run_checks.py
 ```
 
-This runs all nine programs, including [graph sharing](checks/check_graph_sharing.py) and [the key, curve and tensor checks](checks/verify_bounds.py). The [transcript](verification.txt) records the run with Python 3.14.6. These tests do not prove asymptotic security or reproduce every calculation in the manuscript. The toy tables have no cryptographic security.
+This runs all ten programs, including [graph sharing](checks/check_graph_sharing.py) and [the key, curve and tensor checks](checks/verify_bounds.py). The [transcript](verification.txt) records the run with Python 3.14.6. These tests do not prove asymptotic security or reproduce every calculation in the manuscript. The toy tables have no cryptographic security.
 
 ## Build the manuscript
 
 The source is self-contained. The distributed PDF uses the Typst 0.15.1 engine with Libertinus Serif, New Computer Modern Math and Helvetica Neue. Font substitutions may change the pagination.
 
 ```sh
-typst compile certified_algorithm_discovery_v14.typ certified_algorithm_discovery_v14.pdf
+typst compile certified_algorithm_discovery_v15.typ certified_algorithm_discovery_v15.pdf
 ```
 
 To verify the distributed files before rebuilding, run `shasum -a 256 -c SHA256SUMS`.

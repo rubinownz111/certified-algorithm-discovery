@@ -1,5 +1,5 @@
 #set document(title: "Certified Algorithm Discovery Under Finite Resource Bounds", author: "Anonymous",
-  description: "Version 14. Adaptive reuse of Resolution proofs, inverse parity and tensor bounds for the permutation predicate.",
+  description: "Version 15. Adaptive reuse of Resolution proofs, inverse parity and tensor bounds for the permutation predicate.",
   keywords: ("Resolution", "proof complexity", "pseudorandom functions", "one-way functions", "parity", "circuit complexity", "IPS"))
 #let ink = rgb("#162b36")
 #let accent = rgb("#00655d")
@@ -58,7 +58,7 @@
     rule()
     v(3pt)
     set text(font: sans, size: 8.8pt, fill: muted)
-    [Anonymous  #h(6pt) / #h(6pt) Version 14 #h(1fr) #counter(page).display("1") #text(fill: muted)[ \/ #counter(page).final().first()]]
+    [Anonymous  #h(6pt) / #h(6pt) Version 15 #h(1fr) #counter(page).display("1") #text(fill: muted)[ \/ #counter(page).final().first()]]
   })
 #set text(font: "Libertinus Serif", size: 12pt, fill: ink, lang: "en")
 #set par(leading: 0.76em, spacing: 0.90em, justify: true)
@@ -85,7 +85,7 @@
 ]
 #let entry(loc) = context {
   let item = query(loc).first()
-  block(above: 4.25pt, below: 4.25pt)[#link(loc)[#item.body #std.box(width: 1fr, text(fill: linecolor, repeat[. ])) #counter(page).at(loc).first()]]
+  block(above: 4.05pt, below: 4.05pt)[#link(loc)[#item.body #std.box(width: 1fr, text(fill: linecolor, repeat[. ])) #counter(page).at(loc).first()]]
 }
 
 #let dechter = "https://arxiv.org/abs/1302.3572"
@@ -117,7 +117,7 @@
 }
 #let th = tablehead
 #let erh = root + "preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex"
-#smallcap[RESEARCH MANUSCRIPT   /   VERSION 14   /   14 DECEMBER 2026]
+#smallcap[RESEARCH MANUSCRIPT   /   VERSION 15   /   14 DECEMBER 2026]
 #v(9pt)
 #block(width: 100%)[#set par(leading: 0.29em); #text(size: 29pt, weight: "bold")[Certified Algorithm Discovery\
 Under Finite Resource Bounds]]
@@ -132,7 +132,7 @@ For any polynomial budget $q$, an efficient observer may request honest proofs a
 
 In a shared array with $Q^(d+1)$ addresses on $Q$ columns, the optimal row count is $q d+b+t+e+2u$ when $q<Q$ and this count is at most $Q$. Here $b$ is the number of secret symbols, $t$ the number of leaked rows and $e,u$ the erasure and error budgets per report. For an $L$-bit message, arbitrary public encodings with universal recovery and computational hiding require $L+omega(log n)$ bits. Under perfectly binding commitments and reusable perfectly sound zero knowledge, $L+O(n^eta)$ bits suffice for every fixed $eta>0$.
 
-We also give an identity circuit with exponential Resolution bounds for every wrong nonzero affine parity query. For the permutation predicate we extract diagonals whose size grows with approximation accuracy, reaching the optimal worst-case exponent $h(1/3)$, where $h$ is binary entropy. For simultaneous real and modular errors we give an unconditional slice rank bound at high accuracy and a bound for denser errors using the planar comparison of #rc(20).
+We also give an identity circuit with exponential Resolution bounds for every wrong nonzero affine parity query. For the permutation predicate, we bound slice rank under simultaneous numerical and divisibility errors over every integer base. With bounded ratio of denominator bits to divisibility bits, five divisibility bits per row suffice to reach the sharp worst-case exponent $h(1/3)$, where $h$ is binary entropy. This holds for any fixed relative Frobenius error below one. The proof uses a single rational alternating sum to compare several primes.
 
 #sub[What can an observer recover?]
 #table(columns: (1.38fr, 1.62fr),
@@ -183,6 +183,8 @@ For the cryptographic results, read §2 and §§3.2–3.17. Sections 6 and 8 can
 #entry(<geometry>)
 #entry(<hash>)
 #entry(<slices>)
+#entry(<volume>)
+#entry(<states>)
 #entry(<specialize>)
 #entry(<oracle>)
 #entry(<ips>)
@@ -193,9 +195,10 @@ For the cryptographic results, read §2 and §§3.2–3.17. Sections 6 and 8 can
 #entry(<appendix>)
 #entry(<sat>)
 #entry(<checks>)
+#entry(<planar>)
 #entry(<references>)
 
-#foot[Sections 1–5 treat success under explicit clocks. Sections 6–7 prove length lower bounds without a hardness assumption. Section 8 states the external arithmetic hypothesis. Sections 9.2–9.4 and 10.1–10.2 are independent of it.]
+#foot[Sections 1–5 treat success under explicit clocks. Sections 6–7 prove length lower bounds without a hardness assumption. Section 8 states the external arithmetic hypothesis. Sections 9.2–9.5 and 10.1–10.2 are independent of it.]
 
 #pagebreak()
 = Introduction <overview>
@@ -1488,79 +1491,218 @@ The functions may differ in each term. Over a field the minimum such $R$ is the 
 For $T$ itself, $R>=r$ follows by restriction to the diagonal of Lemma 9.4. If there are $a<r$ terms separating $A$, annihilate their first factors by a vector with at least $r-a$ nonzero coordinates. This exists since the annihilator has dimension at least $r-a$ and projects onto that many free coordinates. Contracting leaves a diagonal matrix of rank at least $r-a$. Each remaining term contributes at most one, proving the assertion. This argument works over $FF_3$.
 
 #pagebreak()
-== A tensor bound for changing cuts <slices>
-Put $a=log(3/2)$, $H=h(1/3)$ and $gamma(kappa)=min(H,a+kappa)$. Let $R$ be the number of real or complex slices representing $Z$ for a fixed balanced three-group partition. We first treat errors that need not be sparse. The comparison here is conditional on the planar two-error theorem of #rc(20).
+#[
+#set par(leading: 0.76em, spacing: 0.90em)
+#show math.equation.where(block: true): set block(above: 7pt, below: 7pt)
+== Slice rank under two simultaneous errors <slices>
+Let $T$ be the permutation table for three groups whose sizes differ by at most one. A slice can separate any of these groups. Write
+$ T=Z+G+E, quad Z in D^(-b) ZZ, quad G in D^q ZZ $
+entrywise, with integers $D>=2$, $q>=1$ and $b>=0$, possibly depending on $m$. Write $R$ for the complex slice rank of $Z$, $P=q log D$ for the number of bits of divisibility and $epsilon=norm(E)_F slash sqrt(m!)$. Put $a=log(3/2)$ and $H=h(1/3)$. Any lower bound on $R$ holds also for real decompositions.
 
-#result[Theorem 9.6  /  Slice rank with simultaneous errors][
-Let $T=Z+G+E$ as in §9.5 with $Z in 2^(-b) ZZ$ and $G in 2^q ZZ$ entrywise. Put $epsilon=norm(E)_F/sqrt(m!)$ and
-$ sigma=(3 sqrt(3)-sqrt(7))/4 = 0.637600... . $
-If $epsilon=o(1)$ and $b/q=o(1)$, then $log R >= (sigma a-o(1))m$. If also $epsilon<=2^(-kappa m)$ for fixed $kappa>0$, one may replace $a$ by $gamma(kappa)$. For $epsilon<=1/1024$ and $b<=q/256$ one has $log R >= (0.56 a-o(1))m$.]
+#box[Theorem 9.6. Uniform comparison for integer bases][
+Fix $theta,kappa>=0$ and $0<=c<1$. Suppose $b/q<=theta+o(1)$ and $epsilon<=min(c,2^(-kappa m))$. Then
+$ log R >= (g-o(1))m, quad
+ g=min(H,(a+kappa)/(1+2theta),(H+2kappa)/(1+4theta)). $
+If $P>=5m$, the stronger conclusion $log R>=(H-o(1))m$ holds for every such $c$, even with $kappa=0$. The exponent $H$ is best possible over balanced partitions.]
 
-#sub[The external comparison]
-Restrict to a diagonal $Y=Z'+G'+E'$ of order $r$ by Lemma 9.4 or 9.4a. The entries keep their arithmetic constraints. Place the three groups at the vertices of a unit equilateral triangle. The ordinary spectral functionals in #rc(20), Theorem 1.1, assign to a shared index of dimension $d$ between two points at distance $l$ the cost $l log d$. Costs add under tensor products and cannot increase under separate linear maps at the points. The cost of $Y$ is $3/2 log r$.
+#sub[Three useful cases]
+#table(columns:(1.78fr,1.18fr),
+ table.header(th[Conditions in addition to $epsilon<=c<1$],th[Guaranteed exponent]),
+ [$b/q=o(1)$], [$a=0.584962...$],
+ [$b/q<=1/256$], [$(128a)/129=0.580427...$],
+ [$b/q=o(1)$ and $epsilon<=2^(-m/3)$], [$H=0.918295...$])
+There is no bound on the real sizes of the entries of $G$. At $epsilon=1$ the assertion would fail with $E=T$ and $Z=G=0$.
 
-Write $cal(P)$ for the supremum over the compatible systems on the plane. With
-$ tau=log(1+3 norm(E')_F/sqrt(r))+b/(b+q) < 1, $
-the cited theorem, using diameter one and $r^3$ entries, gives
-$ (1-tau)(3/2 log r-cal(P)(Z')) <= 3tau log r + 3/2 log 3. $
-For each system the cost of a sum of at most three tensors on the triangle is at most the largest summand cost plus $3/2 log 3$. This follows by mapping the direct sum to the sum and using additivity before taking scaled logarithms. We will bound each summand using an extra point. Compatibility allows that point to be removed once its remaining factor is trivial.
-#foot[The numerical exponent $sigma a$ is approximately $0.37297$. The partition is fixed. Only the separated group may vary across terms. The planar theorem is used for the lower comparison. The placement and the restriction estimates are given here.]
+#sub[Proof strategy]
+When $P$ is large, we apply integer alternating sums to many copies of $T-E$. A term with too few divisible factors vanishes because its separated vectors are linearly dependent within some column. A nonzero sum cannot carry more divisibility than its real size allows. When $P$ is small, the denominator limits how many entries of $E$ can be nonzero. We find a large diagonal avoiding off-diagonal errors and choose one prime at which many diagonal entries remain visible.
 
-#pagebreak()
-== Optimizing the position of the contraction
-Group the restricted slices according to which vertex they separate. A nonempty group separating $A$ has the form
-$ sum_(i=1)^(R_A) f_i (a) g_i (b,c). $
-Let $X$ lie on the median at height $t$ above the midpoint of $B C$, where $0<=t<sqrt(3)/2$. Send an index $i$ of dimension $R_A$ between $A$ and $X$, and indices $b,c$ of dimension $r$ from $B,C$ to $X$. At $A$ map $i$ to $f_i$. At $X$ contract the three indices against the scalar array $g_i (b,c)$. This is a local linear map to a one-dimensional factor.
-
-#align(center)[
-#block(width:280pt,height:136pt)[
-#place(top+left,dx:140pt,dy:9pt,line(end:(-61pt,106pt),stroke:0.7pt+linecolor))
-#place(top+left,dx:140pt,dy:9pt,line(end:(61pt,106pt),stroke:0.7pt+linecolor))
-#place(top+left,dx:79pt,dy:115pt,line(end:(122pt,0pt),stroke:0.7pt+linecolor))
-#place(top+left,dx:140pt,dy:9pt,line(end:(0pt,85pt),stroke:1.6pt+accent))
-#place(top+left,dx:79pt,dy:115pt,line(end:(61pt,-21pt),stroke:1.6pt+accent))
-#place(top+left,dx:201pt,dy:115pt,line(end:(-61pt,-21pt),stroke:1.6pt+accent))
-#place(top+left,dx:140pt,dy:94pt,line(end:(0pt,21pt),stroke:(paint:muted,thickness:.7pt,dash:"dashed")))
-#for (x,y) in ((140,9),(79,115),(201,115),(140,94)){place(top+left,dx:x*1pt-2.7pt,dy:y*1pt-2.7pt,circle(radius:2.7pt,fill:accent))}
-#place(top+left,dx:149pt,dy:0pt,[$A$])
-#place(top+left,dx:62pt,dy:112pt,[$B$])
-#place(top+left,dx:209pt,dy:112pt,[$C$])
-#place(top+left,dx:148pt,dy:77pt,[$X$])
-#place(top+left,dx:149pt,dy:40pt,[$R_A$])
-#place(top+left,dx:106pt,dy:85pt,[$r$])
-#place(top+left,dx:171pt,dy:85pt,[$r$])
-#place(top+left,dx:144pt,dy:100pt,[$t$])
-]]
-
-Use the rotated construction for the other groups, deleting the extra factors before taking the sum. With $d=sqrt(3)/2-t$ this gives
-$ cal(P)(Z') <= d log R + sqrt(1+4t^2) log r + 3/2 log 3. $
-To maximize the resulting coefficient of $log r$, minimize $d s+sqrt(1+4t^2)$ for a trial ratio $s in [0,1]$. Differentiation gives the unique minimizer $t=s/(4sqrt(1-s^2/4))$ and value $(sqrt(3)s)/2+sqrt(1-s^2/4)$. This is increasing on the interval and equals $3/2$ at $s=sigma$. Fix this optimizing $t$ for $sigma$, giving $d=0.697850...$. For $tau<=1/2$ we obtain
-$ log R >= (sigma-(3tau)/(d(1-tau))) log r-O(1). $
-Both vanishing-error cases follow. For the fixed-error assertion Lemma 9.4 gives $tau<=log(1+9/1024)+1/257<0.017$ eventually. The displayed coefficient exceeds $0.56$. #qed
-#foot[The optimization is over the displayed three-wire construction. It makes no general assertion that a single contraction minimizes the spectral cost.]
+The argument uses the volume and repetition ideas of #rc(50) #rc(51) and the separation of local costs in #rc(20) #rc(52). We prove the comparison needed here directly. Theorem 9.6 uses no hypothesis about zeta zeros or arithmetic circuit complexity.
+#foot[The exponent is measured per row of the input matrix, with logarithms to base two. The proof of the large-$P$ assertion uses a block of the permutation table before diagonal extraction. This order of operations matters.]
 
 #pagebreak()
-== A range where the full diagonal survives <specialize>
-When the real error is small compared with the spacing of allowed entries, we can remove every corrupted position on a large restriction. An integral tensor can then be reduced modulo a prime. A complex decomposition of that tensor need not have integral factors, so we give the specialization argument.
+== One rational number for all primes <volume>
+Let $A$ be a nonzero rational three-tensor of dimensions $d_1,d_2,d_3$. At a finite set of primes $S$ suppose there are rational tensors
+$ A=Z_p+G_p, quad v_p (Z_p)>=-b_p, quad v_p (G_p)>=q_p, $
+where valuation bounds apply to every entry, $v_p (p)=1$, $v_p (0)=infinity$, $b_p>=0$ and $q_p>=1$ are integers. Let a positive integer $M$ clear the denominators of $A$ outside $S$, using only primes outside $S$. For each $p$ fix a complex slice decomposition of $Z_p$ with $R_(p,i)$ slices separating leg $i$. Define
+$ C(A)=log(M norm(A)_F)+1/2 sum_(i=1)^3 log d_i. $
 
-#box[Corollary 9.6a. An unconditional bound for any integer base][
-For $D>=2$, $b>=0$ and $q>=1$ integers, let $Z in D^(-b) ZZ$, $G in D^q ZZ$ entrywise and $T=Z+G+E$. If $D^b epsilon<=2^(-kappa m)/8$ for fixed $kappa>=0$, then
-$ log R >= (gamma(kappa)-o(1)) m. $
-In particular at $E=0$ the exponent is $h(1/3)$ with no restriction on $b/q$.]
+For a nonzero complex tensor $B$ obtained from $A$ by a separate linear map on each leg, let $B_i$ be its $i$-th flattening. Let $mu_i$ be the decreasing eigenvalue list of $B_i B_i^* slash norm(B)_F^2$, padded with zeros. Write $s_i (k)$ for the sum of its first $k$ entries, with $s_i (0)=0$.
 
-#run[Remove the exceptional entries.][Apply Lemma 9.4a to $D^b E$ if $kappa>0$, or Lemma 9.4 if $kappa=0$. The restricted scaled error has integral entries and squared norm at most $(1/16+o(1))r$ in the latter case and $o(r)$ in the former. Every nonzero costs at least one. For each nonzero entry discard its first index in all three groups. On the remaining diagonal of order $r'>=r/2$ the restricted $Z$ is integral and reduces to that diagonal in characteristic $p$ for any prime $p$ dividing $D$.]
+#box[Lemma 9.6a. A simultaneous valuation inequality][
+For every such $B$,
+$ sum_(p in S) ( q_p-(q_p+b_p) sum_(i=1)^3 s_i (R_(p,i)) ) log p <= C(A). $
+The approximants and their slice spaces may depend on $p$. The real size and denominators in $C(A)$ are those of the common tensor $A$.]
 
-#run[Reduce subspaces instead of individual slices.][Choose a valuation ring $V$ of $CC$ dominating $ZZ_((p))$ by #rc(48), Lemma 10.50.2. Its residue field has characteristic $p$. In each group take the span of the single-variable factors of the restricted slices separating that group. Denote their dimensions by $s_1,s_2,s_3$, with sum at most $R$.]
+#sub[Selecting three diagrams]
+Schur–Weyl projections are standard in tensor asymptotics #rc(55). Fix the tensor, its dimensions and the data at all primes. Take $N$ copies of $B$ and group corresponding legs. On each grouped leg the symmetric group on $N$ letters permutes the copies. Its orthogonal projections onto the sums of all irreducible subspaces of a given shape are indexed by partitions $lambda$ of $N$. For a partition we order the row lengths decreasingly and append zeros.
 
-For each nonzero span take a matrix of basis columns and a nonzero maximal minor of least valuation. Change basis so its selected rows form the identity. Every remaining entry is in $V$ by the ratios of minors. Subtracting this normalized matrix times the selected coordinates gives a projection killing the span. For the zero span take the identity. Each projection has entries in $V$. After reduction its kernel still has dimension $s_i$ by the identity rows.
+For the unit vector $(B slash norm(B)_F)^(⊗ N)$ the distribution of the shape on leg $i$, given by squared projected norms, is exactly the Schur–Weyl measurement on $(B_i B_i^* slash norm(B)_F^2)^(⊗ N)$. This follows by tracing out the other legs. By spectrum estimation #rc(53) the row lengths divided by $N$ converge in probability to $mu_i$.
+#foot[The maps making $B$ can involve irrational coefficients. They will select a nonvanishing test. We apply that test to the original rational array, so no height bound on the maps is needed.]
 
-The tensor product of the projections kills the restricted $Z$ over $CC$, hence kills the diagonal after reduction. Splitting each vector space as kernel plus complement shows that this diagonal is a sum of at most $sum_i s_i$ slices. The diagonal argument in §9.5 gives $R>=r'$, proving the claim. #qed
+#pagebreak()
+== An integer alternating test
+The projections on the three grouped legs commute. By a union bound, for arbitrarily large $N$ we may choose shapes $lambda_i$ whose joint projection is nonzero on $B^(⊗ N)$ and whose normalized row lengths approach $mu_i$. Equivalently take a sequence with tolerances tending to zero, increasing $N$ after each tolerance is fixed.
+
+#sub[From a projection to a sum with integer signs]
+For background on alternating invariants and slice rank see #rc(56). For a tableau of shape $lambda_i$ let $C_i$ be the signed sum over permutations within its columns and $U_i$ the unsigned sum over permutations within rows. The Young symmetrizer $U_i C_i$ generates the simple two-sided block of that shape in the complex group algebra #rc(54). Indeed its left ideal is the corresponding irreducible module, and a nonzero element of a full matrix block generates the block as a two-sided ideal.
+
+The central projector is thus a linear combination of terms $u U_i C_i v$ for permutations $u,v$. Expand the three projectors. Some triple of terms has nonzero output. Dropping their left factors leaves a nonzero output of the three column alternators after independently permuting the copies in each leg. These operators commute with applying the same local map in every copy. Their output on $A^(⊗ N)$ must therefore also be nonzero. Choose one nonzero coordinate $w_N$ there. It is rational, with all signs and permutations fixed simultaneously for every prime.
+
+#sub[Real size]
+A column of height $h$ alternates its $h$ indices. A nonzero coefficient row of the operator has distinct output indices within every column. It therefore has exactly $product h!$ nonzero coefficients, all equal to $plus.minus 1$, taking the product over columns on all three legs. A repeated index would give the zero row by cancellation. Each height on leg $i$ is at most $d_i$. Cauchy–Schwarz yields
+$ |w_N| <= norm(A)_F^N (product h!)^(1/2)
+ <= norm(A)_F^N product_(i=1)^3 d_i^(N/2). $
+Consequently $log |M^N w_N|<=N C(A)$.
+
+#sub[Why repetition helps]
+Alternating all three legs on the same group of copies kills a symmetric tensor power as soon as two copies can be exchanged. Independent column partitions avoid this cancellation. For instance, each column in the diagrams below alternates a pair of copies. Section D.5 evaluates the resulting test on the order-two diagonal.
+
+#let pairs(a,b,c,d) = grid(columns:(21pt,21pt),rows:(17pt,17pt),gutter:1.3pt,..(a,b,c,d).map(v=>rect(width:21pt, height:17pt, stroke:none, fill:tint, inset:1pt,align(center+horizon,text(size:10pt,fill:accent,weight:"bold",str(v))))))
+#block(above:8pt)[#align(center)[#grid(columns:(auto,auto,auto),gutter:30pt,..((1,2,3,4),(1,2,3,4),(1,3,2,4)).enumerate().map(item=>stack(dir:ttb,spacing:4pt,th[Leg #(item.first()+1)], pairs(..item.last()))))]]
+#foot[Only the selected column permutations enter the arithmetic estimate. Inserting the central projectors themselves would introduce denominators. This is why projection and evaluation are separate steps.]
+
+#pagebreak()
+== Counting the divisible factors
+Fix $p in S$. Expand $A^(⊗ N)$ by choosing $Z_p$ or $G_p$ at each copy. For the purpose of detecting zero terms only, expand each chosen $Z_p$ into its complex slices.
+
+On leg $i$ the separated vectors belong to one space of dimension at most $R_(p,i)$. A column of height $h$ can accept at most $min(h,R_(p,i))$ such vectors. Otherwise the alternating sum is zero by linear dependence. One can expand all other factors into simple tensors to see this with all remaining indices fixed. The independent permutations change the positions of vectors, but each separated vector is counted once on its own leg.
+
+Thus any surviving choice can use at most
+$ L_p = sum_(i=1)^3 sum_(j=1)^(R_(p,i)) lambda_(i,j) $
+copies of $Z_p$. This counts the boxes in the first $R_(p,i)$ rows of each diagram by columns. If a choice uses more copies, its entire rational contribution is zero. Return to the unexpanded rational tensors for all other choices. Every coordinate of such a contribution has valuation at least $q_p N-(q_p+b_p)L_p$. Taking signed sums preserves this lower bound, hence
+$ v_p (w_N) >= q_p N-(q_p+b_p)L_p. $
+No valuation is assigned to an individual complex slice.
+
+#sub[Combining the local estimates]
+At primes outside $S$, $M^N w_N$ is integral. The product formula for a nonzero rational number gives
+$ N C(A) >= log |M^N w_N|
+  >= sum_(p in S) (q_p N-(q_p+b_p)L_p) log p. $
+Divide by $N$. Along the selected sequence $L_p slash N$ tends to $sum_i s_i (R_(p,i))$ for every $p$. This proves Lemma 9.6a. #qed
+
+#sub[Specialization to one integer base]
+If $A=Z+G$ with $Z in D^(-b) ZZ$ and $G in D^q ZZ$, take all primes dividing $D$, $M=1$, $q_p=q v_p (D)$, $b_p=b v_p (D)$ and use the same decomposition at each prime. With $R_i$ the three slice counts,
+$ sum_i s_i (R_i) >= (1-C(A) slash P)/(1+b/q). $
+The argument also permits different approximants at different primes, since the choice of diagrams and of the nonzero coordinate used only $A$ and $B$.
+#foot[The limit in the proof is taken separately at each fixed input size. In particular, no spectrum estimation rate uniform in a growing number of tensor coordinates or primes is required.]
+
+#pagebreak()
+
+== Keeping the spectrum spread under error
+For a three-tensor $U$ let $U_i$ denote its $i$-th matrix flattening, and let $norm(dot)_("op")$ be the largest singular value. We need only an upper bound on each of these three values relative to the total norm.
+
+#box[Lemma 9.6b. Stability by projection][
+Suppose $K>0$, $U!=0$, $norm(U_i)_("op")^2<=norm(U)_F^2/K$ for all $i$ and $norm(A-U)_F<=c norm(U)_F$ with $0<=c<1$. For $A=Z+G$ in the single-base setting of Lemma 9.6a,
+$ R >= ((1-c)^3 K)/96 dot (1-C(A) slash P)/(1+b/q). $]
+
+#run[Proof.][Put $s=floor((1-c)K/6)$. In leg $i$ let $Pi_i$ project off the $s$ leading left singular vectors of $A_i$. Set $Pi=Pi_1 ⊗ Pi_2 ⊗ Pi_3$ and $B=Pi A$. The loss in squared norm on $U$ is at most the sum of the three one-leg losses, since the projections on different legs commute. Thus]
+$ norm(Pi U)_F^2 >= (1-3s/K) norm(U)_F^2, quad
+ norm(B)_F >= (1-c)/2 norm(U)_F. $
+Indeed $norm(B)_F>=norm(Pi U)_F-c norm(U)_F$, and $sqrt(1-x)>=1-x$ on $[0,1]$. Projecting away the leading directions makes
+$ norm(B_i)_("op")^2 <= norm(A)_F^2/(s+1) <= (4 norm(U)_F^2)/(s+1), $
+since the other projections are contractions. Each normalized marginal eigenvalue of $B$ is therefore at most $96 slash ((1-c)^3 K)$. Use $s_i (R_i)<=96 R_i slash ((1-c)^3 K)$ in Lemma 9.6a. #qed
+
+#sub[An immediate consequence for a diagonal]
+If $U$ is the order-$r$ diagonal with three legs, take $K=r$. The ambient dimensions are $r,r,r$ and $norm(A)_F<=2sqrt(r)$, so $C(A)<=2 log r+1$ when $M=1$. In particular, for any fixed $c<1$ and $delta>0$, if $P>=(2+delta)log r$ and $b/q$ is bounded, then $R$ is at least a positive constant times $r$ for large $r$.
+
+The projection need not take a diagonal to a diagonal. Its purpose is to spread the normalized spectra used in the choice of diagrams. Performing an irrational projection on the input to a divisibility argument would in general lose the arithmetic hypothesis.
+#foot[For several primes the same proof gives $sum_p (q_p+b_p)R_p log p >= ((1-c)^3 K)/96 dot (sum_p q_p log p-C(A))$, with $R_p=sum_i R_(p,i)$.]
+
+#pagebreak()
+== The full exponent from a block of states <states>
+We prove the assertion of Theorem 9.6 for $P>=5m$. A state can represent many matchings, and different states need not represent the same number. We choose one actual matching per state after grouping states of comparable size. This retains the entrywise congruences.
+
+#sub[Selecting a block]
+Choose constants $c<c_1<c_2<1$ and $delta>0$ so small that $(1+delta)^3 c_1^2<c_2^2$. For color $i$ use the row and column states of Lemma 9.4a, now allowing every matching size $x_i$. Group the states by $x_i$ and by a bin
+$ w_i <= d_i (s)<(1+delta) w_i, quad w_i=(1+delta)^j, $
+for the number of matchings realizing the state. There are polynomially many triples of bins and counts, since $d_i (s)<=m!$. A block contains *all* triples of matchings in the three selected classes.
+
+Under a uniform permutation the counts are within $m^(2/3)$ of $m/3$ with probability $1-o(1)$ by the variance bound of §9.2. Discard atypical blocks and those of probability below $1/(m J)$, where $J$ counts all blocks. The discarded mass is $o(1)$. The blocks are disjoint even on nonpermutations, so some remaining block has probability $p>=1/(m J)$ and total squared error on the entire block at most $c_1^2 p m!$. Otherwise the total exceeds $c^2 m!$ for large $m$.
+
+#sub[Choosing the representatives]
+In each selected state independently choose a uniform matching. The resulting restriction of $T$ is the zero-one tensor $U$ on states whose ones are triples summing to $bold(1)$. If there are $F$ such triples, then
+$ F product_i w_i <= p m! <= F (1+delta)^3 product_i w_i. $
+Every entry of the block has inclusion probability at most $1 slash (product_i w_i)$. The expected squared error is therefore below $c_2^2 F$. Fix representatives attaining this bound and let $A$ be the corresponding restriction of $T-E$.
+
+#sub[Why this restriction is useful]
+Two states determine the only possible third state of a permutation. The rows of each flattening of $U$ thus have disjoint supports, and the square of its operator norm is its largest vertex degree. High degree in one state would mean that a single matching can be completed to too many permutations.
+#foot[The block probability counts permutations. Its numerical error includes every mixed triple in the block, even if that triple violates the permutation constraints.]
+
+#pagebreak()
+== Estimating the degree and the real cost
+For a state of color $i$, fix one matching representing it. Each incident edge supplies at least $w_j w_k$ completions, where $j,k$ are the other colors. The completions differ and there are at most $(m-x_i)!$ in all. Since $w_i<=x_i!$,
+$ norm(U_i)_("op")^2/F
+ <= ((m-x_i)!)/(w_j w_k F)
+ <= ((1+delta)^3)/(p binom(m,x_i)) = 2^(-H m+o(m)) $
+where the last expression bounds the ratio from above by Stirling. We may take $K=2^(H m-o(m))$.
+
+Each group has at most $2^(2m)$ states. An edge specifies a partition of the rows and a partition of the columns into three colors, so $F<=3^(2m)$. Consequently
+$ C(A) <= 1+1/2 log F+3m <= 1+(3+log 3)m. $
+For $P>=5m$ the factor $1-C(A) slash P$ stays bounded away from zero. Lemma 9.6b gives $R>=2^(H m-o(m))$, since coordinate restriction cannot increase slice rank. This proves the large-divisibility assertion. In fact any fixed coefficient strictly above $3+log 3$ in place of five suffices. #qed
+
 #sub[Sharpness over balanced partitions]
-When $3$ divides $m$, give each group a block of $m/3$ whole rows. Take $Z=T$ and $G=E=0$. Group the accepted assignments by the column set used by the first block. For each such set, the indicator that the first block matches exactly those columns times the indicator that the remaining two blocks match the complement is one slice. Their sum is $T$. Thus $binom(m,m/3)$ slices suffice for this partition, matching the exponent $h(1/3)$ in the exact case.
-#foot[This argument requires no planar spectral theorem. The loss for dense dyadic errors in Theorem 9.6 occurs in a different regime, where counting their nonzero positions may be ineffective.]
+When $m$ is divisible by three, split the rows into three equal blocks. Take $Z=T$, $G=E=0$. For each set of $m/3$ columns use the product of the indicator that the first block matches exactly those columns and the indicator that the other two blocks jointly match the complement. This is one slice. Summing gives $T$ with $binom(m,m/3)$ slices, matching the exponent $H$.
+
+#sub[Why a large modulus can help with a dense error]
+The number of entries of the truth table is $2^(m^2)$. Its direct use in the comparison would charge a quadratic term in the logarithm of the dimensions. Grouping by matching multiplicity first leaves only $O(m)$ bits of cost. A congruence carrying a linear number of bits can now control a constant relative numerical error.
+
+In particular at $D=2$, $q=5m$, $b=m$, and $epsilon<=0.9$, a representation still requires $2^((H-o(1))m)$ slices. The conclusion holds for the stated decomposition of the full table. An approximation specified only on permutation inputs would leave the other entries uncontrolled.
+#foot[The constants in the proof can depend on the fixed gap between the relative error and one. The example illustrates a regime in which counting the nonzero error entries alone gives little information.]
 
 #pagebreak()
+== Sampling with a fixed relative error
+For all modulus sizes we first record a refinement of the sampling argument. Fix a constant $0<=c<1$ and suppose $epsilon<=c$. Choose $c<c_0<1$. A fraction at least $1-c^2 slash c_0^2$ of the permutations have $|E|<=c_0$. Call these permutations good. Their numerical entries in $T-E$ lie in $[1-c_0,1+c_0]$.
 
+#box[Lemma 9.6c. Mixed entries of a sampled table][
+Fix any family of good permutations of density bounded below by a positive constant. There is a typical type within this family of mass $p>=1 slash poly(m)$ among all permutations. Draw $N$ independent permutations from that family and type. For $v=2,3$, the expected number of off-diagonal permutation entries using $v$ distinct sample indices is $O(N^v U_v)$, where
+$ U_2=2^(-H m+O(sqrt(m)+log m)), quad
+ U_3=2^(-2a m+O(sqrt(m)+log m)). $
+The expected sum of squared errors on *all* positions using $v$ distinct samples, including nonpermutations, is $O(epsilon^2 N^v U_v)$.]
+
+#run[Proof.][Choose the constant in the $O(sqrt(m))$ typicality window large enough that the mass outside is less than half the given density, by §9.2. There are at most $(m+1)^3$ types. For each group of colors using the same sample, a prescribed projection with $j$ selected cells has probability at most $(m-j)! slash (p m!)$. This counts completions before the family restriction. Multiply the bounds for independent samples and sum over the $m!$ permutation entries, or weight all entries by their squared errors. The estimates now follow as in Lemma 9.4. #qed]
+
+#sub[Consequence for the real norm]
+For every fixed $0<s<a$ take $N=floor(2^(s m))$. The expected accident count and total mixed squared error are both $o(N)$. Choose an outcome where their sum is $o(N)$ and remove one index per accident in all groups. This leaves an actual diagonal of order $r=N-o(N)$ with squared error at most $c_0^2 r+o(r)$. Identical projections in one group would create a mixed permutation, so no duplicate index survives.
+
+For $kappa>0$ and $s<min(H,a+kappa)$ Lemma 9.4a gives a diagonal of order at least $N$ whose squared error divided by its order tends to zero. Restrict to $N$ common indices uniformly. Each position survives with probability at most the retained fraction, so some choice has squared error $o(N)$.
+#foot[Conditioning on a family of positive density keeps the diagonal values under control even when the global relative error is close to one. It also permits selection of one useful prime before sampling.]
+
+#pagebreak()
+== The smaller moduli <specialize>
+We finish Theorem 9.6. Fix $0<s<g$, then choose $s<t<g$. For lengths with $P>=2t m$ use the diagonal of order $r=2^(s m+o(m))$ just obtained. Its error is bounded by a constant below one times $sqrt(r)$. Lemma 9.6b gives $R=Omega(r)$ because $C(A)<=2 log r+1$ on this restriction. It remains to consider $P<2t m$.
+
+#sub[When the scaled error is exponentially small]
+Put $k=kappa-2theta t$. The integer array $D^b E$ has norm at most $2^((-k+o(1))m) sqrt(m!)$. If $k>0$, choose $0<k'<k$ with $a+k'>t$, possible since $(1+2theta)t<a+kappa$. Apply Lemma 9.4a to $D^b E$ with rate $k'$. Each nonzero entry costs at least one in squared norm. Delete one index per nonzero in all three groups. An order $2^(min(H,a+k')m-o(m))$ diagonal remains, with zero numerical error. On it $Z$ is integral and reduces to the diagonal modulo any prime dividing $D$.
+
+#sub[When diagonal entries themselves may have errors]
+Suppose $k<=0$. For a good permutation as defined before Lemma 9.6c, let $u$ be its entry of $T-E$. Then $D^b u$ is a positive integer at most $D^b (1+c_0)$. Choose $p$ among primes dividing $D$ with probability $v_p (D) log p slash log D$. The probability that $v_p (u)>=q v_p (D)$ is at most
+$ (b log D+log(1+c_0))/((b+q) log D). $
+Indeed each such prime divides $D^b u$ to order at least $(b+q)v_p (D)$. Since $P>=1$, $log(1+c_0)<1$ and $b/q$ is bounded, a fixed positive fraction of good permutations survives the strict reverse inequality at some common prime $p$.
+
+Apply Lemma 9.6c to this family with $N=floor(2^(s m))$. The number of mixed entries with nonzero numerical error is bounded by their squared error sum multiplied by $D^(2b)$. Adding the accidental permutations, the expected number of positions to delete is at most
+$ O((1+2^((-2k+o(1))m))(N^2 U_2+N^3 U_3)) = o(N). $
+Indeed $s<t<H+2k$ and $s<t<a+k$ by the definition of $g$. Delete one index per offending position. In the remaining subtable all off-diagonal entries of $Z$ have valuation at least $q v_p (D)$. Its diagonal entries have strictly smaller valuation, since $Z=T-E-G$.
+#foot[For a composite base the prime can depend on the input length. The selection is simultaneous for the retained permutations. The restriction and the choice of prime are existence arguments.]
+
+#pagebreak()
+== Reduction of the slice spaces
+Scale the first leg at each surviving index by the reciprocal of the corresponding diagonal entry of $Z$. These rational scalings preserve slice rank. All entries now belong to the local ring $ZZ_((p))$ and the reduction is a diagonal of ones. In the zero-error case the same reduction already holds without scaling.
+
+#sub[Why complex factors cause no problem]
+Choose a valuation ring $V$ of $CC$ dominating $ZZ_((p))$ by #rc(48), Lemma 10.50.2. The residue field has characteristic $p$. In each group take the span of the separated factors of the restricted and scaled slices. Denote the three dimensions by $s_i$ with sum at most $R$.
+
+For each nonzero span take a matrix of basis columns and a nonzero maximal minor of least valuation. Change basis so its selected rows form the identity. Every entry then belongs to $V$ by the ratios of minors. Subtracting this normalized matrix times the selected coordinates gives a projection killing the span. For the zero span take the identity. Each projection has entries in $V$ and after reduction its kernel still has dimension $s_i$ by the identity rows.
+
+The tensor product of these projections kills the scaled $Z$ over $CC$. After reduction it kills the diagonal. Splitting each space into kernel and complement shows that the diagonal is a sum of at most $sum_i s_i$ slices, by grouping terms according to the first kernel factor. The diagonal argument of §9.5 gives $R$ at least its order. Hence $log R>=s m-o(m)$ for every fixed $s<g$, proving Theorem 9.6. #qed
+
+#sub[How the three rates arise]
+The diagonal cannot uniformly exceed exponent $H$. At the transition $P=2t m$ the denominator may cost $2theta t m$ bits. For triples from three independent samples the numerical error count requires $t<a+kappa-2theta t$. For triples from two samples it requires $t<H+2kappa-4theta t$. These give the two remaining terms in $g$.
+
+#sub[Two limits of the comparison]
+The proof permits a different separated leg in each slice. It does require the same underlying partition of the input cells for the entire sum. It also charges relative error on the full truth table. Neither a family of unrelated partitions nor agreement only on the promise of being a permutation meets these hypotheses.
+#foot[The small-modulus argument is specific to the arithmetic grid of entries. The sum over primes in Lemma 9.6a instead uses the valuation bounds on rational arrays, and does not require a common integer base.]
+
+]
+#pagebreak()
 
 == 9.6. What algebraic queries can recover <oracle>
 
@@ -1827,7 +1969,7 @@ For every balanced two-color partition through $m=4$, form the nonzero blocks in
 For every equal-size labelled three-color partition of a $3 times 3$ array, group permutations by the counts in the three colors. Test the projection multiplicity bounds and prune off-diagonal permutation entries. All 1,680 partitions, 7,584 types and 38,592 hybrid entries passed. These checks establish neither a limiting sampling rate nor a general tensor estimate.
 
 For 1,056 matrices of orders two through twelve, use integer bases two and three, denominator exponents zero through three and divisibility exponents one and two. Add a perturbation with norm at most half the norm of the identity and compute rank by exact integer elimination after clearing denominators. All examples satisfy the relaxed bound of Proposition 9.5.
-#foot[The experiments test finite identities and implementations. The quantitative hypothesis in §8 and the spectral comparison in Theorem 9.6 remain external inputs. No claim of formal verification is made.]
+#foot[The experiments test finite identities and implementations. The quantitative hypothesis in §8 remains an external input. Theorem 9.6 is independent of it. No claim of formal verification is made.]
 
 #pagebreak()
 == D.2. Finite checks for the threshold <checkcrypto>
@@ -1884,9 +2026,87 @@ For $ell=4$ enumerate the $48$ split points at the second level and their $24$ o
 + In a six-by-six array color cell $(i,j)$ by $i+j$ modulo three. The $195$ state triples for counts $(2,2,2)$ represent $216$ permutations. Compare their weighted sum with direct enumeration and check the conditional degree and incident-pair estimates of Lemma 9.4a.
 + On three rows of different colors enumerate all $3,125$ choices of two offsets and three column weights modulo five with $S={0,1}$. Check the exact edge and incident-pair probabilities and every mixed triple on each isolated matching.
 + For the order-three diagonal over $F_2$ test all $190$ triples of subspaces with total dimension below three. Some triple of annihilating forms always has nonzero contraction.
-+ Check the value and derivative at the optimizing height in Theorem 9.6, compare with $10,001$ heights between zero and one half, and check the fixed-error coefficient numerically.
++ Check the value and derivative at the optimizing height in Appendix E, compare with $10,001$ heights between zero and one half, and check the fixed-error coefficient numerically.
 
 #foot[These checks do not prove security, the planar comparison, or any of the limiting exponents. The numerical optimization is a check on the analytic proof.]
+#pagebreak()
+
+== D.5. A four-copy alternating test
+Here is a small instance of the test in Lemma 9.6a that can be checked without computing any Young projectors. On four tensor copies, choose a partition into two pairs independently for each leg. For the first and second legs use $(12)(34)$, and for the third use $(13)(24)$. Within each pair take the signed difference between the two assignments of indices $0,1$. This defines a degree-four polynomial $w$ in the entries of an order-two three-tensor.
+
+#sub[Why the pairings matter]
+Write $X,Y$ for its two matrix slices in the first direction. Expanding the six signed differences gives
+$ w=-2 "disc"_t det(X+t Y), quad
+ "disc"_t (a+b t+c t^2)=b^2-4 a c. $
+Thus $w$ is a scalar multiple of the classical two-by-two-by-two hyperdeterminant #rc(57). On the order-two diagonal its value is $-2$. Using the same pairing in all three directions would give zero identically. Each coordinate expansion before collecting terms has $64$ distinct ordered products, so $|w(A)|^2<=64 norm(A)_F^8$.
+
+#sub[Two places with different slice spaces]
+Take integer tensors $S_2,S_3$ each consisting of one slice, on different legs, and an arbitrary integer tensor $H_0$. Let $a=2^(q_2+b_2)$, $b=3^(q_3+b_3)$ and
+$ W=b S_2+a S_3+a b H_0, quad A=W slash (2^(b_2) 3^(b_3)). $
+At two the first summand is the approximant after clearing denominators. At three the second summand plays that role. Each separated space can occupy at most two positions, one per column. Thus $a^2 b^2$ divides $w(W)$. The computation checks divisibility and the real bound on the same nonzero integer.
+
+#sub[Exact checks in the companion program]
+#table(columns:(1.17fr,2.53fr),
+ table.header(th[Test],th[Coverage]),
+ [Alternation], [Of 27 pairing patterns, 18 give nonzero polynomials. The displayed test is nonzero on 134 of 256 binary arrays.],
+ [Order of vanishing], [All eight linear coefficients and the constant in $w(S+X)$ vanish for 2,187 choices of a slice $S$.],
+ [Simultaneous tests], [2,916 seeded tensors with $1<=q_i<=3$ and $0<=b_i<=2$ pass both inequalities.],
+ [Prime selection], [212,418 cases with integer bases two through twenty and diagonal values between $1/4$ and $7/4$.],
+ [State blocks], [Two multiplicity classes account for all 216 permutations of type $(2,2,2)$ in the six-by-six example of §D.4. Every leg satisfies the degree bound.])
+#foot[See #raw("checks/verify_valuation.py"). The calculations test selected finite identities. They do not test the asymptotic concentration theorem or establish that no earlier proof of the general bound exists.]
+#pagebreak()
+
+= E. A separate planar estimate <planar>
+Put $a=log(3/2)$, $H=h(1/3)$ and $gamma(kappa)=min(H,a+kappa)$. Let $R$ be the number of real or complex slices representing $Z$ for a fixed balanced three-group partition. We first treat errors that need not be sparse. The argument here records a geometric cost estimate for a contraction at a movable point. It uses the planar two-error theorem of #rc(20) independently of Theorem 9.6.
+
+#result[Proposition E.1. A bound from the planar functional][
+Let $T=Z+G+E$ as in §9.5 with $Z in 2^(-b) ZZ$ and $G in 2^q ZZ$ entrywise. Put $epsilon=norm(E)_F/sqrt(m!)$ and
+$ sigma=(3 sqrt(3)-sqrt(7))/4 = 0.637600... . $
+If $epsilon=o(1)$ and $b/q=o(1)$, then $log R >= (sigma a-o(1))m$. If also $epsilon<=2^(-kappa m)$ for fixed $kappa>0$, one may replace $a$ by $gamma(kappa)$. For $epsilon<=1/1024$ and $b<=q/256$ one has $log R >= (0.56 a-o(1))m$.]
+
+#sub[The external comparison]
+Restrict to a diagonal $Y=Z'+G'+E'$ of order $r$ by Lemma 9.4 or 9.4a. The entries keep their arithmetic constraints. Place the three groups at the vertices of a unit equilateral triangle. The ordinary spectral functionals in #rc(20), Theorem 1.1, assign to a shared index of dimension $d$ between two points at distance $l$ the cost $l log d$. Costs add under tensor products and cannot increase under separate linear maps at the points. The cost of $Y$ is $3/2 log r$.
+
+Write $cal(P)$ for the supremum over the compatible systems on the plane. With
+$ tau=log(1+3 norm(E')_F/sqrt(r))+b/(b+q) < 1, $
+the cited theorem, using diameter one and $r^3$ entries, gives
+$ (1-tau)(3/2 log r-cal(P)(Z')) <= 3tau log r + 3/2 log 3. $
+For each system the cost of a sum of at most three tensors on the triangle is at most the largest summand cost plus $3/2 log 3$. This follows by mapping the direct sum to the sum and using additivity before taking scaled logarithms. We will bound each summand using an extra point. Compatibility allows that point to be removed once its remaining factor is trivial.
+#foot[This appendix is independent of the proof of Theorem 9.6. The partition is fixed. Only the separated group may vary across terms. The planar theorem is used for the lower comparison. The placement and the restriction estimates are given here.]
+
+#pagebreak()
+== Optimizing the position of the contraction
+Group the restricted slices according to which vertex they separate. A nonempty group separating $A$ has the form
+$ sum_(i=1)^(R_A) f_i (a) g_i (b,c). $
+Let $X$ lie on the median at height $t$ above the midpoint of $B C$, where $0<=t<sqrt(3)/2$. Send an index $i$ of dimension $R_A$ between $A$ and $X$, and indices $b,c$ of dimension $r$ from $B,C$ to $X$. At $A$ map $i$ to $f_i$. At $X$ contract the three indices against the scalar array $g_i (b,c)$. This is a local linear map to a one-dimensional factor.
+
+#align(center)[
+#block(width:280pt,height:136pt)[
+#place(top+left,dx:140pt,dy:9pt,line(end:(-61pt,106pt),stroke:0.7pt+linecolor))
+#place(top+left,dx:140pt,dy:9pt,line(end:(61pt,106pt),stroke:0.7pt+linecolor))
+#place(top+left,dx:79pt,dy:115pt,line(end:(122pt,0pt),stroke:0.7pt+linecolor))
+#place(top+left,dx:140pt,dy:9pt,line(end:(0pt,85pt),stroke:1.6pt+accent))
+#place(top+left,dx:79pt,dy:115pt,line(end:(61pt,-21pt),stroke:1.6pt+accent))
+#place(top+left,dx:201pt,dy:115pt,line(end:(-61pt,-21pt),stroke:1.6pt+accent))
+#place(top+left,dx:140pt,dy:94pt,line(end:(0pt,21pt),stroke:(paint:muted,thickness:.7pt,dash:"dashed")))
+#for (x,y) in ((140,9),(79,115),(201,115),(140,94)){place(top+left,dx:x*1pt-2.7pt,dy:y*1pt-2.7pt,circle(radius:2.7pt,fill:accent))}
+#place(top+left,dx:149pt,dy:0pt,[$A$])
+#place(top+left,dx:62pt,dy:112pt,[$B$])
+#place(top+left,dx:209pt,dy:112pt,[$C$])
+#place(top+left,dx:148pt,dy:77pt,[$X$])
+#place(top+left,dx:149pt,dy:40pt,[$R_A$])
+#place(top+left,dx:106pt,dy:85pt,[$r$])
+#place(top+left,dx:171pt,dy:85pt,[$r$])
+#place(top+left,dx:144pt,dy:100pt,[$t$])
+]]
+
+Use the rotated construction for the other groups, deleting the extra factors before taking the sum. With $d=sqrt(3)/2-t$ this gives
+$ cal(P)(Z') <= d log R + sqrt(1+4t^2) log r + 3/2 log 3. $
+To maximize the resulting coefficient of $log r$, minimize $d s+sqrt(1+4t^2)$ for a trial ratio $s in [0,1]$. Differentiation gives the unique minimizer $t=s/(4sqrt(1-s^2/4))$ and value $(sqrt(3)s)/2+sqrt(1-s^2/4)$. This is increasing on the interval and equals $3/2$ at $s=sigma$. Fix this optimizing $t$ for $sigma$, giving $d=0.697850...$. For $tau<=1/2$ we obtain
+$ log R >= (sigma-(3tau)/(d(1-tau))) log r-O(1). $
+Both vanishing-error cases follow. For the fixed-error assertion Lemma 9.4 gives $tau<=log(1+9/1024)+1/257<0.017$ eventually. The displayed coefficient exceeds $0.56$. #qed
+#foot[The optimization is over the displayed three-wire construction. It makes no general assertion that a single contraction minimizes the spectral cost.]
+
 #pagebreak()
 
 = References <references>
@@ -1964,3 +2184,19 @@ For $ell=4$ enumerate the $48$ split points at the second level and their $24$ o
 #refitem(47)[F. A. Behrend. #ext("https://pmc.ncbi.nlm.nih.gov/articles/PMC1078964/")[On Sets of Integers Which Contain No Three Terms in Arithmetical Progression]. PNAS 32, 1946. D. Coppersmith and S. Winograd. #ext("https://doi.org/10.1016/S0747-7171(08)80013-2")[Matrix Multiplication via Arithmetic Progressions]. _Journal of Symbolic Computation_ 9, 1990.]
 #refitem(48)[The Stacks Project Authors. #ext("https://stacks.math.columbia.edu/tag/00I8")[Valuation rings]. Lemmas 10.50.2 and 10.50.4 on existence of a dominating valuation ring and comparison of divisibility.]
 #refitem(49)[J. Benaloh and J. Leichter. #ext("https://viterbi-web.usc.edu/~shanghua/teaching/Fall2014-476/BenalohLeichter.pdf")[Generalized Secret Sharing and Monotone Functions]. CRYPTO 1988. Sharing on monotone formulas.]
+
+#pagebreak()
+== References for the arithmetic comparison
+#refitem(50)[L. Alpöge. #ext("https://alpo.ge/remark.pdf")[Announcement on the Riemann hypothesis], November 2026, p. 1. For the shortened formal development see L. Sernau and collaborators, #ext("https://github.com/lsernau/grh-lean")[GRH in Lean].]
+#refitem(51)[M. O. Rubinstein. #ext("https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf")[An outline of the shortened proof of the Riemann Hypothesis]. Version 1.5.15, 11 December 2026. See steps 5–10 on divisibility, volumes and iteration, and #ext("https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/index.html")[the guide to the two developments].]
+#let adel = root+"preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/"
+#refitem(52)[OpenAI. #ext(adel+"paper.pdf")[Adelic comparison for tensors and Hodge filtrations]. 11 December 2026. See the #ext(adel+"build/main.tex#L386-L422")[adelic comparison theorem for tensors], especially the sum of local inequalities.]
+#refitem(53)[M. Keyl and R. F. Werner. #ext("https://arxiv.org/abs/quant-ph/0102027")[Estimating the Spectrum of a Density Operator]. _Physical Review A_ 64, 052311, 2001. Convergence of normalized Young diagrams under the Schur–Weyl measurement.]
+#refitem(54)[J. Stevens. #ext("https://math.uchicago.edu/~may/REU2016/REUPapers/Stevens.pdf#page=8")[Schur–Weyl Duality]. University of Chicago, 2016. Theorem 2.1 and the discussion of simple matrix blocks on pp. 8–9.]
+#refitem(55)[M. Christandl, P. Vrana and J. Zuiddam. #ext("https://arxiv.org/abs/1709.07851")[Universal points in the asymptotic spectrum of tensors]. Schur–Weyl projections and quantum functionals.]
+#refitem(56)[A. Amanov and D. Yeliussizov. #ext("https://arxiv.org/abs/2107.08864")[Tensor slice rank and Cayley’s first hyperdeterminant] and #ext("https://arxiv.org/abs/2504.15413")[Highest weight vectors of tensors].]
+#refitem(57)[M. R. Bremner, M. G. Bickis and M. Soltanifar. #ext("https://arxiv.org/abs/1106.5068")[Cayley’s hyperdeterminant. A combinatorial approach via representation theory]. The degree-four invariant used in §D.5.]
+#sub[Use of these sources]
+The comparison of a real volume bound with accumulated divisibility in #rc(50) #rc(51) motivates repeating the same test many times. Here repetition takes the form of tensor powers. Independent column alternations on the three legs replace a single determinant. The common rational coordinate allows local lower bounds to be added even when the approximants depend on the prime, a question motivated by #rc(52).
+
+The proof of Lemma 9.6a uses the standard representation theory in #rc(53) #rc(54) and the product formula over the rationals. It does not invoke theta lifts, a statement about zeta zeros, or the adelic comparison theorem. Appendix E separately identifies where the planar theorem of #rc(20) is used.

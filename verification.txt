@@ -1,4 +1,4 @@
-Certified Algorithm Discovery / Version 14
+Certified Algorithm Discovery / Version 15
 
 --- verify_proof_reuse.py ---
 Ref-3 selector, 64 local truth assignments.
@@ -30,6 +30,13 @@ Weighted states: 195 edges, 216 permutations of type (2,2,2).
 Progression hashing: 3,125 choices, edge and incident-pair laws verified.
 Planar comparison: sigma=0.637600278, height=0.168175117, rate=0.372972253.
 Diagonal order three: 190 subspace triples of total dimension below three.
+
+--- verify_valuation.py ---
+Column tests: 27 patterns, 18 nonzero polynomials, 134/256 nonzero binary values.
+Vanishing: constant and all eight linear coefficients vanish on 2,187 slices.
+Two primes: 2,916 rational arrays, 2,916 nonzero tests passed both bounds.
+Prime selection: 212,418 scaled entries in [1/4,7/4] for bases 2 through 20.
+Degree bound: 2 exact bins, 216 permutations, all three legs.
 
 --- sat_self_reduction.py ---
 Checked the control and terminal certificates on 512 small CNFs.
@@ -89,4 +96,4 @@ Six-bit circuit: 64 CNF projections, 4,032 inconsistent queries, all single rows
 Repeated powers: 256 sparse polynomials and cubed permutation tests at m=2,3 recovered.
 Decoder: 81,920 cases; the three hit counts are 4,096, 4,032, 3,970.
 
-PASS. All 9 programs completed with assertions enabled.
+PASS. All 10 programs completed with assertions enabled.
