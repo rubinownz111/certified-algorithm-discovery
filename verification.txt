@@ -1,4 +1,4 @@
-Certified Algorithm Discovery / Version 13
+Certified Algorithm Discovery / Version 14
 
 --- verify_proof_reuse.py ---
 Ref-3 selector, 64 local truth assignments.
@@ -7,6 +7,29 @@ Polynomial graphs, 16 families, 294024 boundary unions.
 Adaptive sharing, 243 policies, 15552 transcripts with multiplicity.
 Packed sharing, 1344 full projections, 143360 reconstructions.
 Toy witnesses, 24 mixed-mode recoveries, 180 bad share bits rejected.
+
+--- check_graph_sharing.py ---
+GF(4) separation: 12 cells hide, 10 cells recover.
+GF(4) weight 1: 16 profiles, including 16 unweighted.
+GF(4) weight 2: 136 profiles, including 120 unweighted.
+GF(4) weight 3: 816 profiles, including 560 unweighted.
+GF(4) weight 4: 3876 profiles, including 1820 unweighted.
+GF(8) leakage: 8064 rank checks, including all 2016 pairs.
+GF(11) decoding: 1848 erasure/error cases, full coefficients recovered.
+counting: 10,368 rows, 169,869,312 cells, 4,957,466,067,456 public bits before CNF.
+graph: 168 rows, 43,008 cells, 374,407,680 public bits before CNF.
+graph with leakage and damage: 200 rows, 51,200 cells, 445,710,848 public bits before CNF.
+
+--- verify_bounds.py ---
+Public length: 8,832 exact collision bounds with two secrets.
+Weighted sharing: [7, 28, 84, 210] profiles at weights 1–4. Mixed-opening example passed.
+Overlapping populations: 32 subsets, 8 qualifying sets.
+GF(16): 48 split points, 24 translation orbits, 12 evaluation spaces.
+Tower parameters: 2,208 cases including 748 intermediate choices.
+Weighted states: 195 edges, 216 permutations of type (2,2,2).
+Progression hashing: 3,125 choices, edge and incident-pair laws verified.
+Planar comparison: sigma=0.637600278, height=0.168175117, rate=0.372972253.
+Diagonal order three: 190 subspace triples of total dimension below three.
 
 --- sat_self_reduction.py ---
 Checked the control and terminal certificates on 512 small CNFs.
@@ -66,4 +89,4 @@ Six-bit circuit: 64 CNF projections, 4,032 inconsistent queries, all single rows
 Repeated powers: 256 sparse polynomials and cubed permutation tests at m=2,3 recovered.
 Decoder: 81,920 cases; the three hit counts are 4,096, 4,032, 3,970.
 
-PASS. All 7 programs completed with assertions enabled.
+PASS. All 9 programs completed with assertions enabled.

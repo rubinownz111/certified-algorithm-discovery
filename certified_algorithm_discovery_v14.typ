@@ -1,5 +1,5 @@
 #set document(title: "Certified Algorithm Discovery Under Finite Resource Bounds", author: "Anonymous",
-  description: "Version 13. Adaptive reuse of Resolution proofs, inverse parity and tensor bounds for the permutation predicate.",
+  description: "Version 14. Adaptive reuse of Resolution proofs, inverse parity and tensor bounds for the permutation predicate.",
   keywords: ("Resolution", "proof complexity", "pseudorandom functions", "one-way functions", "parity", "circuit complexity", "IPS"))
 #let ink = rgb("#162b36")
 #let accent = rgb("#00655d")
@@ -58,7 +58,7 @@
     rule()
     v(3pt)
     set text(font: sans, size: 8.8pt, fill: muted)
-    [Anonymous  #h(6pt) / #h(6pt) Version 13 #h(1fr) #counter(page).display("1") #text(fill: muted)[ \/ #counter(page).final().first()]]
+    [Anonymous  #h(6pt) / #h(6pt) Version 14 #h(1fr) #counter(page).display("1") #text(fill: muted)[ \/ #counter(page).final().first()]]
   })
 #set text(font: "Libertinus Serif", size: 12pt, fill: ink, lang: "en")
 #set par(leading: 0.76em, spacing: 0.90em, justify: true)
@@ -85,7 +85,7 @@
 ]
 #let entry(loc) = context {
   let item = query(loc).first()
-  block(above: 5.4pt, below: 5.4pt)[#link(loc)[#item.body #std.box(width: 1fr, text(fill: linecolor, repeat[. ])) #counter(page).at(loc).first()]]
+  block(above: 4.25pt, below: 4.25pt)[#link(loc)[#item.body #std.box(width: 1fr, text(fill: linecolor, repeat[. ])) #counter(page).at(loc).first()]]
 }
 
 #let dechter = "https://arxiv.org/abs/1302.3572"
@@ -115,7 +115,9 @@
     #body
   ]
 }
-#smallcap[RESEARCH MANUSCRIPT   /   VERSION 13   /   13 DECEMBER 2026]
+#let th = tablehead
+#let erh = root + "preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex"
+#smallcap[RESEARCH MANUSCRIPT   /   VERSION 14   /   14 DECEMBER 2026]
 #v(9pt)
 #block(width: 100%)[#set par(leading: 0.29em); #text(size: 29pt, weight: "bold")[Certified Algorithm Discovery\
 Under Finite Resource Bounds]]
@@ -124,11 +126,14 @@ Under Finite Resource Bounds]]
 #v(7pt)
 #rule()
 #subhead[Abstract]
-How many examples of short proofs suffice to find another? Assuming one-way functions, we construct one public unsatisfiable CNF with two restrictions at each of exponentially many addresses. Both restrictions have efficiently constructible Extended Frege proofs. One admits a short Resolution refutation. Except with probability at most $2^(-n)$ at setup, the other requires at least $2^n$ lines simultaneously at every address.
+How many short proofs suffice to find another? Assuming one-way functions, we construct a public unsatisfiable CNF with two restrictions at every $n$-bit address. Both have easy Extended Frege proofs. One has a short Resolution refutation. On a common event of probability at least $1-2^(-n)$ the opposite sides all require at least $2^n$ lines.
 
-For any prescribed polynomial $q$, an efficient observer may request refutations at $q$ adaptively chosen addresses and learn polynomially many additional labels identifying the short sides. Its advantage in predicting a fresh label remains negligible. Even knowing the target label, it cannot efficiently produce a refutation there with noticeable probability. Yet any matching refutations at any $q+1$ distinct addresses suffice to compute all labels and produce proofs on demand. The same threshold can govern disclosure of a private message. These samplers imply one-way functions. Requiring the gap on every setup tape is equivalent to perfectly binding, computationally hiding noninteractive bit commitments without setup.
+For any polynomial budget $q$, an efficient observer may request honest proofs at $q$ adaptively chosen addresses and learn polynomially many labels identifying the short sides. It has negligible advantage predicting a fresh label. Even given that label, it has negligible success producing a fresh proof. Yet any matching proofs at any $q+1$ distinct addresses suffice to recover a private message and construct proofs everywhere on good setups.
 
-We also construct a single circuit for the identity with exponential Resolution lower bounds for every wrong nonzero affine parity query at every output. For the permutation predicate, we bound the elimination width of Boolean gate networks within a logarithmic term of the row scan. We extract large diagonal tensors under approximation and use an external permanent bound to force repeated variables on a matching inside every sufficiently dense set of positions.
+In a shared array with $Q^(d+1)$ addresses on $Q$ columns, the optimal row count is $q d+b+t+e+2u$ when $q<Q$ and this count is at most $Q$. Here $b$ is the number of secret symbols, $t$ the number of leaked rows and $e,u$ the erasure and error budgets per report. For an $L$-bit message, arbitrary public encodings with universal recovery and computational hiding require $L+omega(log n)$ bits. Under perfectly binding commitments and reusable perfectly sound zero knowledge, $L+O(n^eta)$ bits suffice for every fixed $eta>0$.
+
+We also give an identity circuit with exponential Resolution bounds for every wrong nonzero affine parity query. For the permutation predicate we extract diagonals whose size grows with approximation accuracy, reaching the optimal worst-case exponent $h(1/3)$, where $h$ is binary entropy. For simultaneous real and modular errors we give an unconditional slice rank bound at high accuracy and a bound for denser errors using the planar comparison of #rc(20).
+
 #sub[What can an observer recover?]
 #table(columns: (1.38fr, 1.62fr),
   table.header(tablehead[Information supplied], tablehead[Consequence in Theorem 3.3]),
@@ -141,7 +146,7 @@ We also construct a single circuit for the identity with exponential Resolution 
 
 #pagebreak()
 = Contents <guide>
-For the cryptographic results, read §2 and §§3.2–3.10. Sections 6 and 8 can be read independently after the definition of the canonical pair in §5.
+For the cryptographic results, read §2 and §§3.2–3.17. Sections 6 and 8 can be read independently after the definition of the canonical pair in §5.
 
 #entry(<overview>)
 #sub[Part I    /    Finding and checking witnesses]
@@ -152,6 +157,11 @@ For the cryptographic results, read §2 and §§3.2–3.10. Sections 6 and 8 can
 #entry(<coverage>)
 #entry(<threshold>)
 #entry(<payload>)
+#entry(<graph>)
+#entry(<growing>)
+#entry(<length>)
+#entry(<compact>)
+#entry(<policies>)
 #entry(<synthesis>)
 #entry(<canonical>)
 #entry(<list>)
@@ -171,7 +181,9 @@ For the cryptographic results, read §2 and §§3.2–3.10. Sections 6 and 8 can
 #entry(<network>)
 #entry(<width>)
 #entry(<geometry>)
+#entry(<hash>)
 #entry(<slices>)
+#entry(<specialize>)
 #entry(<oracle>)
 #entry(<ips>)
 #entry(<errors>)
@@ -192,7 +204,7 @@ A proof can reveal more than the truth of its conclusion. Suppose we publish a c
 #sub[Learning from chosen proofs]
 We encode the collection as restrictions of a single formula. Each address selects a set of keys. A label is the XOR of the corresponding pseudorandom function values at that address. The label determines which of two restrictions has a short refutation. On a good setup, every matching refutation reveals openings for the selected keys. The union of the opened sets determines exactly which further proofs can be assembled efficiently in the security experiment of Theorem 3.5. Sharing the keys across a grid gives the sharp threshold in Theorem 3.3 and the private message guarantee in Corollary 3.7.
 
-The witness conversions come from the proof analysis problem #rc(1). Theorem 3.1 specializes the general equivalence for hard witness search #rc(2). The adaptive results in §§3.2–3.10 use one formula with a public proof on both sides, an exponential length gap, and recovery from arbitrary matching refutations. The security argument concerns the information released across many related inputs.
+The witness conversions come from the proof analysis problem #rc(1). Theorem 3.1 specializes the general equivalence for hard witness search #rc(2). Theorems 3.9 and 3.15 count rows and cells for graph disclosures. Theorems 3.16 and 3.17 bound the length of a public key even when no array is used. Corollary 3.18 extends the construction to other rules for disclosure.
 
 #sub[Local proof length]
 The canonical pair asks for a decision between formulas with short Resolution refutations and satisfiable formulas. Theorems 5.4–5.5 recover preimages from frequent sound or sufficiently correlated answers about inverse parity. Sections 6–7 show how to suppress short local proofs without changing a single output of the underlying circuit.
@@ -201,7 +213,7 @@ The canonical pair asks for a decision between formulas with short Resolution re
 #sub[From Boolean decisions to formal polynomials]
 On a second family of promised inputs, any separator recognizes permutation matrices. Summing the accepting assignments with independent formal weights recovers the permanent. Three different questions arise.
 + *Where must a polynomial reuse a variable?* Theorem 8.1 finds repeated powers on a matching inside any sufficiently dense set. It uses only inputs of weight at most $m$.
-+ *How much information must survive a split of the inputs?* Theorems 9.2–9.3 count states and bound elimination width. Lemma 9.4 and Theorem 9.6 let the split vary among three groups and allow simultaneous numerical and divisibility errors.
++ *How much information must survive a split of the inputs?* Theorems 9.2–9.3 count states and bound elimination width. Lemmas 9.4–9.4a and Theorem 9.6 treat simultaneous numerical and divisibility errors when any one of three fixed groups may be separated.
 + *How many coefficients can a small candidate get right?* Theorem 10.4 exhibits disjoint sets of coefficient positions on which every candidate must fail. Theorem 10.3 determines which degrees a certificate verifier must check.
 
 #panel[*Logical scope.* A polynomial-time SAT decider would separate the canonical pair. Ruling out such separation would therefore suffice for P ≠ NP. The Boolean permutation test itself is easy. Section 11 states the additional implication needed for either proof-length or arithmetic obstructions to yield a decision lower bound.]
@@ -528,6 +540,319 @@ Interpolate to recover the seed and the private string. Recompute the primary op
 
 #run[Security and cost.][First simulate all shares on demand exactly as in §3.6. Only now replace the generator expansion by independent primary bits. A distinguisher receives the expanded string as its challenge and can answer all queries without the expansion seed, since the shares are simulated. This leaves precisely the primary-key games used above. Reversing the order would require opening shares of a seed unknown to the reduction. The public length counts the matrix, all shifted strings and two $4n$-bit strings per share bit. The local witness opens $r$ keys and $r h$ bits. The global witness opens $D+1$ shifted strings. #qed]
 
+#pagebreak()
+#[
+#let K = math.italic("K")
+#let F = math.bb("F")
+== 3.11. The exact number of rows <graph>
+Counting the cells in a union discards information about their positions. Instead, regard each address as a graph. A product vanishing on the requested graphs can still change the secret. One more graph forces a polynomial identity. The motivation comes from graph restrictions and vanishing orders in #rc(39). The argument uses no claim about zeta functions.
+
+Let $Q$ be a prime power, $K=F_Q$, and $b,q>=1$, $d,t,e,u>=0$ integers. An address $x$ has a fixed public word $c_x in K^r$. A randomized dealer encodes a secret $m in K^b$ into a private array $A in K^(r times Q)$. The view at $x$ is the ordered list
+$ V_x = ( A_(i,c_(x,i)) )_(i=1)^r. $
+The same cell always returns the same symbol. All address words are fixed before the secret and coins are chosen. The word list need not be enumerated.
+
+#sub[Requirements]
++ *Privacy.* The joint distribution of up to $q$ views and at most $t$ full rows is identical for every secret. Requests may depend on earlier answers and may repeat.
++ *Recovery.* Given any $q+1$ distinct addresses and their reported views, the decoder must recover $m$ for every dealer tape. In each reported view separately, an adversary may erase at most $e$ entries and change at most $u$ other entries. Erasure positions are known. Different reports may be damaged independently.
+
+#box[Theorem 3.9. Exact minimum][
+Suppose $1<=q<Q$ and there are $Q^(d+1)$ addresses. Put $R=q d + b+t+e+2u$. Every scheme satisfying both requirements has $r>=R$. If $R<=Q$, a linear scheme with $r=R$ exists. All algorithms for a specified address or a qualifying set run in time polynomial in the displayed dimensions and field operation costs.]
+
+#sub[The array]
+Put $s=b+t-1$, $L=q d+s$ and take $R$ distinct row coordinates $a_i in K$. Use all polynomials $P in K[X]$ of degree at most $d$ as addresses, with $c_(P,i)=P(a_i)$. Write
+$ B(X,Y) = sum_(j=0)^q B_j (X) Y^j, quad deg B_j <= L-j d. $
+Set the coefficients of $X^t,...,X^(t+b-1)$ in $B_q$ to the secret in order. Draw every other allowed coefficient independently and uniformly. Cell $(i,y)$ contains $B(a_i,y)$. A request for $P$ returns evaluations of the single polynomial
+$ B(X,P(X)), quad deg B(X,P(X))<=L. $
+Collisions need no special handling. They are exact equalities between values of the same bivariate polynomial.
+#foot[The lower bound concerns this observation model even when the word list is nonlinear and the dealer uses correlated randomness. It does not apply to arbitrary ways of distributing secrets.]
+
+#pagebreak()
+== Hiding and decoding on graphs
+#sub[Privacy by translation]
+Fix distinct queried polynomials $P_1,...,P_k$, with $k<=q$, and disclosed row coordinates $U$ with $|U|<=t$. To change the secret by $delta in K^b$, choose $D$ of degree at most $s$ with the required high coefficients and with $D(a)=0$ for $a in U$. This is possible by taking the prescribed terms and interpolating a correction of degree less than $t$ on $U$. For $t=0$ the correction is zero.
+
+Consider the translation
+$ B mapsto B + D(X) Y^(q-k) product_(i=1)^k (Y-P_i (X)). $
+Its added term at $Y^j$ has degree in $X$ at most $s+(q-j)d=L-j d$. The leading coefficient changes by $D$. Every queried graph is unchanged, as is every cell in the disclosed rows. Translation is a bijection between the two affine spaces of dealer tapes, so the observable distributions agree.
+
+For adaptive privacy, fix the observer’s coins and a possible final transcript. Its probability equals the probability of obtaining exactly those answers on the fixed list of requests in that transcript, provided its choices agree with the recorded history. The translation preserves the entire list. Averaging over coins proves the adaptive claim.
+
+#sub[Recovery despite damage]
+Each report is a Reed–Solomon word of dimension at most $L+1$. After erasures at least $L+1+2u$ positions remain. To decode, find a monic polynomial $E$ of degree $u$ and a polynomial $N$ of degree at most $L+u$ satisfying at every surviving position
+$ N(a_i)=v_i E(a_i). $
+This linear system has a solution. Multiply the true trace $f$ by a monic locator vanishing on all errors, adding factors to reach degree $u$. For every solution $N-E f$ has at least $L+u+1$ roots, so $N=E f$. Divide to recover $f$. This is the Welch–Berlekamp argument #rc(40).
+
+For $q+1$ distinct addresses, solve for the coefficients of $B$ from the decoded identities $B(X,P_i (X))=f_i (X)$. The true solution exists. The difference of two solutions has $q+1$ distinct roots in $K(X)$ as a polynomial of degree at most $q$ in $Y$. Hence the difference vanishes. Read the designated coefficients of $B_q$. #qed
+#foot[Distinct polynomials remain distinct in the rational function field even when several coincide at one row. Row-by-row interpolation in $Y$ could fail at precisely those coincidences.]
+
+#pagebreak()
+== Why fewer rows cannot suffice
+For a target address $x$ and a set $A$ of $q$ other addresses define its private coordinates by
+$ I(x,A) = {i : c_(x,i) != c_(a,i) " for every " a in A}. $
+These are the rows in which the target reads a cell still absent from the other views. Write $k=|I(x,A)|$.
+
+#box[Lemma 3.10. Necessary number of private coordinates][
+In any such scheme, each target and coalition satisfy $k>=b+t+e+2u$. This bound needs only fixed-query privacy and exact recovery.]
+
+#run[Proof.][Disclose $min(k,t)$ rows chosen from $I(x,A)$ along with the $q$ views. Choose one observation of positive probability. Privacy makes it possible for every secret. For each of the $Q^b$ secrets pick one array consistent with the observation. The $q$ coalition views are identical in every chosen array. All target symbols outside the remaining $k-min(k,t)$ private coordinates are identical as well.]
+
+The target words selected for two different secrets must have Hamming distance greater than $e+2u$. Otherwise erase up to $e$ differences and partition the rest into two sets of size at most $u$. On each set substitute symbols in one of the reports so that both secrets give the same received word. Supply the identical undamaged coalition reports. This contradicts exact decoding.
+
+Consequently one can delete $e+2u$ more coordinates and still distinguish the $Q^b$ possibilities. If there are too few coordinates to delete, two secrets already violate the distance requirement. Counting gives $Q^(k-min(k,t)-e-2u)>=Q^b$, as claimed. #qed
+
+#sub[From private coordinates to the row bound]
+Put $l=b+t+e+2u$. Delete any $l-1$ rows. Every target retains a private coordinate against every coalition of $q$ others, the frameproof property #rc(41). If $r<q d+l$, the remaining rows can be split into $q$ blocks of size at most $d$, allowing empty blocks.
+
+Each target must have a block where its projection is unique among all addresses. Otherwise choose another address matching it in each block. Enlarge this set of at most $q$ addresses to exactly $q$ others. Their union covers the target, a contradiction. Each block has at most $Q^d$ possible projections. This would give at most $q Q^d<Q^(d+1)$ targets. This proves Theorem 3.9. #qed
+#foot[The same argument proves $r>=q d+l$ for any population greater than $q Q^d$. For smaller populations one must adjust $d$ in the converse. The proof is a distance bound followed by a private-projection count.]
+
+#pagebreak()
+== What each extra observation reveals
+Assume the construction above and a uniform secret. After exactly $q$ distinct, undamaged graph views put $A(X,Y)=product_(i=1)^q (Y-P_i (X))$. Two candidate polynomials agree on these views exactly when their difference is $D(X)A(X,Y)$ with $deg D<=s$. Indeed each trace is determined by its samples. Dividing in $K(X)[Y]$ leaves the difference of the leading coefficients as the only multiplier, and every such multiplier respects the degree bounds.
+
+#box[Proposition 3.11. Remaining uncertainty][
+After the $q$ views, disclose additional cells in $a$ distinct rows, counting only rows with at least one new cell off the observed graphs. The remaining secret entropy, measured in base $Q$, is
+$ max(0,b+t-a)-max(0,t-a). $
+This holds for each consistent transcript of an adaptive observer.]
+
+In each counted row $A$ is nonzero at the new cell, so agreement forces exactly one condition $D(a_i)=0$. The allowed multipliers form a space of dimension $max(0,s+1-a)$. Its kernel on projection to the secret coordinates consists of polynomials of degree below $t$ with the same roots. Subtract its dimension. The conditional distribution on a consistent affine fiber is uniform, including when the observations are selected adaptively as in the privacy proof. #qed
+
+#sub[An example where counting cells gives the wrong order]
+For $Q=2^h>=4$, take $d=1$, $q=Q-1$, $b=1$ and $t=e=u=0$. There are $Q$ rows. The $Q-1$ constant graphs with distinct values expose $Q(Q-1)$ cells and hide the secret. The $Q$ graphs $P_i (X)=i X+i^2$ for $i in F_Q$ recover it. At row zero, squaring is bijective. At each nonzero row $a$ the additive map $i mapsto i a+i^2$ has kernel $ {0,a}$, so those graphs jointly expose just $Q(Q+1)/2$ cells.
+
+#let cells(pattern) = grid(columns:(14pt,)*4,rows:(14pt,)*4,gutter:2pt,..pattern.map(v=>rect(width:14pt,height:14pt,fill:if v==1 {accent} else {tint},stroke:.3pt+linecolor)))
+#block(inset:7pt)[
+#grid(columns:(1fr,1fr),gutter:12pt,
+ grid(columns:(64pt,1fr),align:horizon,gutter:10pt,cells((1,1,1,0)*4),[ *Three addresses* \ 12 cells \ One symbol hidden]),
+ grid(columns:(64pt,1fr),align:horizon,gutter:10pt,cells((1,1,1,1,1,1,0,0,1,0,0,1,1,0,1,0)),[ *Four addresses* \ 10 cells \ Secret recovered]))
+]
+#foot[Four-element field. Rows and columns are ordered $0,1,w,w+1$, with $w^2=w+1$. Dark cells are exposed. The second array uses $i X+i^2$. The recovery in this example follows from polynomial identities.]
+
+#pagebreak()
+== Weighted requests by multiplicity
+One address can be worth several disclosures. For instance, if the budget is three, two distinct proofs of weight two can trigger recovery. A single proof of weight two combined with one of weight one must still preserve privacy.
+
+Give address $P$ a fixed public integer weight $w_P in [1,q+1]$. In every cell store the coefficients in $U$ of
+$ B(a_i,y+U) $
+through order $max_P w_P-1$. The address returns the first $w_P$ coefficients at $y=P(a_i)$ in every row. These are Hasse derivatives in the second coordinate. An ordinary second derivative loses the coefficient of $U^2$ in characteristic two. The full row oracle may return all stored coefficients.
+
+#box[Theorem 3.12. Threshold by total weight][
+With the same $R$ rows, views of total distinct weight at most $q$ together with up to $t$ full rows have perfect adaptive privacy. Views of total distinct weight at least $q+1$ recover the secret. The allowance of $e$ erasures and $u$ substitutions applies separately to each reported coefficient list. Repeating an address has no effect.]
+
+#run[Proof.][Let $W$ be the total weight of the distinct queried addresses. For $W<=q$, translate as in the privacy proof, replacing the added polynomial by]
+$ D(X) Y^(q-W) product_P (Y-P(X))^(w_P). $
+The degree bounds still hold. Its first $w_P$ coefficients at each requested graph are zero, as can be seen by setting $Y=P(X)+U$. In a leaked row $D$ vanishes, so every coefficient there is unchanged.
+
+For recovery, the trace of order $j$ has degree in $X$ at most $L-j d$. Indeed a term $B_k (X)Y^k$ contributes $binom(k,j)B_k (X)P(X)^(k-j)$. Decode these lists by the same error decoder. Two possible polynomials now differ by a polynomial divisible over $K(X)$ by every $(Y-P(X))^(w_P)$. These factors for distinct addresses are pairwise coprime. A product of degree at least $q+1$ cannot divide a nonzero difference. Solve the resulting linear equations for all coefficients. #qed
+
+#sub[What the weight costs]
+The row count is unchanged. A weight-$w$ proof now uses $w$ symbols at each selected cell. The unweighted lower bound above applies to the one-symbol model. We make no matching storage claim for this extension.
+#foot[The invariant is the number of vanishing conditions over a function field. Repeatedly returning a stored value supplies only one condition. Additional orders in the local expansion supply the others.]
+
+#pagebreak()
+== 3.12. Proof requests and full rows <rows>
+Apply the polynomial scheme of §3.11 to the verifier of §3.10. Choose $Q=2^h$ of polynomial size with $Q^(d+1)>=2^n$, $b=ceil(3n/h)$ and $R<=Q$. Map each address injectively to a polynomial by padding its coefficient string. Let $D=R Q$. Store one primary pair in each cell. Use the entire array construction for the packed secret $(rho,z,s_0)$ and commit to the required share bits as in §3.6. A weight-$w$ witness opens the first $w$ coefficients at every graph cell, but still uses one primary pair there.
+
+#box[Corollary 3.13. Adaptive row disclosure][
+Under one-way functions, the prediction, forgery and private-message guarantees of Corollary 3.7 hold with total distinct proof weight at most $q$ and up to $t$ adaptively selected full rows. On the same good event as in §3.6, arbitrary matching proofs of total distinct weight at least $q+1$ recover the message and enable global proofs. A row reveals all its primary pairs, share values and their designated opening seeds.]
+
+#run[Proof.][Use the same two modes and include $C_0$ as in §3.8. On a good setup all local openings are genuine. A global witness suffices immediately. Otherwise Theorem 3.12 recovers the packed secret. Polynomially many additional bit slots keep the joint failure probability at most $2^(-n)$ for large $n$.]
+
+First replace unused slots as in §3.6. Now use one independent dealer for a zero secret and answer *all* share requests from its array, using the two available seeds per bit. This preserves correlations at overlaps. Conditional on the primary data and slot seeds, the transcript argument of §3.11 gives exactly the required law. Only now replace the expansion of $rho$ by independent primary pairs. For message privacy replace $C_0$ by uniform as in §3.8.
+
+A fresh graph has at most $q d$ rows in common with the queried graphs and loses at most $t$ further rows. Since $R>q d+t$, it contains an unopened primary index. Apply the guessed-index argument of §3.5, aborting also when a row request opens the guess. This proves both fresh-target bounds. #qed
+
+#sub[Cost of one share per cell]
+For unit weights the length is $4n^2+4n(D+1)+8n D h$ bits. With maximum weight $w$ multiply only the last term by $w$. For example at $n=128$, $q=8$ and $Q=256$, take $d=15$, $b=48$ and no row leakage or damage. The exact row count is $168$, giving $43,008$ cells and $374,407,680$ public bits. Section 3.10 with its displayed parameters uses $169,869,312$ cells.
+#foot[Damage allowances refer to the lists of field elements after witness extraction. They give no guarantee that an altered proof can still be parsed. Full-row disclosure excludes the master seed and other dealer coins.]
+
+#pagebreak()
+== 3.13. Replacing the line by a curve <curves>
+A polynomial graph uses at most $Q$ distinct rows. The following variant obtains more rows while preserving the product that hides the secret. Write $K=F_Q$. On a smooth projective curve of genus $g$ over $K$ take $N$ rational evaluation points and a separate rational point $P_infinity$. Write $V_a$ for the space of functions with only a possible pole at $P_infinity$ of order at most $a$, together with zero. Put $V_(-1)={0}$. Pole bounds add under multiplication. A nonzero element of $V_a$ has at most $a$ evaluation zeros.
+
+#box[Corollary 3.14. A threshold from a one-point code][
+Set $k=ceil(n/(log_2 Q))$, $b=ceil(3n/(log_2 Q))$, $d=k+g-1$, $s_0=t+2g-1$ and $s=s_0+b$. If $N>q d+s$, then $N Q$ cells suffice for $n$-bit addresses and $3n$ secret bits with $t$ leaked rows. The result of Corollary 3.13 applies to undamaged reports when evaluated bases are efficiently available and parameters have polynomial size.]
+
+#run[Construction.][Choose a $k$-dimensional subspace of $V_d$ for addresses, available by Riemann–Roch. Use the graph of each chosen function on the $N$ points. Choose $B_q$ uniformly in a coset of $V_(s_0)$ in $V_s$ specified by the secret. This quotient has dimension $b$. Choose $B_j$ for $j<q$ independently and uniformly in $V_(s+(q-j)d)$. The cell at point $P$ and column $y$ stores the prescribed coefficients in $U$ of $sum_j B_j (P)(y+U)^j$.]
+
+#run[Privacy.][Evaluation of $V_(s_0)$ on any $a<=t$ disclosed points is onto. Imposing these zeros lowers the dimension by $a$ by Riemann–Roch, since the residual divisor has degree at least $2g-1$. Thus any change of coset has a representative vanishing on the disclosed rows. Use this representative as $D$ in Theorem 3.12. Each term still satisfies the pole bound by multiplication.]
+
+#run[Recovery.][Every trace is in $V_(s+q d)$, so its evaluations determine it. For qualifying addresses the difference vanishes by the same multiplicity argument, now over the function field. Solve directly in evaluated bases for all coefficient functions. The zero count bounds each pairwise graph intersection by $d$. As $s>=t$, the proof of Corollary 3.13 still leaves a missing primary cell. #qed]
+
+#sub[Why the spacing of lengths matters]
+A tower with many points compared with the genus controls the alphabet. When $q$ grows, successive curves in the tower can be too far apart. We next insert intermediate fields and compute the needed bases without dividing by a group order in characteristic two.
+#foot[The arithmetic of the code uses the packed secret length before masking a longer private message. Section 3.15 treats the extra public bits for that message.]
+
+#pagebreak()
+== 3.14. A growing disclosure threshold <growing>
+#box[Theorem 3.15. Uniform size bounds][
+For polynomially bounded $q>=1$ and $t>=0$ one can take
+$ D=O(q^3 n/(log(q+1))+q^2 t+q^4) $
+cells in Corollary 3.14. With $t=0$, allowing also the polynomial graphs gives
+$ D=O(min(q^3 n/(log(q+1)), q^2 n^2/(log^2 n))). $
+For unit weights and $t=0$ this gives $O(min(q^3 n^2,q^2 n^3/(log n)))$ public bits. The implicit constants are independent of $q$.]
+
+Choose the least power of two $ell$ with $ell-1>=2(q+2)$ and set $Q=ell^2$. The Garcia–Stichtenoth tower #rc(43) #rc(44) starts with $K(x_1)$ over $K=F_Q$ and adjoins at level $i+1$ a root of
+$ x_(i+1)^ell+x_(i+1)=x_i^ell/(x_i^(ell-1)+1). $
+The level-$i$ genus is at most $ell^i$. There are $N_i=ell^i (ell-1)$ split evaluation points starting with $x_1 in K without F_ell$. Indeed the right side is the norm divided by the trace, a nonzero element of $F_ell$. Its $ell$ preimages under the trace all lie outside $F_ell$. Above infinity there is one rational pole. Inductively $x_i$ has a simple pole there, so the right side does too. A pole upstairs forces the ramification index to be a multiple of $ell$, hence exactly $ell$, and the new variable again has pole order one.
+
+#sub[Intermediate fields]
+The step is Galois with translations by $F_ell$. Use a flag of binary subspaces and for $a=1,2,4,...,ell$ take the fixed field of a subgroup of order $h=ell/a$. This is the tower densification method #rc(45). There are $N=a N_i$ evaluation points and the pole remains totally ramified. Riemann–Hurwitz gives
+$ g-1 <= (g_(i+1)-1)/h <= a ell^i-1/h, quad "hence" quad g<=a ell^i=N/(ell-1). $
+The last inequality uses integrality. Take the first such length at least $2(q k+b+t)$. Then
+$ q d+s=q k+b+t+(q+2)g-q-1 < N. $
+The lengths start at $ell(ell-1)$ and double. Consequently $N=O(q k+b+t+q^2)$. Multiplying by $Q=Theta(q^2)$ gives the first bound.
+#foot[Full steps alone multiply the length by $ell$. The intermediate levels reduce that rounding factor to two. At fixed $q$ and $t=O(n)$ the cell count is linear in $n$.]
+
+#pagebreak()
+== Computing the code and choosing the alphabet
+#sub[Downstairs functions from upstairs evaluations]
+The selected length need not be a full tower level. To compute a basis of $V_j$, $0<=j<N$, at the intermediate field, use a basis with pole bound $h j$ at level $i+1$. Evaluate at its $h N$ split points, using the one-point algorithms in #rc(44). These evaluations are injective because $h j<h N$.
+
+Impose equality of values on each orbit of the translation subgroup. The conditions are linear in the basis coefficients. A solution is fixed by every subgroup element, since the difference from its translate vanishes at every evaluation point and has the same pole bound. Conversely every invariant satisfies these equations. The fixed functions descend, with pole order divided by $h$ at infinity by total ramification and no poles elsewhere. Thus solving and retaining one coordinate per orbit gives exactly an evaluated basis downstairs. A complement for the secret quotient follows by elimination. All full lengths, field sizes and linear systems used here are polynomial in the input parameters.
+
+#sub[Two choices of alphabet]
+For $t=0$ the tower bound is $O(q^3 n/(log(q+1)))$ whenever $q log(q+1)<=n$. For larger budgets one can use a line with a larger field. In fact the following choice works for all $q$. Let $M=(q+3)n$ and choose a power of two
+$ 4M/(log M) <= Q < 8M/(log M). $
+For large $n$, $h=log Q>=(log M)/2$. With $d=ceil(n/h)-1$ and $b=ceil(3n/h)$ one has
+$ R=q d+b <= M/h+1 <= Q. $
+Since $h>=(log n)/2$, $D=R Q=O(q^2 n^2/(log^2 n))$. If $q log(q+1)>n$ and $q<=n$, then $(n log(q+1))/q < log^2 (q+1)<=log^2 (n+1)$. For $q>n$ the same ratio is at most $log(n+1)$ by monotonicity of $log(x+1) slash x$. Thus the line attains the smaller bound up to constants in this range. In the other range compare the two constructions directly. Multiplying by the bit costs of §3.12 gives the asserted public length. #qed
+
+#sub[An intermediate regime]
+Take $q=floor(n^(1/2))$. The tower gives $O(n^(5/2)/(log n))$ cells and $O(n^(7/2))$ public bits with unit weights. The displayed line choice gives $O(n^3/(log^2 n))$ cells. These are upper bounds on constructions. The row converse of Theorem 3.9 fixes the observation model and does not prove either cell count optimal.
+#foot[The construction uses only evaluation matrices for one-point spaces. An averaging projection onto invariants would require division by $h$, which can be zero in the field.]
+
+#pagebreak()
+
+== 3.15. How short can the public key be? <length>
+Let $n$ index the experiment and $L=L(n)>=1$ denote the number of private bits, polynomially bounded. Fix the verifier, the address domain, the qualification rule and all length parameters independently of the private string. Count every setup-dependent public bit, including public parameters and reference strings. A fixed algorithm that expands this key into a CNF is free. Transmitting that CNF in full would be a different cost.
+
+#box[Theorem 3.16. An unrestricted lower bound][
+Suppose one fixed qualifying list admits honest certificates, and on good setups a public decoder recovers the private string from *every* accepted tuple on this list. Let the probability of a bad setup be at most $delta$ for each string. If keys have length at most $B$, a test using $j>=1$ independent setups has chosen-message distinguishing gap at least
+$ (j(1-delta)^2)/(2^(B+1-L)+j) - (j+1)delta. $
+With fixed-length keys replace $B+1$ by $B$. For negligible $delta$, computational hiding implies $B-L=omega(log n)$.]
+
+#run[Proof.][Good keys for different private strings have disjoint supports. Otherwise take an honest qualifying tuple for the first string. Public verification accepts it under the common key. Decoding that same tuple must give both strings. This argument requires recovery from arbitrary accepted certificates.]
+
+Draw a uniform $z$ and challenge on $z$ versus its bitwise complement. Accept if the received key equals one of $j$ independent keys for $z$. In the second case a match requires at least one bad setup. In the first, write $p_(z,v)$ for the probability of key $v$ and a good setup on $z$. With $M=2^L$ and at most $K$ possible keys, acceptance is at least
+$ 1/M sum_(z,v) p_(z,v) (1-(1-p_(z,v))^j)
+  >= j/M sum_(p>0) p^2/(1+j p)
+  >= (j M(1-delta)^2)/(K+j M). $
+Here $(1-p)^j<=1/(1+j p)$. Cauchy–Schwarz uses at most $K$ positive terms by disjointness and total mass between $M(1-delta)$ and $M$. Take $K=2^(B+1)-1$ or $2^B$. Even $j=1$ contradicts hiding on any subsequence of logarithmic overhead. #qed
+
+#sub[Long messages under ordinary one-way functions]
+In Corollary 3.14 use a fresh uniform $n$-bit key $k$ as the private string and append $z xor H_L (k)$ for a pseudorandom expansion $H_L$. Recovery first obtains $k$. To hide $z$, change the inner private input to zero while retaining the mask. The reduction samples $k$ itself and uses chosen-input hiding. Now replace the independent expansion by uniform. Prediction and forgery reductions can generate the mask with the known chosen inner input.
+#foot[This costs $L$ extra bits. For fixed $q$ and $t=O(n)$, §3.14 gives $L+O_q (n^2)$ bits in total. This attains the optimal leading term for $L/n^2 -> infinity$. The lower bound itself assumes no array or algebraic structure.]
+
+#pagebreak()
+== The distribution of public lengths
+#sub[Short keys must be rare]
+The argument of Theorem 3.16 also controls variable lengths, even when a few outputs are exceptionally long. For a uniform message let $mu_B$ be the probability of a key of length at most $B$. Let $Delta$ be the signed gap of the single-sample comparison used in that theorem, without any length cutoff. We have
+$ max(0,mu_B-delta)^2 <= 2^(B+1-L) (Delta+2delta). $
+Indeed the good mass on keys of length at most $B$ is at least $M(mu_B-delta)$, spread over fewer than $2^(B+1)$ positive entries of the good-probability table. Its contribution to the same-message collision probability is at least the sum of the squares of these entries divided by $M$. A different-message collision still has probability at most $2delta$.
+
+For negligible failure and computational hiding, $mu_B$ is therefore negligible for $B=L+floor(c log n)$ for every fixed $c>0$. Since $L$ is polynomially bounded, multiplying this tail probability by $B$ still gives a negligible quantity. The expected key length for a uniform private message exceeds $L$ by $omega(log n)$ as well. The same negligible lower tail holds for any efficiently sampled message. Otherwise a test could challenge on that message versus a uniform one and distinguish by the public length alone.
+
+#sub[Keeping the address length fixed]
+For ordinary one-way functions one can also reduce the upper bound by changing the security parameter. This changes the exceptional probability. Keep $n$-bit addresses, the $2^n$ proof gap and fixed $q$, but take seed length $lambda=ceil(n^(1/d))$ for a fixed positive integer $d$. Let $t=O(n)$. In §3.13 use $k=ceil(n/(log_2 Q))$ as before and $b=ceil(3lambda/(log_2 Q))$. The tower still uses $O_q (n)$ cells. In the long-message construction the mask has a $lambda$-bit seed. The public length is
+$ L+4lambda^2+4lambda(D+1)+8lambda D log Q=L+O_q (n^(1+1/d)). $
+The binding estimate of §3.6 gives failure at most $2^(-lambda)$ eventually. All games run in polynomial time in $lambda$ by the uniform parameter argument at the end of §3.16. This includes evaluating the bit function on $n$-bit inputs. The Resolution conversion itself uses the outer parameter $n$.
+
+For each fixed $xi>0$ this attains the optimal leading term on messages of length at least $n^(1+xi)$ by choosing $d>1/xi$. The next construction gives the leading term even for $L=n$, at the price of stronger assumptions.
+#foot[The lower bound counts all setup-dependent public information available to verification and decoding. An independent external source of free public randomness is outside this accounting convention.]
+#pagebreak()
+
+== 3.16. A compact key for weighted disclosure <compact>
+We can remove the grid from the public key using noninteractive zero knowledge. The proof must be sound even against unlimited computation. Computational soundness alone would leave open the existence of short refutations of the opposite side.
+
+#box[Theorem 3.17. Public length independent of the threshold][
+Assume the primitives below. For all $n$-bit addresses, a polynomial budget $q$, and efficiently computed integer weights $1<=w_x<=q+1$, the guarantees of Corollary 3.7 hold for $L$ private bits with the budget measured by total distinct weight. The length gap and recovery hold on every honest setup tape for large $n$. For each fixed $eta>0$ the total key length can be
+$ L+O(n^eta). $
+In particular for $L=n$ its ratio to the minimum tends to one. The result allows polynomial growth in witness length, circuit size and verification time.]
+
+#sub[Hypotheses and parameters]
+Use a security parameter $lambda$. Assume a pseudorandom generator with polynomial stretch, a pseudorandom bit function, and perfectly binding, computationally hiding noninteractive bit commitments as in §3.7. Commit to strings by independent bit commitments. Write $C(v;r)$ with fixed-length coins $r$.
+
+Assume a reusable noninteractive zero-knowledge proof system for circuit satisfiability with perfect completeness and perfect soundness on every honestly generated reference string, and adaptive multi-theorem computational zero knowledge. A simulated reference string and a simulator can replace the string and honest proofs of adaptively supplied true statements without their witnesses. The reference string has length polynomial in $lambda$ independent of circuit size. All algorithms have polynomial clocks. These are stronger hypotheses than those of Theorem 3.3.
+
+See Groth, Ostrovsky and Sahai #rc(46), §2 and Theorem 2, for the circuit proof interface under a subgroup decision assumption. Figure 2 there generates the reference string before the circuit is specified. Here the dealer samples the reference string as part of the public key. No security is claimed for a malicious dealer. The theorem assumes the stated interfaces explicitly.
+
+#sub[The principle]
+One commitment lets a reconstructed key certify any address. A second binds the randomness that determines every local disclosure. The certificate carries its share in the clear and a zero-knowledge proof of consistency. Verification of this proof becomes part of the witness relation in Lemma 3.4.
+#foot[Only the reference string must be independent of the circuit size. No succinctness of the zero-knowledge proofs is required. Public parameters for the commitment, if used, must be counted and satisfy the same perfect binding and hiding requirements.]
+
+#pagebreak()
+== The verifier and the matching refutations
+Choose independent uniform $lambda$-bit strings $k,a$ and independent opening coins $r,s$. A pseudorandom function under $k$ provides a bit $l_x$, a $lambda$-bit tag $v_x$ and a common $L$-bit pad $p$. Use separate injective input encodings for the label at $x$, each tag position at $x$ and each pad position. Publish
+$ sigma, quad C_1=C(k;r), quad C_2=C((a,r);s), quad c=z xor p, $
+where $sigma$ is the independent proof reference string. No proof is included in the public key.
+
+#sub[The sharing polynomial]
+Use $F_(2^h)$ with $h$ the least power of two at least $max(n+1,lambda+|r|)$. Encode $x$ as a distinct nonzero point $alpha_x$ and $(k,r)$ as one element $u$ by fixed bit padding. Expand $a$ into $q h$ pseudorandom bits and parse them as $A_1,...,A_q$. Set
+$ f(X)=u+sum_(i=1)^q A_i X^i, quad
+ d_x= ( [U^j] f(alpha_x+U) )_(0<=j<w_x). $
+A uniform field construction starts with $b=1$ in $F_2$. If $b$ has absolute trace one, adjoin a root $y$ of $Y^2+Y+b$ and replace $b$ by $b y$. The polynomial has no root in the old field, since $Y^2+Y$ has trace zero. The relative trace of $y$ is one, so the new $b$ again has absolute trace one. Recursive arithmetic costs polynomial time in $h$.
+
+#sub[Two witness formats]
++ *Local.* Supply $v_x,d_x$ and a proof under $sigma$ that there exist $k,r,a,s$ opening both commitments as displayed, with the claimed label, tag and list computed by the stated circuits. The statement includes the public commitments, address and claimed values. The honest oracle uses this format.
++ *Global.* Supply $v_x,k,r$. Verify $C_1$, the label and the tag directly.
+
+Apply Lemma 3.4 to this relation, with the public data fixed. Perfect soundness and binding force the correct label and tag in both formats. In local mode they also fix $r$ and $a$, so all local lists come from the same polynomial. Any global witness gives $(k,r)$ immediately. Otherwise the difference of two polynomials consistent with a qualifying set is divisible by
+$ product_x (X-alpha_x)^(w_x). $
+Its degree is at most $q$, so it is zero. Solve by linear algebra to recover $u$, unpad $(k,r)$, decrypt $c$ and issue global witnesses. This works on all matching refutations via the extraction in Lemma 3.4.
+#foot[Without binding $r$, two openings of the same key could give different constants. Over $F_5$ the traces of two constant polynomials $0,1$ at points $1,2$, respectively, interpolate to $X-1$. Its constant $4$ is neither opening. The second commitment prevents this inconsistency.]
+
+#pagebreak()
+== Adaptive security of Theorem 3.17
+#run[What to score.][Use the signed prediction score of §3.5. For forgery, extract the tag from the final witness, converting a refutation by Lemma 3.4 if necessary. Score one only if the output verifies and the tag equals the true $v_x$ at an address with no certificate query. In the real game this counts every efficient successful forgery for large $n$. The opposite side requires exponentially many lines. In intermediate games the extra tag test is retained even when soundness is lost. Use a polynomial clock for extraction, returning failure on timeout.]
+
+#run[Simulate before changing the statement.][Replace $sigma$ and the honest local proofs by the multi-theorem simulator. At this step the reduction knows witnesses for every request, including those chosen in response to prior proofs. It can run the public map to Resolution. From now on run the simulator algorithm directly on the specified statements with its fixed clock, using a dummy output if conversion fails. No guarantee concerning simulated proofs of false statements is used.]
+
++ Change $C_2$ to a commitment to zeros of the same length. The reduction knows $a,r$ and needs no opening of $C_2$ to answer requests. Replace the expansion of $a$ by independent uniform field elements. The seed is no longer used elsewhere.
++ Conditional on any $u$, the lists at fixed distinct points of total weight $W<=q$ are jointly uniform. The map from the $q$ nonconstant coefficients has rank $W$. To prescribe an arbitrary change in those lists with constant unchanged, impose residue zero modulo $X$ and the desired residues modulo the coprime powers $(X-alpha_x)^(w_x)$. The Chinese remainder theorem gives a polynomial of degree at most $W$. Hence sample fresh uniform lists on first request and cache them. Conditioning on the fixed request path proves exact adaptive equality as in §3.11.
++ Change $C_1$ to a commitment to zeros. The reduction knows $k$ for the scoring tests, while the simulated lists use no opening coins. Finally replace the pseudorandom function by a random function. The reduction can evaluate all labels, pad positions and target tags through this oracle. Every change is negligible by the respective assumption.
+
+The last game hides the message perfectly. A fresh label is fair, and even when the target label is supplied the unqueried tag is independent uniform. Its guessing probability is $2^(-lambda)$. This tag test avoids any requirement that a set near the weight budget can be completed by requests of a prescribed weight.
+#foot[The same experiments apply to raw witnesses, honest refutations or both. The computational claim concerns the honest oracle. The universal recovery guarantee uses soundness only on real public keys.]
+
+#pagebreak()
+== Accounting for every public bit
+Let $A(lambda)$ be the total length of the two commitments, the reference string and any setup parameters other than the mask. In particular the second commitment includes a commitment to *all* the first opening coins. Their length is polynomial in $lambda$. None of these lengths depends on $q,n,L$ at fixed $lambda$.
+
+#run[Polynomial security.][Let $A(lambda)<=C lambda^c$ eventually. Fix an integer $d$ with $c/d<eta$ and put $lambda=ceil(n^(1/d))$. Then public length is $L+A(lambda)$, and every computation above remains polynomial in $lambda$. The exponential proof gap in Lemma 3.4 is indexed by $n$ itself. The negligible functions in $lambda$ are negligible in $n$.]
+
+For uniform security, a reduction given $lambda$ may have many candidate $n$ with that value. Here is the selection argument. A nonnegligible signed gap in one transition gives an inverse-polynomial absolute gap for some such $n$ infinitely often. Guess a fixed sufficient exponent for this polynomial in the reduction. Estimate both experiments for every candidate $n$ by independent local runs, since both distributions can be sampled, including the ideal random function by caching. There are at most $lambda^d$ candidates. Hoeffding’s inequality and a union bound give simultaneous errors below one eighth of the target gap except with exponentially small probability using polynomially many samples. Select the largest estimated absolute gap and its sign. One fresh challenge now distinguishes with inverse-polynomial advantage. This proves the stated uniform conclusion. #qed
+
+#sub[What remains between the bounds]
+#table(columns:(1.27fr,1.21fr,1.05fr),
+ table.header(th[Assumptions],th[Public bits],th[Parameters]),
+ [Hiding and universal recovery], [$L+omega(log n)$ required], [Any encoding],
+ [One-way functions], [$L+O_q (n^2)$ sufficient], [Fixed $q$, $t=O(n)$],
+ [Theorem 3.17], [$L+O(n^eta)$ sufficient], [Every fixed $eta>0$])
+The lower bound concerns excess bits beyond the private message. The leading term for an $n$-bit message is settled under the stronger assumptions. The optimal additive overhead under ordinary one-way functions remains open.
+
+#sub[Conditional sharpness of the scale]
+Allow native perfectly binding string commitments. If the combined length $A(lambda)$ is linear and all transitions have advantage $2^(-Omega(lambda))$ against nonuniform circuits of size $2^(o(lambda))$, take any efficiently computed, polynomially bounded $lambda(n)=omega(log n)$. The circuits implementing the reductions at length $n$ have size polynomial in $n$ and $lambda$, hence $2^(o(lambda))$. The sum of the losses is negligible in $n$. This gives $L+O(lambda)$ bits under these extra assumptions.
+#foot[The last implication is a parameter tradeoff. It does not assert that bitwise commitments or the cited circuit proof construction attain linear total length and exponential security.]
+
+#pagebreak()
+
+== 3.17. Beyond a single threshold <policies>
+#box[Corollary 3.18. General disclosure rules][Theorem 3.17 holds for any fixed, efficiently decidable monotone qualification rule with the following sharing algorithms. Given a secret $(k,r)$, one polynomial-length random tape and an address, compute its share in polynomial time. Every unqualified set has the same joint share law for all secrets. Every qualifying set recovers the secret in polynomial time in the input length, for every tape. The oracle permits requests as long as their set remains unqualified.]
+
+Expand $a$ to the sharing tape. Prove correct generation of each supplied share in local mode. Binding fixes the secret and tape, so recovery is exact. After replacing the expansion by random bits, use a single independent sharing of zero for all requests. The transcript argument gives the same law, even for overlapping observations. The tag test and all public lengths are unchanged. #qed
+
+#sub[An example with overlapping populations]
+Suppose certificates are issued at addresses in two public sets $A$ and $B$. Require two distinct addresses in $A$ and three distinct addresses in $B$. Some addresses belong to both. An address in the intersection may contribute to both counts, and requesting it repeatedly still supplies just one observation per count.
+
+Write the secret as $u$. Choose a uniform string $v$ of the same length and share $v$ on $A$ with threshold two, using a degree-one polynomial. Independently share $u xor v$ on $B$ with threshold three, using a degree-two polynomial. Use the nonzero address encoding of §3.16. Each local certificate includes whichever of these evaluations apply. With both thresholds met, interpolation recovers both strings. If either threshold fails, its observed shares have a distribution independent of its input. The other input is marginally uniform, so the joint law is independent of $u$ even at overlapping addresses.
+
+#sub[Composition]
+Use the formula construction of Benaloh and Leichter #rc(49). Take a uniform polynomial-size monotone formula with polynomially bounded positive weighted thresholds on efficiently recognizable address sets as leaves. At a conjunction split the input into two uniformly masked strings as above. At a disjunction send the same input to both children. Use independent tapes in the child schemes. At each leaf use the sharing polynomial and coefficient lists of §3.16. Return every applicable leaf share at the queried address.
+
+Induction on the formula proves recovery for qualifying sets. For a failed disjunction both child laws are constant in the input and conditionally independent. For a failed conjunction the masking argument applies even if the other child succeeds. This proves privacy for every unqualified set and completes the example. The formula affects the cost of generating and verifying certificates. Its description is fixed independently of setup.
+#foot[The two commitments bind one opening and one tape seed for the entire policy. Publishing a separate pair of commitments for every clause would change the public length.]
+]
 #pagebreak()
 = 4. Certifying a program by its behavior <synthesis>
 For a unique witness, a lookup program can store the witness, check an index format and return the indexed bit. A checker verifies the witness and compares the program to the fixed compiler output. Conversely, running any correct implementation on all $k$ indices recovers the witness under a common execution clock. A single wrong coordinate can spoil the assembled witness. Change the queries to all parity masks. For $r,z in Ftwo_2^k$, put
@@ -1102,6 +1427,44 @@ By Markov, the accident count is $o(N)$ with probability tending to one, by taki
 #foot[Here and below, a diagonal of order $r$ has side length $r$ in every mode. The argument also applies to the tensor of squarefree coefficients of the permanent. Approximation on the full table alone would give no useful estimate on a single preselected minor.]
 
 #pagebreak()
+== Larger diagonals at higher accuracy <hash>
+The three-group exponent in Lemma 9.4 comes from accidental permutations. We can remove those accidents by imposing an arithmetic progression condition on row and column sets. Errors outside the support of the permutation predicate are unrestricted by that condition. We control their cost by sampling *before* imposing it.
+
+#box[Lemma 9.4a. Accuracy and diagonal size][
+Put $a=log(3/2)$, $H=h(1/3)$ and $gamma(kappa)=min(H,a+kappa)$. For fixed $kappa>0$, assume $norm(E)_F<=2^(-kappa m) sqrt(m!)$ and a balanced three-group partition as in Lemma 9.4. There is a diagonal restriction of order $r=2^(gamma(kappa)m-o(m))$ with $norm(E')_F^2=o(r)$. For $E=0$ the exponent $H$ is optimal in the worst partition.]
+
+#run[States.][Fix a typical type $(x_1,x_2,x_3)$ of probability $p>=1/(4(m+1)^3)$ as in Lemma 9.4. A state $s$ of color $i$ is the binary incidence vector of the row and column sets of a matching of size $x_i$ using that color. Let $d_i (s)$ count such matchings. An edge consists of three states whose sum is the all-ones vector $bold(1)$ of length $2m$. Any pair determines the third. Every choice of one matching per state of an edge gives a permutation, hence]
+$ sum_((s_1,s_2,s_3) " edge") product_i d_i (s_i) = p m!. $
+#sub[Sampling with the matching multiplicities]
+Put $L=2^(gamma(kappa)m-m^(2/3))$, $c_i=(m-x_i)!/(m!)$ and $U=m! c_1 c_2 c_3$. Independently retain each state of color $i$ with probability $L c_i d_i (s)$, and if retained give it one uniformly random matching as representative. These are valid probabilities for large $m$ because
+$ c_i d_i (s) <= 1/binom(m,x_i) = 2^(-H m+O(sqrt(m))). $
+The expected edge count is $M=p L^3 U$. Given that a vertex of color $i$ survives, the expected number of incident edges is at most $L^2 U$. In fact the other two matching counts summed as products over its completions are at most $(m-x_i)!$. Even conditioning on an entire edge surviving, this bounds the expected number of *other* edges through that vertex, since they use two new vertices.
+
+Stirling gives $U=2^(-2a m+O(sqrt(m)))$. Thus $L^2 U$ grows exponentially for fixed $kappa>0$. The expected number of ordered pairs of distinct incident edges is at most $3M L^2 U$.
+#foot[Each particular matching in color $i$ is selected with probability $L c_i$, regardless of how many other matchings have the same state. This cancellation is what permits a bound for errors on the entire truth table.]
+
+#pagebreak()
+== Isolating edges without enlarging the error
+Let $P$ be the least odd integer at least $12 L^2 U$. In $ZZ slash P ZZ$ take a set $S$ of size $P 2^(-O(sqrt(log P)))$ such that $x+y=2z$ in $S$ implies $x=y=z$. We use the progression method of Behrend and Coppersmith–Winograd #rc(47).
+
+For completeness take $d=ceil(sqrt(log P))$ and $b=floor((P slash 3)^(1 slash d) slash 2)$. Encode the $d$-vectors of digits $0,...,b-1$ in base $2b$. They represent integers below $P slash 3$, so the equation has neither wraparound nor carries. Restrict to one squared Euclidean norm with at least $b^d/(1+d b^2)$ vectors. A nonconstant midpoint would have smaller norm. This gives the claimed size.
+
+#sub[Three dependent hashes]
+Choose independent uniform offsets $u,v$ and a uniform vector $w$ of length $2m$ over the residue ring, independently of the sampling. Use
+$ H_1 (s)=u+w dot s, quad H_2 (s)=v+w dot s, quad
+ H_3 (s)=(u+v+w dot (bold(1)-s))/2. $
+Keep states with hashes in $S$. For an edge the three hashes must then agree. It survives with probability $pi=abs(S) slash P^2$, since the first two hashes are independent uniform even given $w$. Conditional on this event, $w$ is still uniform. A second edge sharing one state requires a changed state in another color to keep its old hash. That linear equation has probability $1/P$ since a nonzero difference has a coordinate $plus.minus 1$ and two is invertible.
+
+Discard all edges meeting any other surviving edge. If $J$ is the isolated edge count, then
+$ Expect J >= pi M (1-(3L^2 U)/P) >= (3 pi M)/4 = L 2^(-O(sqrt(m)+log m)). $
+The selected representatives form a diagonal. A permutation on a mixed triple would give a surviving edge incident to one of the isolated edges.
+
+#sub[Charging all numerical errors]
+Even *before* hashing, the expected squared error on the sampled representatives is at most $L^3 U 2^(-2 kappa m)$. This follows by multiplying the three inclusion probabilities $L c_i$ for each entry. The bound is at most $L 2^(-2m^(2/3)+O(sqrt(m)))$. Write $V$ for the final squared error. Thus some outcome has $J-2^(sqrt(m)) V >= (Expect J)/2$. It has $V=o(J)$ and the required order, trimming if needed by averaging over subsets of indices. #qed
+#foot[When $m$ is divisible by three, split the rows into three equal blocks. Two diagonal entries with the same column set in the first block would allow a mixed permutation by exchanging that block. Thus $r<=binom(m,m/3)$. Since $H-a=1/3$, the bound reaches this exponent at $kappa=1/3$.]
+
+#pagebreak()
+
 == 9.5. Two simultaneous errors
 Suppose the full table admits a decomposition $T=Z+G+E$. The approximation $Z$ has bounded denominators. The entries of $G$ are divisible by a large integer but may have unbounded absolute value. The residual $E$ has small Frobenius norm.
 
@@ -1126,26 +1489,79 @@ For $T$ itself, $R>=r$ follows by restriction to the diagonal of Lemma 9.4. If t
 
 #pagebreak()
 == A tensor bound for changing cuts <slices>
+Put $a=log(3/2)$, $H=h(1/3)$ and $gamma(kappa)=min(H,a+kappa)$. Let $R$ be the number of real or complex slices representing $Z$ for a fixed balanced three-group partition. We first treat errors that need not be sparse. The comparison here is conditional on the planar two-error theorem of #rc(20).
+
 #result[Theorem 9.6  /  Slice rank with simultaneous errors][
-Partition the $m^2$ entries into three groups whose sizes differ by at most one. Let $T=Z+G+E$ as in §9.5 with $Z in 2^(-b) ZZ$ and $G in 2^q ZZ$ entrywise. Put $epsilon=norm(E)_F/sqrt(m!)$. Assume the planar two-error bound #rc(20), Theorem 1.1. For a sum of $R$ real or complex slices representing $Z$,
-$ epsilon=o(1), quad b/q=o(1) quad ==> quad
-  log R >= (1/2 log(3/2)-o(1))m. $
-If instead $epsilon<=1/1024$ and $b<=q/256$, then $log R >= (2/5 log(3/2)-o(1))m$.]
+Let $T=Z+G+E$ as in §9.5 with $Z in 2^(-b) ZZ$ and $G in 2^q ZZ$ entrywise. Put $epsilon=norm(E)_F/sqrt(m!)$ and
+$ sigma=(3 sqrt(3)-sqrt(7))/4 = 0.637600... . $
+If $epsilon=o(1)$ and $b/q=o(1)$, then $log R >= (sigma a-o(1))m$. If also $epsilon<=2^(-kappa m)$ for fixed $kappa>0$, one may replace $a$ by $gamma(kappa)$. For $epsilon<=1/1024$ and $b<=q/256$ one has $log R >= (0.56 a-o(1))m$.]
 
-#sub[The comparison used in the proof]
-At the vertices of a unit equilateral triangle, a wire of dimension $d$ is a shared index between two vertices. Its cost is $log d$. Each ordinary planar spectral functional assigns additive costs to tensor products, is monotone under separate linear maps at the vertices, and values the three-way diagonal $Y$ of order $r$ at $3/2 log r$. The cost of a sum of $j$ tensors is at most the largest summand cost plus $3/2 log j$. Indeed one can add the summands by local maps on a direct sum, whose spectral values add before taking scaled logarithms. These bounds hold for the supremum $cal(P)$ of the costs in #rc(20).
+#sub[The external comparison]
+Restrict to a diagonal $Y=Z'+G'+E'$ of order $r$ by Lemma 9.4 or 9.4a. The entries keep their arithmetic constraints. Place the three groups at the vertices of a unit equilateral triangle. The ordinary spectral functionals in #rc(20), Theorem 1.1, assign to a shared index of dimension $d$ between two points at distance $l$ the cost $l log d$. Costs add under tensor products and cannot increase under separate linear maps at the points. The cost of $Y$ is $3/2 log r$.
 
-Apply Lemma 9.4, giving $Y=Z'+G'+E'$ with $norm(E')_F<= (2+o(1))epsilon sqrt(r)$. Set $alpha=log(1+3 norm(E')_F/sqrt(r))$, $beta=b/(b+q)$ and $tau=alpha+beta$. For $tau<1$, the cited theorem gives
+Write $cal(P)$ for the supremum over the compatible systems on the plane. With
+$ tau=log(1+3 norm(E')_F/sqrt(r))+b/(b+q) < 1, $
+the cited theorem, using diameter one and $r^3$ entries, gives
 $ (1-tau)(3/2 log r-cal(P)(Z')) <= 3tau log r + 3/2 log 3. $
-Here the diameter is one and the full tensor has $r^3$ entries.
-
-#sub[The upper bound from the slices]
-Group the restricted terms according to which vertex they separate. In the group separating $A$, write $sum_(i<=R_A) f_i (a) g_i (b,c)$. Supply the index $i$ along $A B$ and an index $j in [r]$ along $B C$. At $A$ send $i$ to the vector $f_i$. At $B$ send $(i,j)$ to the vector with entries $g_i (b,j)$. At $C$ send $j$ to its basis vector. The resulting tensor is the required sum. Omitting empty groups and adding the other two gives
-$ cal(P)(Z') <= log R + log r + 3/2 log 3. $
-Combining yields $log R >= (1/2-3tau/(1-tau))log r - O(1)$ for $tau<=1/2$. In the constant-error case $tau<=log(1+9/1024)+1/257<1/50$ for large $m$. Since $log r=m log(3/2)-o(m)$, both conclusions follow. #qed
-#foot[Only the separated group may vary. The partition into three groups is fixed. This real or complex approximation theorem does not assert stability for arbitrary finite-field lifts, arbitrary new partitions or unrestricted Boolean circuits.]
+For each system the cost of a sum of at most three tensors on the triangle is at most the largest summand cost plus $3/2 log 3$. This follows by mapping the direct sum to the sum and using additivity before taking scaled logarithms. We will bound each summand using an extra point. Compatibility allows that point to be removed once its remaining factor is trivial.
+#foot[The numerical exponent $sigma a$ is approximately $0.37297$. The partition is fixed. Only the separated group may vary across terms. The planar theorem is used for the lower comparison. The placement and the restriction estimates are given here.]
 
 #pagebreak()
+== Optimizing the position of the contraction
+Group the restricted slices according to which vertex they separate. A nonempty group separating $A$ has the form
+$ sum_(i=1)^(R_A) f_i (a) g_i (b,c). $
+Let $X$ lie on the median at height $t$ above the midpoint of $B C$, where $0<=t<sqrt(3)/2$. Send an index $i$ of dimension $R_A$ between $A$ and $X$, and indices $b,c$ of dimension $r$ from $B,C$ to $X$. At $A$ map $i$ to $f_i$. At $X$ contract the three indices against the scalar array $g_i (b,c)$. This is a local linear map to a one-dimensional factor.
+
+#align(center)[
+#block(width:280pt,height:136pt)[
+#place(top+left,dx:140pt,dy:9pt,line(end:(-61pt,106pt),stroke:0.7pt+linecolor))
+#place(top+left,dx:140pt,dy:9pt,line(end:(61pt,106pt),stroke:0.7pt+linecolor))
+#place(top+left,dx:79pt,dy:115pt,line(end:(122pt,0pt),stroke:0.7pt+linecolor))
+#place(top+left,dx:140pt,dy:9pt,line(end:(0pt,85pt),stroke:1.6pt+accent))
+#place(top+left,dx:79pt,dy:115pt,line(end:(61pt,-21pt),stroke:1.6pt+accent))
+#place(top+left,dx:201pt,dy:115pt,line(end:(-61pt,-21pt),stroke:1.6pt+accent))
+#place(top+left,dx:140pt,dy:94pt,line(end:(0pt,21pt),stroke:(paint:muted,thickness:.7pt,dash:"dashed")))
+#for (x,y) in ((140,9),(79,115),(201,115),(140,94)){place(top+left,dx:x*1pt-2.7pt,dy:y*1pt-2.7pt,circle(radius:2.7pt,fill:accent))}
+#place(top+left,dx:149pt,dy:0pt,[$A$])
+#place(top+left,dx:62pt,dy:112pt,[$B$])
+#place(top+left,dx:209pt,dy:112pt,[$C$])
+#place(top+left,dx:148pt,dy:77pt,[$X$])
+#place(top+left,dx:149pt,dy:40pt,[$R_A$])
+#place(top+left,dx:106pt,dy:85pt,[$r$])
+#place(top+left,dx:171pt,dy:85pt,[$r$])
+#place(top+left,dx:144pt,dy:100pt,[$t$])
+]]
+
+Use the rotated construction for the other groups, deleting the extra factors before taking the sum. With $d=sqrt(3)/2-t$ this gives
+$ cal(P)(Z') <= d log R + sqrt(1+4t^2) log r + 3/2 log 3. $
+To maximize the resulting coefficient of $log r$, minimize $d s+sqrt(1+4t^2)$ for a trial ratio $s in [0,1]$. Differentiation gives the unique minimizer $t=s/(4sqrt(1-s^2/4))$ and value $(sqrt(3)s)/2+sqrt(1-s^2/4)$. This is increasing on the interval and equals $3/2$ at $s=sigma$. Fix this optimizing $t$ for $sigma$, giving $d=0.697850...$. For $tau<=1/2$ we obtain
+$ log R >= (sigma-(3tau)/(d(1-tau))) log r-O(1). $
+Both vanishing-error cases follow. For the fixed-error assertion Lemma 9.4 gives $tau<=log(1+9/1024)+1/257<0.017$ eventually. The displayed coefficient exceeds $0.56$. #qed
+#foot[The optimization is over the displayed three-wire construction. It makes no general assertion that a single contraction minimizes the spectral cost.]
+
+#pagebreak()
+== A range where the full diagonal survives <specialize>
+When the real error is small compared with the spacing of allowed entries, we can remove every corrupted position on a large restriction. An integral tensor can then be reduced modulo a prime. A complex decomposition of that tensor need not have integral factors, so we give the specialization argument.
+
+#box[Corollary 9.6a. An unconditional bound for any integer base][
+For $D>=2$, $b>=0$ and $q>=1$ integers, let $Z in D^(-b) ZZ$, $G in D^q ZZ$ entrywise and $T=Z+G+E$. If $D^b epsilon<=2^(-kappa m)/8$ for fixed $kappa>=0$, then
+$ log R >= (gamma(kappa)-o(1)) m. $
+In particular at $E=0$ the exponent is $h(1/3)$ with no restriction on $b/q$.]
+
+#run[Remove the exceptional entries.][Apply Lemma 9.4a to $D^b E$ if $kappa>0$, or Lemma 9.4 if $kappa=0$. The restricted scaled error has integral entries and squared norm at most $(1/16+o(1))r$ in the latter case and $o(r)$ in the former. Every nonzero costs at least one. For each nonzero entry discard its first index in all three groups. On the remaining diagonal of order $r'>=r/2$ the restricted $Z$ is integral and reduces to that diagonal in characteristic $p$ for any prime $p$ dividing $D$.]
+
+#run[Reduce subspaces instead of individual slices.][Choose a valuation ring $V$ of $CC$ dominating $ZZ_((p))$ by #rc(48), Lemma 10.50.2. Its residue field has characteristic $p$. In each group take the span of the single-variable factors of the restricted slices separating that group. Denote their dimensions by $s_1,s_2,s_3$, with sum at most $R$.]
+
+For each nonzero span take a matrix of basis columns and a nonzero maximal minor of least valuation. Change basis so its selected rows form the identity. Every remaining entry is in $V$ by the ratios of minors. Subtracting this normalized matrix times the selected coordinates gives a projection killing the span. For the zero span take the identity. Each projection has entries in $V$. After reduction its kernel still has dimension $s_i$ by the identity rows.
+
+The tensor product of the projections kills the restricted $Z$ over $CC$, hence kills the diagonal after reduction. Splitting each vector space as kernel plus complement shows that this diagonal is a sum of at most $sum_i s_i$ slices. The diagonal argument in §9.5 gives $R>=r'$, proving the claim. #qed
+#sub[Sharpness over balanced partitions]
+When $3$ divides $m$, give each group a block of $m/3$ whole rows. Take $Z=T$ and $G=E=0$. Group the accepted assignments by the column set used by the first block. For each such set, the indicator that the first block matches exactly those columns times the indicator that the remaining two blocks match the complement is one slice. Their sum is $T$. Thus $binom(m,m/3)$ slices suffice for this partition, matching the exponent $h(1/3)$ in the exact case.
+#foot[This argument requires no planar spectral theorem. The loss for dense dyadic errors in Theorem 9.6 occurs in a different regime, where counting their nonzero positions may be ineffective.]
+
+#pagebreak()
+
+
 == 9.6. What algebraic queries can recover <oracle>
 
 Consider a reduction allowed to use symbolic values of a separator as gates in an arithmetic circuit. Its inputs are the entries of $X$ and scalar constants. It may use addition, subtraction, multiplication, division and queries at any encoded length $ell$, on arbitrary rational expressions in prior gates. The size of the circuit includes all query ports. Its divisions must be defined as rational functions with the chosen oracle. A query returns the value of a polynomial representative of the Boolean separator at its arguments. Its internal gates are hidden. This model allows nested substitutions across different formulas and query lengths.
@@ -1370,7 +1786,7 @@ For a 3-CNF, find at most $k$ variables meeting every ternary clause by picking 
 #set par(leading: 0.70em,spacing: 0.82em)
 
 = D. Finite verification <checks>
-We used Python 3.14 with assertions enabled. The checks use exact finite arithmetic except for numerical inequalities in the expander estimates. They do not constitute an independent proof of the asymptotic statements.
+We used Python 3.14 with assertions enabled. The checks use exact arithmetic except for numerical inequalities in the expander and geometric estimates. They do not constitute an independent proof of the asymptotic statements.
 
 #sub[Witness search, affine observations and certificates]
 #table(columns: (1.1fr, 2.4fr),
@@ -1434,6 +1850,45 @@ For $1<=n<=5$ and $1<=q<=min(4,2^n-1)$ construct the binary fields and all graph
 #foot[The tests use witnesses for the inner relation. They do not instantiate the full proof-analysis formulas, establish computational indistinguishability, or certify a new cryptographic assumption. The checks are in #raw("checks/verify_proof_reuse.py").]
 
 #pagebreak()
+== D.3. Graph disclosures and recovery
+#let F = math.bb("F")
+The companion program uses finite-field arithmetic, direct rank computations and an error decoder. For an observation matrix $M$ on all coefficients, let $M_0$ be the submatrix on the random coefficients alone. Uniform secret and mask symbols give remaining dimension
+$ b - "rank"(M) + "rank"(M_0). $
+This is the dimension of the image of $ker M$ on the secret coordinates. It checks privacy and recovery without assuming the translation proof.
+
+#table(columns:(1.05fr,2.6fr),
+ table.header(th[Field and test],th[Coverage]),
+ [$F_4$, all lines], [For 16 addresses and $q=3$, all 560 three-address sets hide the secret and all 1,820 four-address sets recover it. The 12-cell and 10-cell unions in §3.11 are verified separately.],
+ [$F_4$, multiplicities], [Through total weight four, test every multiplicity profile. The counts by weight are 16, 136, 816 and 3,876, including unweighted profiles. All weight-four maps have rank ten.],
+ [$F_8$, extra rows], [For every pair of 64 lines, test zero to three specified additional rows, including one full row whenever any are disclosed. All 8,064 ranks give the dimension in Proposition 3.11.],
+ [$F_11$, damaged views], [For three fixed lines and a fixed polynomial, try each erasure position, each different potential error position and all 11 additive offsets. All 1,848 decodings succeed. Recombining the traces recovers the full polynomial.])
+
+#sub[Why graphs are useful]
+Polynomial sharing and bivariate interpolation have an extensive history #rc(34) #rc(42). The lower bound uses the private-coordinate argument of frameproof coding #rc(41). Here both bounds refer to a common array with overlapping requests, complete-row disclosure and independently damaged reports.
+
+The graph comparison and multiplicity discussion in #rc(39) motivate the use of a product that vanishes identically on the observed graphs. In this application that product gives an explicit translation of dealer randomness. Repeating a request gives the same equations. Taking another coefficient in a local expansion supplies a new vanishing condition.
+#foot[The program is #raw("checks/check_graph_sharing.py"). These tests concern fields and projections. They give no computational security guarantee.]
+#pagebreak()
+== D.4. Key length, intermediate fields and diagonals
+The following tests are in #raw("checks/verify_bounds.py"). All computations use exact arithmetic except the last geometric comparison.
+
+#sub[Collision and disclosure tests]
+For two secrets and four keys, distribute three equal portions of good mass per secret over disjoint supports, allowing repeats. Allocate bad mass zero or $1/64$ to one key per secret. Check the distinguishing inequality for one, two and four reference samples and the single-sample tail inequality for every prefix of the key list. All $8,832$ comparisons passed.
+
+For degree three over $F_8$, vary the seven nonzero evaluation points and the multiplicities through total weight four. There are $7,28,84,210$ profiles at the successive weights. Check that the full matrix has rank equal to the weight and that deleting the constant column decreases the rank only at weight four. The mixed-opening example is checked separately over $F_5$. With $A={1,2,3}$ and $B={2,3,4,5}$ in §3.17, exactly the eight qualifying subsets among all 32 determine the secret by rank.
+
+#sub[Curves and translations]
+For $ell=4$ enumerate the $48$ split points at the second level and their $24$ orbits under $y mapsto y+1$. On the spans of $x^i y^j$ for $0<=i<=d$, $0<=j<4$ and $0<=d<12$, compare the dimension cut out by orbit equalities with the rank of the invariant evaluations of $x^i$ and $x^i (y^2+y)$. These are tests of descent on finite evaluation spaces. They do not construct the full one-point bases. In $2,208$ parameter cases, including $748$ intermediate choices, check the length and genus inequalities of Theorem 3.15.
+
+#sub[Mixed permutations and geometry]
++ In a six-by-six array color cell $(i,j)$ by $i+j$ modulo three. The $195$ state triples for counts $(2,2,2)$ represent $216$ permutations. Compare their weighted sum with direct enumeration and check the conditional degree and incident-pair estimates of Lemma 9.4a.
++ On three rows of different colors enumerate all $3,125$ choices of two offsets and three column weights modulo five with $S={0,1}$. Check the exact edge and incident-pair probabilities and every mixed triple on each isolated matching.
++ For the order-three diagonal over $F_2$ test all $190$ triples of subspaces with total dimension below three. Some triple of annihilating forms always has nonzero contraction.
++ Check the value and derivative at the optimizing height in Theorem 9.6, compare with $10,001$ heights between zero and one half, and check the fixed-error coefficient numerically.
+
+#foot[These checks do not prove security, the planar comparison, or any of the limiting exponents. The numerical optimization is a check on the analytic proof.]
+#pagebreak()
+
 = References <references>
 #set text(size: 11pt)
 #set par(leading: 0.61em,spacing: 0.75em,justify:false)
@@ -1495,3 +1950,17 @@ For $1<=n<=5$ and $1<=q<=min(4,2^n-1)$ construct the binary fields and all graph
 #refitem(36)[D. Boneh, S. Kim and V. Nikolaenko. #ext("https://crypto.stanford.edu/~skim13/papers/daps.pdf")[Lattice-based DAPS and Generalizations: Self-Enforcement in Signature Schemes]. §3, especially the remark following Definition 7 on extraction of private information.]
 #refitem(37)[D. Derler, S. Ramacher and D. Slamanig. #ext("https://doi.org/10.1109/EuroSP.2018.00027")[Short Double- and N-Times-Authentication-Preventing Signatures from ECDSA and More]. IEEE EuroS&P, 273–287, 2018.]
 #refitem(38)[M. K. Franklin and M. Yung. #ext("https://doi.org/10.1145/129712.129780")[Communication Complexity of Secure Computation]. STOC 1992, 699–710. Background on packing several secrets into polynomial shares.]
+
+#pagebreak()
+== References for graph, key and tensor bounds
+#refitem(39)[OpenAI. #ext(erh+"#L143-L208")[The extended Riemann hypothesis for Dedekind zeta functions]. Manuscript dated 11 December 2026. See the graph and multiplicity discussion in the introduction, the #ext(erh+"#L3191-L3215")[definition of an additive read], and the #ext(erh+"#L3501-L3536")[knowledge rules]. These motivate the questions here. No analytic result from the manuscript is used.]
+#refitem(40)[Stanford CS250. #ext("https://web.stanford.edu/class/archive/cs/cs250/cs250.1254/lectureNotes/Lecture5-compressed.pdf")[Welch–Berlekamp decoding], lecture 5. Decoding with errors and erasures.]
+#refitem(41)[S. R. Blackburn. #ext("https://doi.org/10.1137/S0895480101384633")[Frameproof Codes]. _SIAM Journal on Discrete Mathematics_ 16(3), 499–510, 2003. Context for the coalition and private-coordinate argument.]
+#refitem(42)[T. Tassa and N. Dyn. #ext("https://www.openu.ac.il/Lists/MediaServer_Documents/PersonalSites/TamirTassa/multipartite_j.pdf")[Multipartite Secret Sharing by Bivariate Interpolation]. See also A. Shamir, #ext("https://doi.org/10.1145/359168.359176")[How to Share a Secret], 1979.]
+#refitem(43)[A. Garcia and H. Stichtenoth. #ext("https://doi.org/10.1006/jnth.1996.0147")[On the asymptotic behaviour of some towers of function fields over finite fields]. _Journal of Number Theory_ 61(2), 248–273, 1996.]
+#refitem(44)[Z. Guo, R. Raj, C. Shangguan and Z. Zhang. #ext("https://eccc.weizmann.ac.il/report/2026/058/download/#page=16")[Explicit Rank Extractors and Subspace Designs via Function Fields, with Applications to Strong Blocking Sets]. ECCC TR26-058. Lemma 2.13 and Remark 2.16. For effective one-point codes see #ext("https://doi.org/10.1109/18.945244")[K. W. Shum et al.] and #ext("https://mattweidner.com/assets/pdf/subquadratic_codes.pdf#page=3")[the construction overview by Narayanan and Weidner].]
+#refitem(45)[S. Ballet. #ext("https://doi.org/10.1016/S1071-5797(03)00026-1")[Low increasing tower of algebraic function fields and bilinear complexity of multiplication in any extension of $F_q$]. _Finite Fields and Their Applications_, 2003. Background on adding intermediate levels.]
+#refitem(46)[J. Groth, R. Ostrovsky and A. Sahai. #ext("https://web.cs.ucla.edu/~sahai/work/web/2006%20Publications/Eurocrypt_Groth2006.pdf")[Perfect Non-interactive Zero Knowledge for NP]. EUROCRYPT 2006. See §2, Theorem 2 and Figure 2 for the adaptive, perfectly sound proof system.]
+#refitem(47)[F. A. Behrend. #ext("https://pmc.ncbi.nlm.nih.gov/articles/PMC1078964/")[On Sets of Integers Which Contain No Three Terms in Arithmetical Progression]. PNAS 32, 1946. D. Coppersmith and S. Winograd. #ext("https://doi.org/10.1016/S0747-7171(08)80013-2")[Matrix Multiplication via Arithmetic Progressions]. _Journal of Symbolic Computation_ 9, 1990.]
+#refitem(48)[The Stacks Project Authors. #ext("https://stacks.math.columbia.edu/tag/00I8")[Valuation rings]. Lemmas 10.50.2 and 10.50.4 on existence of a dominating valuation ring and comparison of divisibility.]
+#refitem(49)[J. Benaloh and J. Leichter. #ext("https://viterbi-web.usc.edu/~shanghua/teaching/Fall2014-476/BenalohLeichter.pdf")[Generalized Secret Sharing and Monotone Functions]. CRYPTO 1988. Sharing on monotone formulas.]
