@@ -10,6 +10,8 @@ SCRIPTS = (
     "check_graph_sharing.py",
     "verify_bounds.py",
     "verify_valuation.py",
+    "verify_extensions.py",
+    "verify_prediction.py",
     "sat_self_reduction.py",
     "verify_inverse_parity.py",
     "verify_ips_degree.py",
@@ -26,7 +28,7 @@ def main():
         raise SystemExit("Assertions must be enabled. Use plain python3.")
     root = Path(__file__).resolve().parent
     env = {**os.environ, "PYTHONHASHSEED": "0", "PYTHONUTF8": "1"}
-    print("Certified Algorithm Discovery / Version 15", flush=True)
+    print("Certified Algorithm Discovery / Version 16", flush=True)
     for name in SCRIPTS:
         print(f"\n--- {name} ---", flush=True)
         subprocess.run([sys.executable, "-B", str(root / "checks" / name)],

@@ -1,4 +1,4 @@
-Certified Algorithm Discovery / Version 15
+Certified Algorithm Discovery / Version 16
 
 --- verify_proof_reuse.py ---
 Ref-3 selector, 64 local truth assignments.
@@ -37,6 +37,23 @@ Vanishing: constant and all eight linear coefficients vanish on 2,187 slices.
 Two primes: 2,916 rational arrays, 2,916 nonzero tests passed both bounds.
 Prime selection: 212,418 scaled entries in [1/4,7/4] for bases 2 through 20.
 Degree bound: 2 exact bins, 216 permutations, all three legs.
+
+--- verify_extensions.py ---
+Multi-level determinants at 2 and 3: 320/320 nonzero, all passed.
+Exterior-power estimate: 6,561 ternary arrays on all three legs.
+Walsh contractions: 6561 vectors. Truncation: 1,280 congruences. Constants passed.
+Optional-edge readout: all 16 strings. Exact coloring: 185 vertices, all six weight-two inputs (4 yes, 2 no).
+Orientation: 4,560 pairs in dimension 5 and 4,096 dense pairs in dimension 12.
+Layer support and Walsh orthogonality through t=6. Mixed-prime minors: 250 passed.
+
+--- verify_prediction.py ---
+Lists: 2,548 shifts-and-flags experiments. Tie decoding: 8,192 vote patterns.
+Tagged coloring: 16 complete test graphs of 684 vertices, both underlying answers.
+Size-bias identity and switching: 40,320 permutations, 24 equiprobable completions.
+Overlap rank: 192 products, 864 weight blocks. Layer expectation through T=31.
+Incident-edge representation: 1,680 matching/input cases, exactly one active term.
+Context factorizations: 7,680 evaluations, 3,840 with disjoint OR branches.
+Two arrays: all 256 graph tests, all 16 orientations, 288 modular triangular tests.
 
 --- sat_self_reduction.py ---
 Checked the control and terminal certificates on 512 small CNFs.
@@ -96,4 +113,4 @@ Six-bit circuit: 64 CNF projections, 4,032 inconsistent queries, all single rows
 Repeated powers: 256 sparse polynomials and cubed permutation tests at m=2,3 recovered.
 Decoder: 81,920 cases; the three hit counts are 4,096, 4,032, 3,970.
 
-PASS. All 10 programs completed with assertions enabled.
+PASS. All 12 programs completed with assertions enabled.

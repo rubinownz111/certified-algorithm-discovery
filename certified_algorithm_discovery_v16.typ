@@ -1,5 +1,5 @@
 #set document(title: "Certified Algorithm Discovery Under Finite Resource Bounds", author: "Anonymous",
-  description: "Version 15. Adaptive reuse of Resolution proofs, inverse parity and tensor bounds for the permutation predicate.",
+  description: "Version 16. Adaptive reuse of Resolution proofs, inverse parity, tensor bounds and prediction for graph coloring.",
   keywords: ("Resolution", "proof complexity", "pseudorandom functions", "one-way functions", "parity", "circuit complexity", "IPS"))
 #let ink = rgb("#162b36")
 #let accent = rgb("#00655d")
@@ -41,6 +41,7 @@
   let n = counter(page).get().first()
   if n >= counter(page).at(<references>).first() { "References" }
   else if n >= counter(page).at(<physical>).first() { "Appendices" }
+  else if n >= counter(page).at(<colors>).first() { "IV    /    Decision and prediction" }
   else if n >= counter(page).at(<positions>).first() { "III    /    Arithmetic representations" }
   else if n >= counter(page).at(<allmask>).first() { "II    /    Inverse parity" }
   else if n >= counter(page).at(<model>).first() { "I    /    Public search" }
@@ -58,7 +59,7 @@
     rule()
     v(3pt)
     set text(font: sans, size: 8.8pt, fill: muted)
-    [Anonymous  #h(6pt) / #h(6pt) Version 15 #h(1fr) #counter(page).display("1") #text(fill: muted)[ \/ #counter(page).final().first()]]
+    [Anonymous  #h(6pt) / #h(6pt) Version 16 #h(1fr) #counter(page).display("1") #text(fill: muted)[ \/ #counter(page).final().first()]]
   })
 #set text(font: "Libertinus Serif", size: 12pt, fill: ink, lang: "en")
 #set par(leading: 0.76em, spacing: 0.90em, justify: true)
@@ -85,7 +86,7 @@
 ]
 #let entry(loc) = context {
   let item = query(loc).first()
-  block(above: 4.05pt, below: 4.05pt)[#link(loc)[#item.body #std.box(width: 1fr, text(fill: linecolor, repeat[. ])) #counter(page).at(loc).first()]]
+  block(above: 2.68pt, below: 2.68pt)[#link(loc)[#item.body #std.box(width: 1fr, text(fill: linecolor, repeat[. ])) #counter(page).at(loc).first()]]
 }
 
 #let dechter = "https://arxiv.org/abs/1302.3572"
@@ -117,12 +118,12 @@
 }
 #let th = tablehead
 #let erh = root + "preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex"
-#smallcap[RESEARCH MANUSCRIPT   /   VERSION 15   /   14 DECEMBER 2026]
+#smallcap[RESEARCH MANUSCRIPT   /   VERSION 16   /   14 DECEMBER 2026]
 #v(9pt)
 #block(width: 100%)[#set par(leading: 0.29em); #text(size: 29pt, weight: "bold")[Certified Algorithm Discovery\
 Under Finite Resource Bounds]]
 #v(5pt)
-#text(font: sans, size: 13.1pt, fill: accent)[Adaptive proof reuse, inverse parity and the geometry of permutation tests]
+#text(font: sans, size: 13.1pt, fill: accent)[Adaptive proof reuse, tensor bounds and predicting graph colorability]
 #v(7pt)
 #rule()
 #subhead[Abstract]
@@ -132,21 +133,18 @@ For any polynomial budget $q$, an efficient observer may request honest proofs a
 
 In a shared array with $Q^(d+1)$ addresses on $Q$ columns, the optimal row count is $q d+b+t+e+2u$ when $q<Q$ and this count is at most $Q$. Here $b$ is the number of secret symbols, $t$ the number of leaked rows and $e,u$ the erasure and error budgets per report. For an $L$-bit message, arbitrary public encodings with universal recovery and computational hiding require $L+omega(log n)$ bits. Under perfectly binding commitments and reusable perfectly sound zero knowledge, $L+O(n^eta)$ bits suffice for every fixed $eta>0$.
 
-We also give an identity circuit with exponential Resolution bounds for every wrong nonzero affine parity query. For the permutation predicate, we bound slice rank under simultaneous numerical and divisibility errors over every integer base. With bounded ratio of denominator bits to divisibility bits, five divisibility bits per row suffice to reach the sharp worst-case exponent $h(1/3)$, where $h$ is binary entropy. This holds for any fixed relative Frobenius error below one. The proof uses a single rational alternating sum to compare several primes.
+We also construct an identity circuit with exponential Resolution bounds for wrong affine parity queries with nonzero mask. For the permutation predicate, a simultaneous valuation estimate gives the optimal worst-case slice exponent $h(1/3)$ with four divisibility bits per row, bounded relative denominator cost and fixed relative Frobenius error below one.
 
-#sub[What can an observer recover?]
-#table(columns: (1.38fr, 1.62fr),
-  table.header(tablehead[Information supplied], tablehead[Consequence in Theorem 3.3]),
-  [Public CNF and any address], [EF proofs on both sides],
-  [Honest proofs at up to $q$ chosen addresses and polynomially many labels], [Negligible prediction advantage at a fresh address],
-  [The same data plus the target label], [Negligible success finding its refutation],
-  [Matching proofs at any $q+1$ distinct addresses], [Exact prediction and proof construction on good setups])
-#foot[The cryptographic claims concern uniform polynomial-time algorithms and a budget fixed before setup. The circuit encoding lower bound is unconditional. The results leave Boolean P versus NP open.]
+#sub[When does a prediction solve a decision problem?]
+We construct lists of graphs on which a simple rule predicts 3-colorability with exactly $75%$ accuracy. A uniform deterministic polynomial-time predictor exceeding this on every list exists if and only if P = NP. Inverse polynomial advantage on a random list for every underlying graph characterizes NP = RP for randomized predictors.
+
+#panel[We bound this advantage for sums of products sharing input bits. With a limited set of balanced cuts the bound tolerates arbitrary cancellation, even with modular decoding. With unlimited cuts a bound on cancellation suffices. For exact answers on all graphs, $L$ balanced cuts with $O(n^2 slash L)$ shared edges per product at a sufficiently small constant require $2^(Omega(n^2 slash L))$ terms. At a balanced gate of a polynomial-size circuit, the surrounding computation must depend on all but $O(n log n)$ of the possible edges on $n$ vertices for the specified exact task.]
+#foot[Security claims use explicit computational assumptions. The prediction reductions and representation bounds are unconditional. Unrestricted Boolean P versus NP remains open.]
 
 
 #pagebreak()
 = Contents <guide>
-For the cryptographic results, read §2 and §§3.2–3.17. Sections 6 and 8 can be read independently after the definition of the canonical pair in §5.
+For the cryptographic results, read §2 and §§3.2–3.17. Section 11 is self-contained.
 
 #entry(<overview>)
 #sub[Part I    /    Finding and checking witnesses]
@@ -189,6 +187,13 @@ For the cryptographic results, read §2 and §§3.2–3.17. Sections 6 and 8 can
 #entry(<oracle>)
 #entry(<ips>)
 #entry(<errors>)
+#sub[Part IV    /    Decision and prediction]
+#entry(<colors>)
+#entry(<cuts>)
+#entry(<mass>)
+#entry(<contexts>)
+#entry(<allgraphs>)
+#entry(<private>)
 #entry(<outlook>)
 #sub[Appendices]
 #entry(<physical>)
@@ -196,6 +201,7 @@ For the cryptographic results, read §2 and §§3.2–3.17. Sections 6 and 8 can
 #entry(<sat>)
 #entry(<checks>)
 #entry(<planar>)
+#entry(<partition>)
 #entry(<references>)
 
 #foot[Sections 1–5 treat success under explicit clocks. Sections 6–7 prove length lower bounds without a hardness assumption. Section 8 states the external arithmetic hypothesis. Sections 9.2–9.5 and 10.1–10.2 are independent of it.]
@@ -219,7 +225,7 @@ On a second family of promised inputs, any separator recognizes permutation matr
 + *How much information must survive a split of the inputs?* Theorems 9.2–9.3 count states and bound elimination width. Lemmas 9.4–9.4a and Theorem 9.6 treat simultaneous numerical and divisibility errors when any one of three fixed groups may be separated.
 + *How many coefficients can a small candidate get right?* Theorem 10.4 exhibits disjoint sets of coefficient positions on which every candidate must fail. Theorem 10.3 determines which degrees a certificate verifier must check.
 
-#panel[*Logical scope.* A polynomial-time SAT decider would separate the canonical pair. Ruling out such separation would therefore suffice for P ≠ NP. The Boolean permutation test itself is easy. Section 11 states the additional implication needed for either proof-length or arithmetic obstructions to yield a decision lower bound.]
+#panel[*Logical scope.* A polynomial-time SAT decider would separate the canonical pair. Ruling out such separation would therefore suffice for P ≠ NP. The Boolean permutation test itself is easy. Section 11 gives a prediction threshold for 3-colorability and a full-domain bound via set intersection. Section 12 identifies the missing implication for general algorithms.]
 #foot[All unmarked logarithms have base two. All asymptotics concern sufficiently large integer lengths. A family described as uniform has a deterministic polynomial-time constructor on the unary length.]
 
 #pagebreak()
@@ -1502,14 +1508,14 @@ entrywise, with integers $D>=2$, $q>=1$ and $b>=0$, possibly depending on $m$. W
 #box[Theorem 9.6. Uniform comparison for integer bases][
 Fix $theta,kappa>=0$ and $0<=c<1$. Suppose $b/q<=theta+o(1)$ and $epsilon<=min(c,2^(-kappa m))$. Then
 $ log R >= (g-o(1))m, quad
- g=min(H,(a+kappa)/(1+2theta),(H+2kappa)/(1+4theta)). $
-If $P>=5m$, the stronger conclusion $log R>=(H-o(1))m$ holds for every such $c$, even with $kappa=0$. The exponent $H$ is best possible over balanced partitions.]
+ g=min(H,(a+kappa)/(1+3theta/2),(H+2kappa)/(1+3theta)). $
+If $P>=4m$, the stronger conclusion $log R>=(H-o(1))m$ holds for every such $c$, even with $kappa=0$. The exponent $H$ is best possible over balanced partitions.]
 
 #sub[Three useful cases]
 #table(columns:(1.78fr,1.18fr),
  table.header(th[Conditions in addition to $epsilon<=c<1$],th[Guaranteed exponent]),
  [$b/q=o(1)$], [$a=0.584962...$],
- [$b/q<=1/256$], [$(128a)/129=0.580427...$],
+ [$b/q<=1/256$], [$(512a)/515=0.581554...$],
  [$b/q=o(1)$ and $epsilon<=2^(-m/3)$], [$H=0.918295...$])
 There is no bound on the real sizes of the entries of $G$. At $epsilon=1$ the assertion would fail with $E=T$ and $Z=G=0$.
 
@@ -1544,7 +1550,7 @@ For the unit vector $(B slash norm(B)_F)^(⊗ N)$ the distribution of the shape 
 The projections on the three grouped legs commute. By a union bound, for arbitrarily large $N$ we may choose shapes $lambda_i$ whose joint projection is nonzero on $B^(⊗ N)$ and whose normalized row lengths approach $mu_i$. Equivalently take a sequence with tolerances tending to zero, increasing $N$ after each tolerance is fixed.
 
 #sub[From a projection to a sum with integer signs]
-For background on alternating invariants and slice rank see #rc(56). For a tableau of shape $lambda_i$ let $C_i$ be the signed sum over permutations within its columns and $U_i$ the unsigned sum over permutations within rows. The Young symmetrizer $U_i C_i$ generates the simple two-sided block of that shape in the complex group algebra #rc(54). Indeed its left ideal is the corresponding irreducible module, and a nonzero element of a full matrix block generates the block as a two-sided ideal.
+For integral highest-weight tests see #rc(59). For a tableau of shape $lambda_i$ let $C_i$ be the signed sum over permutations within its columns and $U_i$ the unsigned sum over permutations within rows. The Young symmetrizer $U_i C_i$ generates the simple two-sided block of that shape in the complex group algebra #rc(54). Indeed its left ideal is the corresponding irreducible module, and a nonzero element of a full matrix block generates the block as a two-sided ideal.
 
 The central projector is thus a linear combination of terms $u U_i C_i v$ for permutations $u,v$. Expand the three projectors. Some triple of terms has nonzero output. Dropping their left factors leaves a nonzero output of the three column alternators after independently permuting the copies in each leg. These operators commute with applying the same local map in every copy. Their output on $A^(⊗ N)$ must therefore also be nonzero. Choose one nonzero coordinate $w_N$ there. It is rational, with all signs and permutations fixed simultaneously for every prime.
 
@@ -1565,7 +1571,7 @@ Alternating all three legs on the same group of copies kills a symmetric tensor 
 == Counting the divisible factors
 Fix $p in S$. Expand $A^(⊗ N)$ by choosing $Z_p$ or $G_p$ at each copy. For the purpose of detecting zero terms only, expand each chosen $Z_p$ into its complex slices.
 
-On leg $i$ the separated vectors belong to one space of dimension at most $R_(p,i)$. A column of height $h$ can accept at most $min(h,R_(p,i))$ such vectors. Otherwise the alternating sum is zero by linear dependence. One can expand all other factors into simple tensors to see this with all remaining indices fixed. The independent permutations change the positions of vectors, but each separated vector is counted once on its own leg.
+The column argument for slice rank in #rc(58) supplies the vanishing mechanism. On leg $i$ the separated vectors belong to one space of dimension at most $R_(p,i)$. A column of height $h$ can accept at most $min(h,R_(p,i))$ such vectors. Otherwise the alternating sum is zero by linear dependence. One can expand all other factors into simple tensors to see this with all remaining indices fixed. The independent permutations change the positions of vectors, but each separated vector is counted once on its own leg.
 
 Thus any surviving choice can use at most
 $ L_p = sum_(i=1)^3 sum_(j=1)^(R_(p,i)) lambda_(i,j) $
@@ -1587,29 +1593,51 @@ The argument also permits different approximants at different primes, since the 
 
 #pagebreak()
 
+== Cumulative dimensions and singular values <levels>
+The column counts admit two refinements. Allow any fixed number $k>=2$ of legs. At a prime write $A=Z_1+...+Z_l+G$ with rational entries, $v_p(Z_j)>=a_j$ and $v_p(G)>=q$, for integer levels $a_1<=...<=a_l<=a_(l+1)=q$. All data of this expansion may vary by prime. For chosen complex slice decompositions let $r_(p,i,j)$ be the dimension of the span of separated vectors on leg $i$ through level $j$. Put $tau_(p,j)=min(1,sum_i s_i(r_(p,i,j)))$. Write $sigma_(i,u)$ for the singular values of the original flattening $A_i$ in decreasing order. Positive $mu_(i,u)$ occur only up to its rank by locality of the maps.
+
+#box[Lemma 9.6a$'$. A refined valuation inequality][
+With $M,B,mu$ as in Lemma 9.6a, define
+$ C_star=log M+1/2 sum_(i,u) mu_(i,u) log u+min_i sum_(u:mu_(i,u)>0) mu_(i,u) log sigma_(i,u). $
+Then
+$ sum_(p in S) (q_p-sum_(j=1)^(l_p) (a_(p,j+1)-a_(p,j)) tau_(p,j)) log p<= C_star. $]
+
+Choose the same nonzero coordinate on $N$ copies using all $k$ legs. The number $n_j$ of positions through level $j$ in a surviving rational choice is at most $min(N,sum_i sum_(u<=r_(p,i,j)) lambda_(i,u))$ by applying the column argument to every prefix. The valuation is at least $q N-sum_j (a_(j+1)-a_j)n_j$ by telescoping.
+
+For the real estimate, view the coordinate as contraction against a product of coefficient vectors, one per leg. On leg $i$ the vector is, up to permutation of copies, a product of alternating vectors on columns. Apply $(A_i^*)^(⊗ N)$ to it. Permuting copies merely permutes the resulting grouped outputs. On a column of height $h$ the norm of the restriction to alternating vectors is $product_(u<=h) sigma_(i,u)$ by the singular value decomposition on exterior powers. Pairing with the other legs by Cauchy-Schwarz gives
+$ |w_N|<=(product_(i,c) h_(i,c)!)^(1/2) min_i product_(u:lambda_(i,u)>0) sigma_(i,u)^(lambda_(i,u)), $
+where $h_(i,c)$ are column heights. Nonvanishing excludes columns taller than the flattening rank. The log of the factorial product equals $sum_(i,u) lambda_(i,u) log u$. Apply the same product formula and take the limit. #qed
+#foot[The separated subspace dimensions may grow at different levels on different legs. Taking just one level and bounding each singular value by the Frobenius norm recovers Lemma 9.6a.]
+
+#pagebreak()
 == Keeping the spectrum spread under error
 For a three-tensor $U$ let $U_i$ denote its $i$-th matrix flattening, and let $norm(dot)_("op")$ be the largest singular value. We need only an upper bound on each of these three values relative to the total norm.
 
 #box[Lemma 9.6b. Stability by projection][
 Suppose $K>0$, $U!=0$, $norm(U_i)_("op")^2<=norm(U)_F^2/K$ for all $i$ and $norm(A-U)_F<=c norm(U)_F$ with $0<=c<1$. For $A=Z+G$ in the single-base setting of Lemma 9.6a,
-$ R >= ((1-c)^3 K)/96 dot (1-C(A) slash P)/(1+b/q). $]
+set $C_c=96/(1-c)^3$ and $C'(A)=C(A)+1/2 log(C_c/K)$. Then
+$ R>= (K/C_c) (1-min(C(A),C'(A)) slash P)/(1+b/q). $]
 
 #run[Proof.][Put $s=floor((1-c)K/6)$. In leg $i$ let $Pi_i$ project off the $s$ leading left singular vectors of $A_i$. Set $Pi=Pi_1 ⊗ Pi_2 ⊗ Pi_3$ and $B=Pi A$. The loss in squared norm on $U$ is at most the sum of the three one-leg losses, since the projections on different legs commute. Thus]
 $ norm(Pi U)_F^2 >= (1-3s/K) norm(U)_F^2, quad
  norm(B)_F >= (1-c)/2 norm(U)_F. $
 Indeed $norm(B)_F>=norm(Pi U)_F-c norm(U)_F$, and $sqrt(1-x)>=1-x$ on $[0,1]$. Projecting away the leading directions makes
 $ norm(B_i)_("op")^2 <= norm(A)_F^2/(s+1) <= (4 norm(U)_F^2)/(s+1), $
-since the other projections are contractions. Each normalized marginal eigenvalue of $B$ is therefore at most $96 slash ((1-c)^3 K)$. Use $s_i (R_i)<=96 R_i slash ((1-c)^3 K)$ in Lemma 9.6a. #qed
+since the other projections are contractions. Each normalized marginal eigenvalue of $B$ is therefore at most $96 slash ((1-c)^3 K)$. Furthermore, Jensen's inequality gives
+$ sum_(u:mu_(i,u)>0) mu_(i,u) log sigma_(i,u)
+<= 1/2 log (sum_u mu_(i,u) sigma_(i,u)^2)
+<= log norm(A)_F+1/2 log(C_c/K). $
+Thus $C_star<=min(C(A),C'(A))$. Use $s_i(R_i)<=C_c R_i/K$ in the two comparisons. #qed
 
 #sub[An immediate consequence for a diagonal]
-If $U$ is the order-$r$ diagonal with three legs, take $K=r$. The ambient dimensions are $r,r,r$ and $norm(A)_F<=2sqrt(r)$, so $C(A)<=2 log r+1$ when $M=1$. In particular, for any fixed $c<1$ and $delta>0$, if $P>=(2+delta)log r$ and $b/q$ is bounded, then $R$ is at least a positive constant times $r$ for large $r$.
+If $U$ is the order-$r$ diagonal with three legs, take $K=r$. The ambient dimensions are $r,r,r$ and $norm(A)_F<=2sqrt(r)$, so $C'(A)<=3/2 log r+O_c(1)$ when $M=1$. For fixed $c<1$ and $delta>0$, if $P>=(3/2+delta)log r$ and $b/q$ is bounded, then $R$ is at least a positive constant times $r$ for large $r$.
 
-The projection need not take a diagonal to a diagonal. Its purpose is to spread the normalized spectra used in the choice of diagrams. Performing an irrational projection on the input to a divisibility argument would in general lose the arithmetic hypothesis.
+The original array supplies the singular values in the real estimate. Only the choice of diagrams uses the projected array.
 #foot[For several primes the same proof gives $sum_p (q_p+b_p)R_p log p >= ((1-c)^3 K)/96 dot (sum_p q_p log p-C(A))$, with $R_p=sum_i R_(p,i)$.]
 
 #pagebreak()
 == The full exponent from a block of states <states>
-We prove the assertion of Theorem 9.6 for $P>=5m$. A state can represent many matchings, and different states need not represent the same number. We choose one actual matching per state after grouping states of comparable size. This retains the entrywise congruences.
+We prove the assertion of Theorem 9.6 for $P>=4m$. A state can represent many matchings, and different states need not represent the same number. We choose one actual matching per state after grouping states of comparable size. This retains the entrywise congruences.
 
 #sub[Selecting a block]
 Choose constants $c<c_1<c_2<1$ and $delta>0$ so small that $(1+delta)^3 c_1^2<c_2^2$. For color $i$ use the row and column states of Lemma 9.4a, now allowing every matching size $x_i$. Group the states by $x_i$ and by a bin
@@ -1635,9 +1663,10 @@ $ norm(U_i)_("op")^2/F
  <= ((1+delta)^3)/(p binom(m,x_i)) = 2^(-H m+o(m)) $
 where the last expression bounds the ratio from above by Stirling. We may take $K=2^(H m-o(m))$.
 
-Each group has at most $2^(2m)$ states. An edge specifies a partition of the rows and a partition of the columns into three colors, so $F<=3^(2m)$. Consequently
-$ C(A) <= 1+1/2 log F+3m <= 1+(3+log 3)m. $
-For $P>=5m$ the factor $1-C(A) slash P$ stays bounded away from zero. Lemma 9.6b gives $R>=2^(H m-o(m))$, since coordinate restriction cannot increase slice rank. This proves the large-divisibility assertion. In fact any fixed coefficient strictly above $3+log 3$ in place of five suffices. #qed
+Each group has at most $binom(m,x_i)^2=2^(2H m+o(m))$ states. An edge specifies a partition of the rows and a partition of the columns into three colors, so $F<=3^(2m)$. Consequently
+$ C'(A) <= (log 3+5H/2)m+o(m)=(3.8807...+o(1))m. $
+For $P>=4m$ the factor $1-C'(A) slash P$ stays bounded away from zero. Lemma 9.6b gives $R>=2^(H m-o(m))$, since restrictions preserve the constraints and cannot increase slice rank. Any fixed coefficient above $log 3+5H/2$ suffices. #qed
+
 
 #sub[Sharpness over balanced partitions]
 When $m$ is divisible by three, split the rows into three equal blocks. Take $Z=T$, $G=E=0$. For each set of $m/3$ columns use the product of the indicator that the first block matches exactly those columns and the indicator that the other two blocks jointly match the complement. This is one slice. Summing gives $T$ with $binom(m,m/3)$ slices, matching the exponent $H$.
@@ -1645,7 +1674,7 @@ When $m$ is divisible by three, split the rows into three equal blocks. Take $Z=
 #sub[Why a large modulus can help with a dense error]
 The number of entries of the truth table is $2^(m^2)$. Its direct use in the comparison would charge a quadratic term in the logarithm of the dimensions. Grouping by matching multiplicity first leaves only $O(m)$ bits of cost. A congruence carrying a linear number of bits can now control a constant relative numerical error.
 
-In particular at $D=2$, $q=5m$, $b=m$, and $epsilon<=0.9$, a representation still requires $2^((H-o(1))m)$ slices. The conclusion holds for the stated decomposition of the full table. An approximation specified only on permutation inputs would leave the other entries uncontrolled.
+In particular at $D=2$, $q=4m$, $b=m$, and $epsilon<=0.9$, a representation still requires $2^((H-o(1))m)$ slices. The conclusion holds for the stated decomposition of the full table. An approximation specified only on permutation inputs would leave the other entries uncontrolled.
 #foot[The constants in the proof can depend on the fixed gap between the relative error and one. The example illustrates a regime in which counting the nonzero error entries alone gives little information.]
 
 #pagebreak()
@@ -1668,10 +1697,10 @@ For $kappa>0$ and $s<min(H,a+kappa)$ Lemma 9.4a gives a diagonal of order at lea
 
 #pagebreak()
 == The smaller moduli <specialize>
-We finish Theorem 9.6. Fix $0<s<g$, then choose $s<t<g$. For lengths with $P>=2t m$ use the diagonal of order $r=2^(s m+o(m))$ just obtained. Its error is bounded by a constant below one times $sqrt(r)$. Lemma 9.6b gives $R=Omega(r)$ because $C(A)<=2 log r+1$ on this restriction. It remains to consider $P<2t m$.
+We finish Theorem 9.6. Fix $0<s<g$, then choose $s<t<g$. For lengths with $P>=3t m/2$ use the diagonal of order $r=2^(s m+o(m))$ just obtained. Its error is bounded by a constant below one times $sqrt(r)$. Lemma 9.6b gives $R=Omega(r)$ because $C'(A)<=3/2 log r+O(1)$ on this restriction. It remains to consider $P<3t m/2$.
 
 #sub[When the scaled error is exponentially small]
-Put $k=kappa-2theta t$. The integer array $D^b E$ has norm at most $2^((-k+o(1))m) sqrt(m!)$. If $k>0$, choose $0<k'<k$ with $a+k'>t$, possible since $(1+2theta)t<a+kappa$. Apply Lemma 9.4a to $D^b E$ with rate $k'$. Each nonzero entry costs at least one in squared norm. Delete one index per nonzero in all three groups. An order $2^(min(H,a+k')m-o(m))$ diagonal remains, with zero numerical error. On it $Z$ is integral and reduces to the diagonal modulo any prime dividing $D$.
+Put $k=kappa-3theta t/2$. The integer array $D^b E$ has norm at most $2^((-k+o(1))m) sqrt(m!)$. If $k>0$, choose $0<k'<k$ with $a+k'>t$, possible since $(1+3theta/2)t<a+kappa$. Apply Lemma 9.4a to $D^b E$ with rate $k'$. Each nonzero entry costs at least one in squared norm. Delete one index per nonzero in all three groups. An order $2^(min(H,a+k')m-o(m))$ diagonal remains, with zero numerical error. On it $Z$ is integral and reduces to the diagonal modulo any prime dividing $D$.
 
 #sub[When diagonal entries themselves may have errors]
 Suppose $k<=0$. For a good permutation as defined before Lemma 9.6c, let $u$ be its entry of $T-E$. Then $D^b u$ is a positive integer at most $D^b (1+c_0)$. Choose $p$ among primes dividing $D$ with probability $v_p (D) log p slash log D$. The probability that $v_p (u)>=q v_p (D)$ is at most
@@ -1695,7 +1724,7 @@ For each nonzero span take a matrix of basis columns and a nonzero maximal minor
 The tensor product of these projections kills the scaled $Z$ over $CC$. After reduction it kills the diagonal. Splitting each space into kernel and complement shows that the diagonal is a sum of at most $sum_i s_i$ slices, by grouping terms according to the first kernel factor. The diagonal argument of §9.5 gives $R$ at least its order. Hence $log R>=s m-o(m)$ for every fixed $s<g$, proving Theorem 9.6. #qed
 
 #sub[How the three rates arise]
-The diagonal cannot uniformly exceed exponent $H$. At the transition $P=2t m$ the denominator may cost $2theta t m$ bits. For triples from three independent samples the numerical error count requires $t<a+kappa-2theta t$. For triples from two samples it requires $t<H+2kappa-4theta t$. These give the two remaining terms in $g$.
+The diagonal cannot uniformly exceed exponent $H$. At the transition $P=3t m/2$ the denominator may cost $3theta t/2 m$ bits. For triples from three independent samples the numerical error count requires $t<a+kappa-3theta t/2$. For triples from two samples it requires $t<H+2kappa-3theta t$. These give the two remaining terms in $g$.
 
 #sub[Two limits of the comparison]
 The proof permits a different separated leg in each slice. It does require the same underlying partition of the input cells for the entire sum. It also charges relative error on the full truth table. Neither a family of unrelated partitions nor agreement only on the promise of being a permutation meets these hypotheses.
@@ -1853,8 +1882,355 @@ The parameters matter independently. An explicit list with one equation per perm
 #foot[For the injection argument, only errors on distinct coefficient positions are counted. Checking all permutation coefficients while ignoring zero targets would miss the product of row sums.]
 
 #pagebreak()
-= 11. The remaining implications <outlook>
-A polynomial-time SAT decider with its answer reversed would separate short Resolution refutations from satisfiable formulas. A lower bound for deterministic separation would therefore imply P ≠ NP. The results here isolate three different proof obligations.
+#[
+#set par(leading: .68em,spacing:.84em)
+= 11. A prediction threshold for graph coloring <colors>
+Write $chi(H)=+1$ if a labeled simple graph $H$ is 3-colorable and $-1$ otherwise. This decision problem is NP-complete #rc(60). Can an algorithm gain an advantage from an easy part of an input while ignoring its difficult part? We make this question exact by constructing graphs $G$ with
+$ chi(G)="Maj"(chi(H),X,Y), $
+where $X,Y$ are independent fair signs computable from $G$ in polynomial time. The graph $H$ is arbitrary and nonempty. Its coloring is never needed to build $G$.
+
+#box[Theorem 11.1. Two meanings of an advantage][
+There are polynomial-time constructible lists of $4T$ graphs, indexed by $H$ and auxiliary data, with $T=|V(H)|^2$. Entries are counted with multiplicity.
+
++ *Every list.* P = NP if and only if one uniform deterministic polynomial-time predictor is correct on strictly more than three quarters of each list.
++ *Random lists.* NP = RP if and only if one uniform randomized polynomial-time predictor is correct with probability at least $3/4+1/poly(T)$ for every $H$, over the distribution in §11.1 and its own coins.
+
+Predicting $X$ alone scores exactly $3/4$ on every list. The predictor receives only the constructed graph. Finite exceptional sizes may be handled by exhaustive search.]
+
+#sub[Where the lower bound enters]
+Each product in §11.4 may use overlapping sets of edge variables. Theorem 11.3 bounds the advantage even if terms cancel and the answer is decoded modulo an integer. Theorem 11.4 allows arbitrarily many distinct cuts when the total size of the summands in mean square is controlled. Corollary 11.6 turns this into a statement about variable reuse in Boolean circuits. Theorems 11.8 and 11.9 use all graphs to obtain stronger bounds for exact answers.
+
+The distinction between the two tests is important. On a polynomial list we can tally every vote. With only an expectation guarantee we can estimate the tally by sampling. The distributions are indexed by the input graph $H$. This is different from completeness for a single samplable distribution #rc(61).
+#foot[The equivalences identify two distinct computational targets. The estimates below use finite matrices, independent of the arithmetic circuit hypothesis in §8. All graph distributions use labeled vertices.]
+
+#pagebreak()
+== 11.1. One optional edge per bit
+Set $m=|V(H)|>=1$, $T=m^2$ and $n=C T$ with a sufficiently large absolute integer $C>=512$. Reserve three labels for anchors and $ceil(log(n+1))$ for tags. The rest form a pool. Make two independent strings, each uniform among the $2T$-bit strings of weight $T$. In a string the slots are labeled $u_1,v_1,...,u_T,v_T$. Its sign is
+$ X=(-1)^(b+sum_(j=1)^T u_j v_j), $
+where $b$ is a separate fair bit. Use a fresh bit and string for $Y$. Independently place all remaining roles by a uniform permutation of the pool. Each slot has two distinct endpoints used by no other slot. Its edge is present exactly for a one. Given the placement, the two extra bits and $H$, all other edges are fixed.
+
+#sub[Reading the slots by a coloring constraint]
+Use a triangle of anchors $F,J,D$ as the three colors. Each Boolean variable $z$ and its negation are adjacent to each other and to $D$. Interpret $J$ as true. For the slot of $z$ with endpoints $(a,b')$, join $a$ to $D,z$ and $b'$ to $D,F$. The optional edge $a b'$ forces $z$ true when present. When absent both choices extend. Require exactly $T$ true slot variables in each string. This fixes all their values, since all $T$ present edges already force true variables.
+
+#sub[Testing the required majority]
+Pin the extra bits and the adjacency bits of $H$ in the workspace by edges to the opposite Boolean anchors. Guess two bits per vertex of $H$, excluding one code. Test whether adjacent vertices receive different codes. Let $W$ be the result of this test. Require the majority of $W$, the bit for $X=+1$ and the bit for $Y=+1$ to be true. This is monotone in $W$, so a satisfying guess exists exactly for the stated majority of signs.
+
+Two parity computations and the check of the guessed coloring take $O(T)$ gates. To count, repeatedly replace three bits of equal weight by their sum bit and a carry of double weight. Each such operation decreases the number of live bits by one. Add the two remaining binary rows and compare with $T$. Thus all the Boolean tests together take $O(T)$ gates.
+#foot[The construction also works with one string and no $H$. Require just $X=+1$, and take any positive $T$. Denote this distribution on $C T$ vertices by $cal(W)_T$. It will serve as a distribution on the graph $H$ itself.]
+
+#pagebreak()
+== 11.2. The graph and its short lists
+Encode a binary gate by forbidding its four incorrect input-output triples, each with a three-literal clause. A clause $a ∨ b ∨ c$ is equivalent to
+$ exists s: "NAE"(a,b,s) ∧ "NAE"(¬s,c,F), $
+where NAE means that the inputs are not all equal. If $a=b$ then $s=¬a$ is forced. Otherwise $s$ can be false. Use a fresh Boolean pair for $s$. A fresh triangle with one vertex adjacent to each respective literal realizes NAE. When the literals are mixed, give two positions the opposite Boolean colors and the third color $D$. When all agree only two colors remain. Pin the final output true.
+
+Choose $C$ large enough once for all roles. A tag vertex adjacent to $F,J$ has color $D$. Give every slot endpoint and every positive pinned input wire a distinct nonzero binary identifier by edges to the corresponding tag vertices. All these roles are already adjacent to $D$, so this changes no constraints. Other pool vertices have no tag edges. The identifiers specify the roles, including the two endpoints for each slot. Thus one can read the pins and slots in polynomial time and return $X$, with a fixed default on malformed inputs.
+
+#sub[Proof of the deterministic equivalence]
+Fix the placement and both strings. Rotate the vector of $v$-bits of the first string through its $T$ cyclic shifts. At each shift use all four choices of the two extra bits. Each sign pair occurs exactly once per shift. The four outcomes are
+#table(columns:(1.1fr,1.3fr,1.3fr,1.3fr),
+ table.header(th[Signs],th[$chi(H)=+1$],th[$chi(H)=-1$],th[Vote $X$]),
+ [$+,+$],[$+$],[$+$],[$+$],
+ [$+,-$],[$+$],[$-$],[$+$],
+ [$-,+$],[$+$],[$-$],[$-$],
+ [$-,-$],[$-$],[$-$],[$-$])
+Exactly $3T$ true answers equal $chi(H)$ and exactly $3T$ agree with $X$. Fewer than $T$ mistakes leave a strict majority for $chi(H)$. A deterministic algorithm constructs any one list using a fixed placement and strings, evaluates the predictor, and takes the majority. Conversely, if P = NP one may color-test every graph exactly. #qed
+#foot[The auxiliary data can be chosen without solving $H$. Even on a periodic string all $4T$ positions count. A uniform random shift preserves the uniform weight layer, so averaging over lists gives precisely the distribution of §11.1.]
+
+#pagebreak()
+== 11.3. What the predictor must learn
+Let $A$ denote the predicted sign, including any internal coins, and condition throughout on $H$. The event $X=Y$ has probability one half. On its complement the correct answer is $chi(H)$. Therefore
+$ "Pr"(A=chi(G)) <= 3/4+1/4 chi(H) bb(E)[A | X != Y]. $
+This identifies the information required to improve on the elementary predictor even when the algorithm can compute both signs for free.
+
+#sub[Proof of the randomized equivalence]
+For advantage $delta>=1/poly(T)$, the conditional vote has signed mean at least $4delta$. To sample this conditional distribution, first choose the placement and strings. Choose one of the two opposite sign pairs uniformly, then set the extra bits to realize it. Estimate the sign of the mean using $O(delta^(-2))$ independent votes for constant error, using the variance bound. Uniform choices from finite sets can be implemented by rejection sampling. Truncate the random-bit generation at a polynomial bound with failure probability below $1/100$, and reserve this much slack in the error budget.
+
+We now have a bounded-error algorithm for graph 3-colorability, hence for SAT. For a satisfiable formula, fix its bits successively, testing satisfiability of the zero extension with error below $1/(10m')$ per query for $m'$ variables. A union bound ensures a satisfying assignment with probability at least $9/10$. Verify the assignment before accepting. On unsatisfiable inputs acceptance is impossible. This gives NP = RP. Conversely, if NP = RP, run an amplified one-sided coloring algorithm on the constructed graph to obtain success at least $7/8$ on each graph. #qed
+
+#sub[The exact limitation of the reduction]
+A fixed $H$ admits a perfect rule with one advice bit, namely $chi(H)$. A uniform rule beating the threshold for all $H$ cannot simply store that bit. Conversely, hardness of computing the signs on their own would obstruct a function in P as well. We will separately allow free access to the two signs and measure what is computed about $H$.
+
+#box[The unresolved assertion][
+For every deterministic polynomial-time rule there is a list on which it makes at least $T$ errors. By Theorem 11.1 this assertion is equivalent to P ≠ NP. The following arguments establish it only for specified representations.]
+#foot[The inverse polynomial in the randomized statement can depend on the predictor. A single extra correct answer on every short list gives an average advantage of at least $1/(4T)$, but the converse averaging step has no such guarantee.]
+
+#pagebreak()
+== 11.4. Products with shared variables <cuts>
+A balanced cut $S$ places between one and two thirds of the $M=binom(n,2)$ possible graph edges on its first side. For an exceptional set $E$ of edges write
+$ Z_j(x)=f_j(x_(S union E)) g_j(x_(S^c union E)), quad rho_j=|E|/M. $
+The factors are arbitrary complex functions. Each term may choose its own $E$ and one of $L$ cuts. This also allows a term to change the side of any edge in $E$. All choices are fixed before drawing the graph. We allow fresh choices after fixing independent coins. Related models use families of rectangles #rc(62).
+
+Use either the single string on $cal(W)_T$, or the first string of §11.1 with $H$ fixed and $Y=-chi(H)$. Write $X$ for the true sign in either experiment. In the second, the distribution of the placement is unchanged by the conditioning. Put
+$ beta=2^(1/16) (15/16)<1, quad d=floor(t/(128L)), quad
+ B_t=sum_j (1+2rho_j)^(2t). $
+Here $1<=t<=T$. The numbers of terms and distinct cuts may grow with $n$.
+
+#box[Lemma 11.2. Correlation on a weight layer][
+Let $A$ be a sign on the support of the experiment. Assume either $A=Z=sum_j Z_j$, with $t=T$, or $Z$ is integer-valued and congruent to $A$ modulo $2^Q$ there, with $t=min(T,Q)$ and $Q>=2$. Then
+$ |bb(E)[A X]|<= L beta^t + sqrt(2(t+1)(2T+1) 2^(-d) B_t). $
+Values and integrality off the support are unrestricted. The factors in the modular version may be complex.]
+
+#sub[Random placement exposes few shared edges]
+Call the first $t$ slot pairs of the first string active. There are $2t$ optional edges. For each term let $k_j$ be the number in its exceptional set. Reveal these slots first. At each step at least $M/2$ pool edges remain available, since fewer than $n/16+8T$ vertices are reserved or used, for sufficiently large $n$. Thus the conditional chance of a hit is at most $2rho_j$. Repeated conditioning gives
+$ bb(E) 2^(k_j)<= (1+2rho_j)^(2t). $
+#foot[The number $k_j$ counts positions, including those that eventually receive zero. The sets for different terms may overlap arbitrarily. No independence among their counts will be used.]
+
+#pagebreak()
+== 11.5. One orientation for every cut
+For a fixed cut let $D$ count active pairs split by it. Each side retains at least $M/3-(n/16+8T)n$ edges, more than one eighth of the available pool edges for large $n$. After the first slot of a pair is placed, its partner is therefore opposite with probability at least $1/8$. Repeated conditioning and Markov's inequality give
+$ bb(E) 2^(-D)<= (15/16)^t, quad "Pr"[D<t/16]<=beta^t. $
+Outside an event of probability at most $L beta^t$ every cut has this many split pairs.
+
+Choose one variable of each active pair as a row variable, leaving the other for the column. Write $epsilon_j=+1$ if $u_j$ is in the row, $-1$ otherwise. For each cut $S_i$ put $b_(i,j)=bold(1)[u_j in S_i]-bold(1)[v_j in S_i]$, identifying slots with their edges. Then $b_i dot epsilon$ counts the excess of row over column variables in $S_i$. We need $|b_i dot epsilon|>=d$ simultaneously. For $d=0$ this is automatic.
+
+#sub[A hyperplane argument]
+We give the support argument behind this application of unbalancing #rc(63) #rc(64). A collection of $a$ affine hyperplanes with normals in $ {0,plus.minus 1}^t$, each supported on more than $2(a-1)$ variables, cannot cover the sign cube. Multiply their equations and reduce using $z_j^2=1$. Its degree-$a$ part equals the product of the linear parts in the squarefree algebra with $z_j^2=0$. Repeated variables could only lower degree on the cube.
+
+In that algebra multiplication by a linear form of support $s$ is injective in degrees below $s/2$. Flip signs on its support to obtain coefficients one. Fix any monomial outside the support. On the support let $U$ add an unused variable in all possible ways and let $D'=U^*$ remove one, in the orthonormal squarefree basis. In degree $j$,
+$ D' U-U D'=(s-2j) "Id", quad norm(U f)^2=norm(D' f)^2+(s-2j)norm(f)^2. $
+Exchanges cancel, leaving the two diagonal counts. Therefore the product has nonzero top degree. Squarefree monomials are independent functions on the sign cube.
+
+Use the hyperplanes $b_i dot z=l$ for integers $|l|<d$. Here $a<=L(2d-1)$ and $2(a-1)<4L d<=t/32$. Each support has size at least $t/16$. The required orientation exists.
+#foot[The orientation is chosen in the proof after the placement is known. The independent bit strings are still uniform in their weight layers. Swapping two members of a pair preserves their product.]
+
+#pagebreak()
+== 11.6. From shared edges to matrix rank
+Fix a successful placement, all inactive data and the extra bits. Put $r=2^t$. The active bits are uniform at their remaining weight $h$, and the target on this layer is, up to a fixed sign, the Walsh matrix $(-1)^(x dot y)$ for binary vectors of length $t$. The full matrix times its transpose is $r "Id"$. Split the layer into blocks of row weight $i$ and column weight $h-i$. There are at most $t+1$ nonempty blocks, each a submatrix of operator norm at most $sqrt(r)$.
+
+#sub[Rank before decoding]
+Allow all weights temporarily. A product on a cut side with $a$ row and $b$ column variables has rank at most
+$ 2^min(a,b) 2^min(t-a,t-b) =2^(t-|a-b|) $
+when there are no shared active variables. This is the rank bound for a Kronecker product after reordering. For term $j$, expand over assignments to its $k_j$ shared active variables. Insert each assignment indicator on the original side of its variable. Each summand now respects the cut and the same bound applies. Therefore, on every block,
+$ "rank"(Z)<=r 2^(-d) sum_j 2^(k_j). $
+
+#sub[One minor suffices after decoding]
+Suppose that on the block $Z$ is integral and $A-Z$ is divisible by $2^Q$. Put $u="rank"(A)$ and $v="rank"(Z)$. In a nonzero minor of $A$ of order $u$ expand each column as a column of $Z$ plus a multiple of $2^Q$. More than $v$ columns of $Z$ force zero. Hadamard's inequality for the sign minor gives
+$ 2^(Q(u-v)) <= |det A_("minor")| <= u^(u/2)<= 2^(t u/2). $
+Since $Q>=t$, we have $u<=2v$. The ordinary case has $u=v$.
+
+#sub[Returning to the entire layer]
+Write $F=binom(2t,h)$ for the number of entries and $B=sum_j 2^(k_j)$. For each block the absolute inner product with its target is at most $sqrt(r)$ times its nuclear norm, which is at most $sqrt(2r 2^(-d) B)$ times its Frobenius norm. Summing by Cauchy-Schwarz gives a conditional correlation bound
+$ sqrt(2(t+1)2^(-d) B 4^t slash F). $
+#foot[Only entries of the chosen weight occur in the minor and norm bounds. This avoids imposing any sign condition on artificial inputs introduced by the flattening.]
+
+#pagebreak()
+== 11.7. Averaging and the number of cuts
+The weight is independent of the placement. Its probability at $h$ is $binom(2t,h)binom(2T-2t,T-h) slash binom(2T,T)$. In particular,
+$ bb(E)[4^t slash F] <= 4^T slash binom(2T,T)<= 2T+1. $
+Jensen's inequality, $bb(E) B<=B_t$ and the failure probability in §11.5 prove Lemma 11.2. #qed
+
+#box[Theorem 11.3. Arbitrary cancellation with shared edges][
+Fix $H$. On the graphs of §11.1 let $A$ be an ordinary or modular sign prediction as in Lemma 11.2. For $R$ terms, at most $L$ cuts and $rho_j<=1/(2048L)$,
+$ "Pr"[A=chi(G)]<=3/4+1/4 (L beta^t+
+ sqrt(4(t+1)(2T+1) R 2^(-t/(256L)))). $
+This holds under randomization with the bounds valid for each fixing of the coins. In particular, for $t/L=omega(log T)$, inverse polynomial advantage requires $R>=2^(Omega(t/L))$.]
+
+Indeed condition on $Y=-chi(H)$, an event of probability one half. The target is then $X$. Even granting perfect answers on the rest, the total success is at most $3/4+bb(E)[A X | Y=-chi(H)]/4$. Apply Lemma 11.2 and use
+$ (1+2rho_j)^(2t)<=2^(4rho_j t slash ln 2), quad
+ 2^(-d) B_t<= 2 R 2^(-t/(256L)). $
+The latter follows since $1/128-4/(2048 ln 2)>1/256$. Averaging over coins preserves the estimate. #qed
+
+#sub[Independent decompositions at several primes]
+Suppose on the support we have $v_p(A-Z_p)>=q_p>=1$ for rational sums $Z_p$, using at most $L$ cuts in total. Put $P=sum_p q_p log p$ and $t=min(T,floor(P))$. For the same minor on a block, local integrality gives valuation at least $q_p(u-"rank"(Z_p))$. Add over primes with weights $log p$ to get
+$ u<=2 sum_p (q_p log p)/P "rank"(Z_p). $
+Thus Lemma 11.2 uses the weighted mean of the corresponding $B_t$ values. The proof of Theorem 11.3 works with the same weighted mean of the term counts.
+#foot[This is the matrix form of the simultaneous comparison. The minor is common to all primes. No individual product needs a valuation. The price for the different local explanations is paid in the union of the cut lists.]
+
+#pagebreak()
+== 11.8. When a factor reads almost every edge <mass>
+We remove the cut list entirely. Put $M=binom(n,2)$. Call edges with both endpoints outside the reserved labels ordinary. A product $U=f g$ may use arbitrary functions, with no bound on their sizes. Suppose $f$ omits at least $M/4$ ordinary variables and $g$ omits at least $K$ ordinary variables. An omitted variable is absent from the function's input set. The two sets of omissions may overlap. Write $norm(U)_2=(bb(E)|U|^2)^(1/2)$ on the experiment of §11.4.
+
+#box[Theorem 11.4. A bound without a common cut][
+For $16n<=K<=M/8$, put
+$ xi(K)=sqrt((T+1)(2T+1)) exp(-31 T K/(5120 M)). $
+Then $|bb(E)[X U]|<=xi(K) norm(U)_2$. In particular, an ordinary sign predictor $A=sum_(j=1)^R Z_j$ on §11.1 with advantage $delta>0$ over $3/4$, each product meeting these omissions, must satisfy
+$ 4delta <= xi(K) sum_j norm(Z_j)_2 <= xi(K) sqrt(R) norm(sum_j abs(Z_j))_2, $
+with norms conditional on $Y=-chi(H)$. The omitted sets may differ in every term.]
+
+#sub[How many pairs are private?]
+Fix $K$ ordinary edges $P$ omitted by $g$, and let $Q'$ be the ordinary edges omitted by $f$ outside $P$. Then $|Q'|>=M/8$. Call a pair private when its $u$-edge belongs to $P$ and its $v$-edge to $Q'$. Given a first edge in $P$, fewer than $2n$ edges of $Q'$ are unavailable because they touch its endpoints. For large $n$, at least $M/16$ remain. If $D$ counts private pairs then
+$ lambda=bb(E) D >= T K/(16M). $
+The placements are dependent. A coupling will bound the exponential moment directly.
+
+#sub[Forcing one success]
+Take a uniform permutation of the nonreserved vertices, with disjoint positions for the two endpoints of every slot. Fix a uniformly chosen first-string pair. Independently draw its four vertices uniformly among ordered quadruples making it private. Place them one by one in their prescribed positions, swapping each into place.
+#foot[The permutation assigns all graph roles, including workspace roles. For the moment estimate, only the ordered endpoint positions matter. The extra sign conditioning leaves the permutation uniform.]
+
+#pagebreak()
+== 11.9. An exponential moment and a matching scale <coupling>
+At each swap the remaining permutation is uniform given the already placed vertices, by counting its equally many preimages. For the new count $D^*$ we have $D^*<=D+5$, since only the chosen pair and at most four other pairs can change. Each of the $T$ events has the same probability. Conditioning on the event of a uniform pair therefore gives
+$ bb(E)[D phi(D)]=lambda bb(E) phi(D^*) $
+for every function $phi$. For $F(s)=bb(E) exp(-s D)$ and $s>=0$ this yields
+$ -F'(s)>=lambda exp(-5s) F(s), quad bb(E)2^(-D)<=exp(-31 lambda/160), $
+by integrating to $ln 2$. This is a bounded size-bias coupling #rc(70).
+
+#sub[Only the private pairs need to stay free]
+Fix the placement and all bits except the $D$ private pairs. Within their remaining weight layer, $f$ sees only the row variables and $g$ only the column variables. Each block has rank at most one. With $F_h=binom(2D,h)$ entries, the argument of §11.6 bounds the absolute conditional correlation by the conditional root mean square of $U$ times
+$ sqrt((D+1) 2^D slash F_h). $
+Averaging the square of this factor over the remaining weight costs at most $(D+1)(2T+1)2^(-D)$ by §11.7. This includes $D=0$. Apply Cauchy-Schwarz over the conditioning and the moment bound to get $xi(K)$. Sum over terms and use $sum_j abs(Z_j)^2<=(sum_j abs(Z_j))^2$ for the last inequality of Theorem 11.4. #qed
+
+#sub[Consequence for limited cancellation]
+If both $R$ and the root mean square of $sum_j abs(Z_j)$ are polynomial and the advantage is inverse polynomial, then $K=O(n log n)$, since $T=n/C$. More precisely some second factor must miss at most this many ordinary edges, if every first factor misses at least $M/4$. The same asymptotic conclusion holds counting all edges, since only $O(n log n)$ edges touch reserved labels.
+#foot[The estimates here use ordinary addition. A decoder that reduces an arbitrarily large integer modulo $2^Q$ can destroy the norm bound. Theorem 11.3 handles such decoding under a limit on the cut list.]
+
+#pagebreak()
+== 11.10. How much overlap suffices?
+The scale of the preceding bound can be attained on the entire family of constructed graphs. This includes every placement, both choices of the extra signs and every underlying graph $H$. We count products, allowing arbitrary computation inside a factor.
+
+#box[Proposition 11.5. A representation with disjoint accepting terms][
+For $1<=k<=n/8$, the exact sign on the constructed graphs has a representation by $2^k$ products without cancellation. Every first factor omits at least $M/4$ ordinary edges. Every second factor omits $Theta(k n)$ ordinary edges. Each factor may use all edges incident to reserved labels.]
+
+Choose a fixed set of $k$ nonreserved vertices. Put into $P$ all ordinary edges incident to this set. The first factor reads only $P$ and edges incident to reserved labels. The second reads the latter labels and every ordinary edge outside $P$. The tags identify every slot's two endpoints, so both factors know which slot edges belong to $P$. These slot edges form a matching and hence there are at most $k$ of them. The total number of edges in $P$ is $k(n-O(log n))-k(k+1)/2$.
+
+List the slot bits in $P$ by their slot indices and pad with zeros to length $k$. For each possible string the first factor tests equality to the actual padded list. The second substitutes that string into the missing slots, reads the other slots and pins, and returns the resulting majority sign. It knows $H$ from its tagged pins, and is allowed to test its colorability by exhaustive search. Extend both functions arbitrarily to malformed encodings. Exactly one term is active on a constructed graph. #qed
+
+#sub[The size tradeoff]
+For $k$ up to a fixed positive multiple of $log n$, this costs polynomially many products. Conversely, at $K=omega(n log n)$, $K<=M/8$, inverse polynomial advantage with polynomial total absolute value in root mean square requires $2^(Omega(K/n))$ products by Theorem 11.4. Choosing $k=ceil(2K/n)$ when $K<=n^2/32$ attains $2^(O(K/n))$ with at least $K$ omitted edges. These bounds charge terms on the constructed family.
+#sub[What efficient factors would imply]
+At $k=ceil(log n)$ the displayed construction uses polynomially many terms. If P = NP, both factors in each term can be evaluated uniformly in polynomial time, using the term index and their allowed bits. Conversely, any uniformly generated polynomial list of such efficiently evaluable Boolean indicators and signs beating $3/4$ on every list gives a deterministic polynomial-time decision procedure by Theorem 11.1. Thus counting the terms alone cannot decide the question.
+#foot[The upper bound exposes the remaining difficulty. A factor may contain a full decision procedure for the graph encoded by the pins. Even an optimal term count need not give an efficient Boolean algorithm.]
+
+#pagebreak()
+== 11.11. Reuse in a circuit with shared gates <contexts>
+Consider a Boolean circuit of binary AND and OR gates with literal or constant leaves. Each gate has a scope containing its input dependencies. Give the output full scope and leaves singleton or empty scopes. The two children of an OR have its scope. An AND takes the union of its children's scopes, allowing arbitrary intersections. These conventions permit general circuits by adding tautologies and recording syntactic scopes.
+
+Start at the output. At an OR follow both children. At an AND follow a child of larger scope, breaking ties in a fixed way. Stop at the first gate of scope size at most $2M/3$. Every stopping gate $g$ has at least $M/3$ variables since it was reached from a larger scope by an AND. Let $C_g$ be the OR over paths to $g$ of the conjunction of all unchosen siblings at AND steps. Then
+$ "output"=⋁_g (g ∧ C_g). $
+Each true path product certifies the output. From a true output follow a true child at each OR and the designated child at every AND. Sharing merges paths into one context per gate, as in rectangle arguments for knowledge compilation #rc(65).
+
+#box[Corollary 11.6. A context needs almost all the variables][
+Suppose the circuit computes the exact positive colorability bit on §11.1 for a fixed $H$. Call a stopping gate light if its context $C_g$ omits at least $K$ ordinary variables. Conditional on $Y=-chi(H)$, the probability of any true path through a light stopping gate is at most $s xi(K)^2$, where $s$ is circuit size. A polynomial-size circuit therefore needs some stopping context depending on all but $O(n log n)$ of the $M$ edge variables.]
+
+The gate $g$ omits at least $M/3-O(n log n)>=M/4$ ordinary variables. For light $g$, $U=g C_g$ is a zero-one product supported on $X=+1$ in the conditional experiment. Thus $bb(E) U=bb(E) X U<=xi(K) sqrt(bb(E) U)$. Sum over gates. Since $X$ is fair, for polynomial $s$ choose $K$ a sufficiently large constant times $n log n$ to make this sum less than $1/2$. #qed
+#foot[Dependence here is functional on the entire edge cube. The conclusion says that the part of the computation outside a balanced gate must be able to read almost every input. A general polynomial-size circuit is allowed to do this.]
+
+#pagebreak()
+
+== 11.12. Giving both easy signs away
+The preceding graph bound charges the work of computing a sign $X$. To remove that cost, give the predictor the entire placement, strings, extra bits and both signs for free. Allow the rule it uses on $H$ to depend arbitrarily on this information. This strengthens the observation model and changes the variables on which we measure cuts.
+
+Draw $H$ itself from $cal(W)_s$, so $m=C s$. The outer random data $omega$ are independent of $H$. When $X=Y$, grant a correct answer outright. When $X != Y$, write $A_omega(H)$ for the prediction about the arbitrary inner graph. Now every cut is measured on the $binom(m,2)$ possible edges of $H$.
+
+#box[Corollary 11.7. A bound after revealing the easy information][
+If on every tie the prediction is a sum of products of §11.4 on $H$, with fixed bounds $L$ and $B_t$ but possibly different cuts and functions for each $omega$, its overall success on this experiment is at most
+$ 3/4+1/4 (L beta^t+sqrt(2(t+1)(2s+1)2^(-d) B_t)), $
+where $t=s$ for ordinary outputs and $t=min(s,Q)$ for modular outputs. Under the omissions of Theorem 11.4 on the inner graph, the ordinary excess is at most $xi(K)/4$ (evaluated at $T=s$) times the conditional expectation on ties of $sum_j norm(Z_(omega,j))_2$ on $cal(W)_s$.]
+
+For each fixing of the data on a tie, the correct answer is $chi(H)$ and $H$ still has distribution $cal(W)_s$. Apply Lemma 11.2 or Theorem 11.4 with one string and average. A rule with a uniform advantage on every $H$ has at least this advantage on average, hence is subject to these restrictions. #qed
+
+#sub[What the extra information resolves]
+A procedure can use all the outer signs and attain $3/4$ without inspecting $H$. The conditional lower bound applies even to procedures allowed to choose their computation after seeing these signs. But the inner distribution alone has a polynomial-time rule reading its own slots. Repeating this argument through a fixed number of layers still leaves an easy final layer. The worst-case quantifier in Theorem 11.1 is essential.
+#foot[This is an obstruction to proving P ≠ NP by universal compression. A simulation forcing every polynomial-time computation on the inner graph into these product bounds would already fail on a polynomial-time slot reader.]
+
+#pagebreak()
+== 11.13. What unrestricted computation can evade
+#sub[Approximation at deterministic OR gates]
+Suppose in §11.11 the two children of each OR cannot both be true. Every accepting input has a unique true path under the traversal rule. Consequently the positive output bit equals the ordinary sum of the products $g C_g$, even with shared gates. If all contexts are light, the sign $2sum_g g C_g-1$ is a sum of $s+1$ products with total absolute value at most three. Theorem 11.4 bounds the advantage over $3/4$ by $3xi(K) sqrt(s+1)/4$. In particular the exactness requirement in Corollary 11.6 can be weakened to inverse polynomial advantage in this case. Approximate knowledge compilation also uses distributional rectangle arguments #rc(66).
+
+#sub[Programs with repeated queries]
+Consider a program multiplying matrices in a fixed query order, with scalar input and output boundaries and internal dimension at most $w$. Each matrix depends on a single edge bit. If the order switches sides of a balanced cut $b$ times, fix the state at every switch. Each of at most $w^b$ state sequences contributes a product of one function on each side. Arbitrary repetition within a side is free. The same proof works when either side can read a common set of exceptional bits. Theorem 11.3 therefore applies to a sum of such programs by counting their cuts and adding their bounds on the number of state sequences. For modular programs lift each matrix to integers before multiplying.
+
+#sub[A quantitative target]
+For ordinary signs with $L<=T^(9/10)$ and $rho_j<=1/(2048L)$, gaining even $1/(4T)$ on the experiment of §11.1 requires $2^(Omega(T^(1/10)))$ terms. With any number of cuts and shared fraction at most $1/256$, the same gain needs exponentially many terms or exponential cancellation. A rule beating the deterministic list threshold would have to evade both estimates on the corresponding graph sizes.
+
+#panel[*The missing step.* No argument forces an unrestricted polynomial-time predictor to have one of these representations. A circuit may reuse large overlapping sets of variables. A program may switch sides throughout its execution. Controlling that behavior specifically for a rule that succeeds on every list would require an additional computational lower bound.]
+#foot[The threshold reductions and lower bounds are proved separately. Their conjunction places necessary conditions on a possible efficient solver. It does not rule out such a solver.]
+
+#pagebreak()
+
+== 11.14. Exact answers on all graphs <allgraphs>
+On the prediction distribution only linearly many slots vary for a fixed placement. On the full graph domain a different restriction makes quadratically many bits vary. It gives a stronger estimate, even at constant modular precision. We use the set-intersection construction of Göös and Suomela #rc(71) in a form with a visible pair of edge variables for each coordinate.
+
+#box[Theorem 11.8. A lower bound in the number of edges][
+Put $M=binom(n,2)$. There are absolute constants $c,c'>0$ with the following property for large $n$. Consider a sum of $R$ products with $L$ balanced cuts as in §11.4, where $1<=L<=c M$ and every shared set has at most $c M/L$ edges. Suppose the sum on every graph equals the colorability sign, or is integral and congruent to it modulo any integer $D>=3$. Then
+$ R>=2^(c' M/L). $
+The same holds for randomized sums with fresh cuts allowed for each choice of coins, provided every colorable graph always receives $+1$ and every uncolorable graph receives $-1$ with probability at least $2/3$. Outputs must always represent signs.]
+
+#sub[Two arrays of optional edges]
+For a sufficiently large absolute integer $C_1$ let $a=floor(n/C_1)$ and $q=a^2$. Create two copies of a row set and a column set, each of size $a$, on $4a$ distinct vertices. In each copy join row $i$ to column $j$ exactly when its input bit at $(i,j)$ is zero. Denote the two bit arrays by $x,y$. We force the coloring to select one common row and one common column. A selected vertex has color $F$. An unselected row has color $J$ and an unselected column has color $D_0$, the third anchor. An optional edge conflicts exactly when both its endpoints are selected. The resulting relation is
+$ chi(G)=+1 quad ⇔ quad exists j<=q: x_j=y_j=1. $
+Coordinates in this formula enumerate cells of the array. Only one possible graph edge per input bit changes.
+#foot[This lower bound uses the orientation argument of §11.5. The full domain allows an exact triangular matrix under every orientation. The one-sided error condition is essential to the triangular argument.]
+
+#pagebreak()
+== 11.15. Placing the arrays
+#sub[Forcing consistent choices]
+Use Boolean selector wires with color $F$ denoting selection. Test exactly one selected row and one selected column by the counting circuit of §11.1. Two vertices can be forced equal by connecting both to both ends of a fresh edge. This forces each copy of a row to equal the same row wire. For columns take a wire $z$ in $ {F,J}$, its Boolean opposite $z'$ and a triangle $(z',v,w)$ with $v$ adjacent to $J$ and $w$ adjacent to $F$. If $z=F$, then $z'=J$ and $v=F$. If $z=J$, then $z'=F$ and $v=D_0$. Copy $v$ to the two column vertices. All other constraints are fixed independently of the arrays. This uses $O(a)$ vertices in all, so $C_1$ can be fixed once.
+
+#sub[Many cells split under each prescribed cut]
+Permute all vertex roles uniformly. For a fixed balanced cut, the pair of edges of any cell is uniform on ordered disjoint edges. Each side contains at least $M/3$ edges. After exposing the first edge at most $2n$ edges are unavailable, so the split count $U$ has expectation at least $q/4$ for large $n$.
+
+A transposition of two images changes at most $2a$ cells. Expose the permutation one image at a time. The conditional means for different next choices differ by at most $2a$, by coupling completions with one transposition. The bounded-difference martingale inequality #rc(73) therefore gives
+$ "Pr"[U<q/8]<=exp(- (q/8)^2/(8n a^2))=exp(-Omega(n)). $
+This holds simultaneously for all $L<=M$ cuts except with probability $o(1)$ by a union bound. It applies after fixing the coins.
+
+#sub[Rank upper bound]
+Set $d=floor(q/(128L))$. On a successful placement orient each slot pair as in §11.5 with imbalance at least $d$ on every cut. Each product uses at most $c M/L$ shared positions, since all variable edges are distinct. With $c$ sufficiently small, $d>=8$ and $c M/L<=d/2$ for every allowed $L$. By §11.6 the unreduced sum $Z$ on the array inputs has
+$ "rank"(Z)<= R 2^(q-d/2). $
+#foot[Choosing the orientation after the coins is legitimate. The distribution on complementary pairs used next is invariant under every one of the swaps.]
+
+#pagebreak()
+== 11.16. A triangular matrix at constant precision
+Fix the coins and placement. Use $u$ as row bits in the chosen orientation and $1-v$ as column bits, indexed by subsets of $[q]$. The graph is colorable exactly when $u$ is not a subset of $v$. Order both families by increasing size, breaking ties in the same way. The true negative answers lie in the upper triangle, including every diagonal entry.
+
+#sub[Why the rank survives reduction]
+Write $J_0$ for the all-ones matrix. In the ordinary case $B=(J_0-Z)/2$ is upper triangular for a predictor that never rejects colorable graphs. Each correctly rejected diagonal graph contributes a one to its diagonal. In the modular case take any odd prime dividing $D$, if there is one. Reduce the same rational matrix over the local ring at that prime. When $D$ is a power of two it is at least four. Then $B$ is integral and reduces modulo two to the same zero-one output indicator. In every case the unreduced rank of $B$ is at least the number of correctly rejected diagonal graphs, by a nonzero minor. Hence
+$ 1+"rank"(Z)>= "rank"(B)>= "number of correct diagonal rejections". $
+
+#sub[The one-sided randomized case]
+Choose a uniform placement and independently choose exactly one of the two bits at every cell to be one, by fair independent choices. Every resulting graph is uncolorable. Under any orientation chosen from the coins and placement, this remains the uniform diagonal. The expected fraction of correct rejections is at least $2/3$. Placements that fail the split condition contribute at most $o(1)$. Thus some fixing of coins and successful placement has at least half of the diagonal correct. The no-false-rejection condition holds simultaneously on the finite domain with probability one. Consequently
+$ R 2^(q-d/2)>= 2^(q-1)-1, quad R>=2^(d/2-2). $
+As $q=Theta(M)$ this proves Theorem 11.8. #qed
+
+#sub[Scope]
+For one cut the log of the required size is linear in the number of potential edges. Even $L=floor(n^(3/2))$ allows an exponent of order $sqrt(n)$. The argument tolerates arbitrarily large cancellations but cannot read off a triangular matrix after arbitrary thresholding or two-sided mistakes.
+#foot[On this restriction the Boolean function is just set intersection and has a small unrestricted circuit. A computation that pairs the corresponding variables directly evades the fixed-cut representation.]
+
+#pagebreak()
+
+== 11.17. Two costs for a common pair of omissions <private>
+Fix disjoint sets $A,B$ of edge variables with $|A|>=M/4$ and $K=|B|>=1$. Write $s$ for the number of vertices incident to $B$. In each product one factor omits $A$, the other omits $B$. All other edges may be used freely by both. Require correctness on *all* graphs. Local functions can be arbitrarily expensive.
+
+#box[Theorem 11.9. Exact values and strict signs][
+Let $R$ be the minimum number of products for the specified convention.
+#table(columns:(2.1fr,1fr),
+ table.header(th[Output convention],th[$log(1+R)$]),
+ [Exact signs or signs modulo $D>=3$],[$Theta(K)$],
+ [Strict sign of a real sum],[$Theta(s)$],
+ [Boolean OR of zero-one products for acceptance],[$Theta(s)$])
+The constants are absolute. This includes highly concentrated sets of omitted edges.]
+
+#sub[Exact values count edges]
+Randomly place the arrays of §11.14. The probability that a given first edge belongs to $B$ and its partner to $A$ is at least $(K/M)/8$ for large $n$. Thus some placement retains $Omega(K)$ such pairs. Fix the bits of every other pair to zero. With the $B$ bits in the rows and the $A$ bits in the columns, each product has rank at most one. The triangular proof gives $R+1>=2^(Omega(K))$ for either exact convention. Conversely enumerate the $2^K$ assignments of $B$. One factor tests the assignment and the other supplies the sign of the completed graph.
+
+#sub[Thresholds and covers count vertices]
+Guess the colors of the $s$ vertices touching $B$. One factor checks the edges in $B$. The other checks whether the guess extends to a proper coloring on the remaining edge set. The OR of these $3^s$ products decides colorability. Subtracting one half from their ordinary sum gives a strict real sign representation with one extra term.
+
+For the reverse direction we need a restriction different from set intersection. Its sign is the inner product of two strings modulo two. A star of omitted edges can furnish many distinct bits even though it contains no large matching.
+#foot[For a clique of $s$ vertices in $B$, the two logarithmic costs have orders $s^2$ and $s$. For a star they both have order $s$. All bounds charge only products, not local computation.]
+
+#pagebreak()
+== 11.18. Many leaves can share an anchor
+At each nonisolated vertex of the graph with edge set $B$, choose a neighbor once and for all. Randomly split vertices into leaves and centers. Each such vertex has probability one quarter of being a leaf with its chosen neighbor a center. Fix a split with at least $s/4$ such leaves. For a sufficiently small absolute constant $c_3$, take $2t$ of their distinct edges with $t=floor(c_3 s)$. The bounded-$s$ case follows by adjusting constants.
+
+#sub[Encoding a full cube]
+Use the leaves as the first endpoints in the optional-edge gadget of §11.1, and the centers as the second endpoints, each forced to color $J$. Sharing a center creates no extra constraint because its color is fixed. The chosen endpoints occupy at most $4t$ vertices. Greedily take $2t$ disjoint edges in $A$ avoiding all these vertices. This is possible since at most $8t n$ edges are lost during the process and $|A|>=M/4$. Use fresh vertices for all remaining roles.
+
+For each row bit use two $B$ edges with presence indicators $x_i,1-x_i$. Require exactly one of the two associated Boolean wires to be true. The present edge forces the corresponding wire, so the first wire equals $x_i$. Do the same for each column bit $y_i$ on $A$ edges. Require even parity of $sum_i x_i y_i$ using $O(t)$ additional gates and the graph clauses of §11.2. Choosing $c_3$ sufficiently small makes all roles fit. The restricted sign matrix is the full Walsh matrix $W$ of dimension $r=2^t$.
+
+#sub[The sign-rank obstruction]
+Forster's theorem #rc(72) bounds the sign rank of an $r$ by $r$ sign matrix below by $r slash norm(W)_("op")$. Here $W W^*=r "Id"$, so any matrix with its strict signs has rank at least $sqrt(r)$. Each product now has rank at most one. Hence $R>=2^(t/2)$ for the real sign convention. An OR cover with $R$ terms gives such a sign representation with $R+1$ terms, proving the last assertion as well. #qed
+
+#sub[Why two domains give different answers]
+Proposition 11.5 exploits the fact that at most $k$ optional edges can touch $k$ specified vertices on the tagged family. Full graph correctness also includes the arrays of §11.14 and the repeated centers above. Their higher information requirements are compatible with that upper bound.
+#foot[Neither a threshold lower bound with unrestricted varying omissions nor a general Boolean circuit lower bound follows from Theorem 11.9. The common sets $A,B$ are essential to the rank-one reduction.]
+
+#pagebreak()
+]
+#pagebreak(weak:true)
+= 12. The remaining implications <outlook>
+A polynomial-time SAT decider with its answer reversed would separate short Resolution refutations from satisfiable formulas. A lower bound for deterministic separation would therefore imply P ≠ NP. The results here isolate four different proof obligations.
 
 #sub[One implementation with many short proofs]
 For an image $y$ and mask $r$, form two disjoint encodings of opposite parity targets on separate preimage variables. For a permutation and an odd preimage, set the odd copy to its satisfying assignment. This restricts any joint refutation to one of the even copy. Conversely any proof of the even copy works in the conjunction. Thus on odd draws the two local proof-size questions agree up to polynomial reindexing.
@@ -1870,7 +2246,8 @@ The explicit summation in Theorem 9.1 faces the width bound of Theorem 9.3. Theo
 
 #sub[A valid proof predicate and a proof-size bound]
 Theorem 10.3 makes the coefficient test exact at the substituted degree. Theorem 10.4 proves that individual candidates fail many equations. To obtain hardness of the corrected outer family one must still exclude every genuine refutation of the inner system within the proposed size and degree budgets.
-#panel[The unconditional lower bounds concern specified encodings, proof systems and ways of representing information. They leave open the complexity of unrestricted Boolean decision and the IPS size of the corrected systems.]
+#sub[Prediction on every list]
+Theorem 11.1 would separate P from NP if every deterministic polynomial-time rule had a list with at least $T$ errors. Theorems 11.3 and 11.4 restrict the possible representations. Theorem 11.8 even gives an exponent proportional to the number of edge bits for a constant number of balanced cuts. General algorithms can pair variables across all such cuts. No general restriction on overlap or cancellation for successful predictors is established.
 
 #pagebreak()
 = A. Limits from information and physical work <physical>
@@ -2056,6 +2433,21 @@ At two the first summand is the approximant after clearing denominators. At thre
 #foot[See #raw("checks/verify_valuation.py"). The calculations test selected finite identities. They do not test the asymptotic concentration theorem or establish that no earlier proof of the general bound exists.]
 #pagebreak()
 
+== D.6. Checking the graph and matrix arguments
+The checks use exact integer arithmetic unless noted. The smallest graph realizations keep the optional-edge gadget but use the direct clauses for a four-bit weight test instead of a general adder.
+
+#sub[Tensor and matrix estimates]
+#raw("checks/verify_extensions.py") checks 320 mixed-level determinant expansions with independent rank-one spaces at two primes. It checks the exterior-power estimate on all three legs of all 6,561 ternary two-by-two-by-two tensors. The real bound uses the product of the singular values squared, computed as a Gram determinant. A separate 250 cases test rank losses at two primes on a common four-row determinant.
+
+The Walsh tests cover all 6,561 vectors with coordinates zero or a sign in dimension eight, and 1,280 congruences for truncated expansions. They also check row orthogonality and the support sizes of weight layers through six pairs. The orientation test examines 4,560 pairs of normals in dimension five and 4,096 dense pairs after normalizing one of them in dimension twelve.
+
+#sub[Decision and prediction]
+The single-string graph is checked on all six weight-two inputs by a coloring search using only its edge set and the anchor triangle. A separate program #raw("checks/verify_prediction.py") checks the majority construction, the shifted lists, the tie-vote implication and the dependence on shared variables. It tests rank losses on individual weight blocks, including the case where no numerical assumption is made outside the relevant layer.
+
+The two-array check exhausts all pairs of two-by-two arrays and tests the triangular minors in several residue rings. The coupling check enumerates all permutations in a small sampling experiment. The circuit test explicitly compares the union of the true path events with the circuit output. When the two inputs of every OR are disjoint, it also checks uniqueness. These examples distinguish semantic dependence in a gate context from the total number of paths in the computation graph.
+#foot[Run #raw("python3 run_checks.py") for the complete transcript. Finite enumeration checks identities and catches implementation errors. It cannot settle an asymptotic lower bound or the existence of a uniform polynomial-time predictor.]
+#pagebreak()
+
 = E. A separate planar estimate <planar>
 Put $a=log(3/2)$, $H=h(1/3)$ and $gamma(kappa)=min(H,a+kappa)$. Let $R$ be the number of real or complex slices representing $Z$ for a fixed balanced three-group partition. We first treat errors that need not be sparse. The argument here records a geometric cost estimate for a contraction at a movable point. It uses the planar two-error theorem of #rc(20) independently of Theorem 9.6.
 
@@ -2109,6 +2501,66 @@ Both vanishing-error cases follow. For the fixed-error assertion Lemma 9.4 gives
 
 #pagebreak()
 
+#[
+#set par(leading:.68em)
+= F. A dense tensor with mixed bipartitions <partition>
+Let $r=2^t$ and $x_1,...,x_k in FF_2^t$, where $k>=3$. Define the sign tensor
+$ U_k(x_1,...,x_k)=(-1)^(x_1 dot (x_2 ⊕ ... ⊕ x_k)). $
+The dot product and sums in the exponent are binary. A partition term is $f(x_J)g(x_(J^c))$ for any nonempty proper subset $J$ of the legs. Different terms may separate different sets. For $k=3$ these terms are slices. Normalized Walsh transforms on the last $k-1$ legs turn $U_k$ into a scalar multiple of the diagonal, whose exact partition rank is known #rc(68). We allow a dense numerical error. In one model a large integral multiple can also be added at each position.
+
+#result[Theorem F.1. Robust partition bounds][
+Suppose $t->infinity$, $k^2 log k=o(r)$, and $Z$ is a sum of $R$ partition terms with
+$ norm(3U_k-Z-G)_F <= sqrt(8) r^(k/2). $
+*Modular case.* For integer-valued factors and $G$ entrywise divisible by $2^Q$ with $Q=2k t$, we have $R=Omega(r/(k^2 Q))$. For $k=3$, $R=Omega(r)$ and only $Z$ as a whole needs to be integral, allowing complex factors.
+
+*Complex case.* If $G=0$, arbitrary complex factors satisfy $R=Omega(r/k^4)$. All implied constants here are absolute.]
+
+#sub[Why the error allows one wrong answer in three]
+If $Z+G$ is always a sign agreeing with $U_k$ on at least two thirds of the inputs, the mean squared distance to $3U_k$ is at most $4 dot 2/3+16 dot 1/3=8$. Thus the theorem applies. For modular outputs the residue must represent a sign even on errors. Arbitrary incorrect residues may have large distance from both signs.
+
+#sub[An invariant for deleting a leg]
+After $j$ contractions write $h=k-j$. Restrict $x_1$ to a set $I$ of size $d$, initially $r$. The signal is $W=C a_(x_1) U_h$ on these inputs for signs $a_x$, initially all one and $C=3$. Its norm is $C sqrt(d r^(h-1))$. The residual is $E=W-Z-G$. We keep its relative norm below $0.97$ and $d>=0.99r$. When $h=3$ each flattening of $W$ has $d$ equal nonzero singular values. The first has orthogonal rows, and on either other leg the marginal is a uniform mixture of $d$ orthogonal Walsh directions.
+#foot[For each fixed bipartition an integral matrix of rank $u$ has an integral factorization of width $u$. Use a basis of the lattice generated by its columns. Thus integrality of each grouped subtotal suffices for the modular case.]
+
+#pagebreak()
+== F.1. An integral contraction that preserves error
+Assume $h>3$ and put $eta=1/(100k)$. For signs $s in {plus.minus 1}^I$ use the integer vector
+$ v_s(y)=sum_(x in I) s_x (-1)^(x dot y). $
+For independent uniform signs, $bb(E) v_s v_s^* <= r "Id"$ by Walsh orthogonality. Consequently $bb(E) norm(E dot v_s)_F^2 <= r norm(E)_F^2$, contracting the last leg without conjugation. By Markov's inequality a fraction at least $eta$ of signs obey $norm(E dot v_s)_F<=(1+eta) sqrt(r) norm(E)_F$. This includes all signs if $E=0$.
+
+#sub[Finding nearly opposite signs with the same residues]
+For every term separating the last leg alone, record the inner product of its singleton factor with $v_s$ modulo $2^Q$. The most frequent record among good signs gives a family of density at least $eta 2^(-Q R)$ in the full cube.
+
+If a family $F$ contains no two signs at distance at least $(1-eta)d$, its distance to $-F$ is at least $eta d$. Distance to $F$ changes by at most one per bit. If its mean is at least $eta d/2$, apply the lower tail bound #rc(69) on $F$. Otherwise apply the upper tail bound on $-F$. Either gives density at most $exp(-eta^2 d/2)$. Hence either
+$ Q R + log (1/eta) >= eta^2 d/(2 ln 2), $
+which proves the desired order since $d>=0.99r$ and $k^2 log k=o(r)$, or there are two good signs $s,s'$ in one record differing on at least $(1-eta)d$ positions.
+
+#sub[Reducing to three legs]
+Contract by $v_s-v_(s')$ and keep their differing coordinates in $I$. Singleton terms become multiples of $2^Q$ absorbed into $G$. All other products remain partition terms. Orthogonality multiplies the signal by $2r$ up to row signs. The residual norm grows by at most $2(1+eta)sqrt(r)$, so its relative size grows by at most $(1+eta)/sqrt(1-eta)$.
+
+After at most $k-3$ steps, $d>=(1-eta)^k r>=0.99r$ and the relative error is below $0.97$. At three legs $A=Z+G$ has norm at most $6(2r)^(k-3)r^(3/2)$. The cost in Lemma 9.6a is at most $(k-3)(t+1)+3t+log 6<=1.5k t$ for large $t$. Use Lemma 9.6b with $K=d$ and the cost $C(A)$ at $P=2k t$, $b=0$. This gives $R=Omega(d)$. #qed
+#foot[The last argument also covers $k=3$ directly. Integrality of the factors was needed only when choosing a residue record and absorbing the disappearing terms.]
+
+#pagebreak()
+== F.2. Complex contractions and precision
+#sub[Proof of the complex case]
+Take $G=0$. For the terms separating the last leg alone, let $P_0$ be orthogonal projection in $CC^I$ onto the common kernel of the at most $R$ linear functionals $s mapsto sum_y v_s(y) f(y)$ defined by those factors. The map $s mapsto v_s$ extends complex linearly. For random signs,
+$ bb(E) norm(P_0 s-s)^2<=R, quad bb(E) norm(E dot v_(P_0 s))_F^2 <= r norm(E)_F^2. $
+Indeed $bb(E) s s^*="Id"$ and $P_0<= "Id"$. A fraction at least $eta$ satisfy the same error bound as in §F.1. Among them choose one with $norm(P_0 s-s)^2<=2R/eta$ by Markov's inequality, using all signs for the deviation condition if $R=0$.
+
+If $R>eta^4 d/2$ the claimed order follows. Otherwise at most $eta d$ entries differ from $s$ by more than $eta$. Contract by $v_(P_0 s)$, delete those entries on the first leg and multiply the remaining rows by $s_x slash (P_0 s)_x$. All last-leg singleton terms vanish. The signal scale grows by $r$ with updated signs, and the row multipliers cost at most $1/(1-eta)$ in norm. Thus the total relative error stays bounded by
+$ (sqrt(8)/3) ((1+eta)/(1-eta)^(3/2))^k < 0.97. $
+At three legs project off the separated spans on each leg. This kills $Z$. At most $R/d$ of the squared signal norm is lost by flatness and the union bound for commuting projections. Hence $1-R/d <= 0.97^2$, proving the claim. #qed
+
+#sub[Where a precision transition really occurs]
+For fixed $k$, consider a general modulus $2^q$. If $q>=alpha t$ for fixed $alpha>0$, fix the discarded bit coordinates to leave $t'=min(t,floor(q/(2k)))$ bits per group. Some fixing preserves the mean squared error bound, and the discarded coordinates contribute just a constant sign. Reduce the modulus to $2^(2k t')$ and use Theorem F.1. This gives $2^(Omega(t))$ terms.
+
+Conversely let $ell_j$ be bit $j$ of the sum of the last $k-1$ inputs. Expand
+$ U_k=product_(j=1)^t (1-2 x_(1,j) ell_j). $
+Keep subsets of size less than $q$. This represents the exact sign modulo $2^q$ by at most $sum_(s<q) binom(t,s)=2^(o(t))$ products for $q=o(t)$, all separating the first leg. 
+#foot[The upper bound uses an available first-leg cut. The precision transition concerns this tensor with unrestricted partition terms. It does not give an upper bound for graph coloring on all graphs.]
+]
+#pagebreak()
 = References <references>
 #set text(size: 11pt)
 #set par(leading: 0.61em,spacing: 0.75em,justify:false)
@@ -2199,4 +2651,23 @@ Both vanishing-error cases follow. For the fixed-error assertion Lemma 9.4 gives
 #sub[Use of these sources]
 The comparison of a real volume bound with accumulated divisibility in #rc(50) #rc(51) motivates repeating the same test many times. Here repetition takes the form of tensor powers. Independent column alternations on the three legs replace a single determinant. The common rational coordinate allows local lower bounds to be added even when the approximants depend on the prime, a question motivated by #rc(52).
 
-The proof of Lemma 9.6a uses the standard representation theory in #rc(53) #rc(54) and the product formula over the rationals. It does not invoke theta lifts, a statement about zeta zeros, or the adelic comparison theorem. Appendix E separately identifies where the planar theorem of #rc(20) is used.
+For related heights see #rc(67). The proof of Lemma 9.6a uses the standard representation theory in #rc(53) #rc(54) and the product formula over the rationals. It does not invoke theta lifts, a statement about zeta zeros, or the adelic comparison theorem. Appendix E separately identifies where the planar theorem of #rc(20) is used.
+
+#pagebreak()
+== References for prediction and tensor bounds
+#refitem(58)[M. Bläser, C. Ikenmeyer, V. Lysikov, A. Pandey and F.-O. Schreyer. #ext("https://arxiv.org/pdf/1911.02534#page=19")[Variety Membership Testing, Algebraic Natural Proofs, and Geometric Complexity Theory]. Theorem 4.1 and §4.1, especially the column argument on p. 21.]
+#refitem(59)[P. Bürgisser, C. Franks, A. Garg, R. Oliveira, M. Walter and A. Wigderson. #ext("https://arxiv.org/pdf/1804.04739#page=25")[Efficient algorithms for tensor scaling, quantum marginals and moment polytopes]. Proposition 2.9 on integral highest-weight polynomials.]
+#refitem(60)[M. R. Garey, D. S. Johnson and L. Stockmeyer. #ext("https://doi.org/10.1016/0304-3975(76)90059-1")[Some simplified NP-complete graph problems]. Graph 3-colorability.]
+#refitem(61)[L. A. Levin and R. Venkatesan. #ext("https://arxiv.org/abs/cs/0112001")[An Average Case NP-Complete Graph Coloring Problem]. Context for distributional completeness and the distinction from the indexed tests in §11.]
+#refitem(62)[P. Ďuriš, J. Hromkovič, S. Jukna, M. Sauerhoff and G. Schnitger. #ext("https://doi.org/10.1016/j.ic.2004.05.002")[On multi-partition communication complexity]. Related rectangle models.]
+#refitem(63)[P. Ivanisvili, O. Klein and R. Vershynin. #ext("https://arxiv.org/pdf/2310.13277#page=2")[Covering the hypercube, the uncertainty principle, and an interpolation formula]. Theorem 4 credits Linial and Radhakrishnan. Restricting other variables gives the support version.]
+#refitem(64)[N. Alon, M. Kumar and B. L. Volk. #ext("https://arxiv.org/abs/1708.02037")[Unbalancing Sets and an Almost Quadratic Lower Bound for Syntactically Multilinear Arithmetic Circuits]. Prior use of simultaneous imbalance in rank arguments.]
+#refitem(65)[S. Bova, F. Capelli, S. Mengel and F. Slivovsky. #ext("https://ijcai.org/proceedings/2016/147")[Knowledge Compilation Meets Communication Complexity]. IJCAI 2016. Balanced rectangle covers from circuits.]
+#refitem(66)[A. de Colnet and S. Mengel. #ext("https://ijcai.org/proceedings/2020/0254.pdf")[Lower Bounds for Approximate Knowledge Compilation]. IJCAI 2020.]
+#refitem(67)[M. Maculan. #ext("https://arxiv.org/abs/1411.6786")[Height on GIT quotients and Kempf-Ness theory]. See Theorem 1.6 for local costs and heights.]
+#refitem(68)[E. Naslund. #ext("https://arxiv.org/abs/1701.04475")[The Partition Rank of a Tensor and $k$-Right Corners in $FF_q^n$]. Lemma 11 on the exact diagonal.]
+#refitem(69)[#ext("https://web.stanford.edu/class/stats300b/Slides/06-concentration.pdf#page=25")[Stanford Statistics 300B, concentration inequalities]. McDiarmid's bounded differences inequality.]
+#refitem(70)[R. Arratia and P. Baxendale. #ext("https://arxiv.org/abs/1306.0157")[Bounded size bias coupling]. Background on lower tails via bounded couplings.]
+#refitem(71)[M. Göös and J. Suomela. #ext("https://theoryofcomputing.org/articles/v012a019/v012a019.pdf#page=19")[Locally Checkable Proofs in Distributed Computing]. Theorem 6.4 and §6.3 use set intersection on two square arrays for graph 3-colorability.]
+#refitem(72)[J. Forster. A linear lower bound on the unbounded error probabilistic communication complexity. See H. Hatami, #ext("https://www.cs.mcgill.ca/~hatami/comp760-W2016/files/Lec8.pdf#page=2")[COMP 760, Lecture 8], §3, for the sign-rank theorem.]
+#refitem(73)[#ext("https://www.cs.purdue.edu/homes/hmaji/teaching/Spring%202023/lectures/13.pdf#page=3")[Martingale difference sequences and the Azuma-Hoeffding inequality]. Purdue lecture notes.]
